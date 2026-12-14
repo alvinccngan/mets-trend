@@ -1011,6 +1011,8 @@
             <option value="V15_NEW_BUY">🚀 新買入</option>
             <option value="V15_HOLD">🟢 持有中</option>
             <option value="V15_DIST">🚨 派貨警號</option>
+            <option value="RES_DIP">🟡 抄底訊號</option>
+            <option value="RES_CLEAR">💚 共振清倉</option>
             <option value="V15_WAIT">🟡 就快突破</option>
             <option value="V15_NEW_EXIT">📤 已離場</option>
             <option value="V15_BEAR">🔴 弱勢</option>
@@ -1513,6 +1515,8 @@
         { k: "V15_HOLD", label: "🟢持有中" },
         { k: "V15_WAIT", label: "🟡就快突破" },
         { k: `V15_DIST`, label: `🚨派貨警號${distCnt ? '(' + distCnt + ')' : ''}` },
+        { k: "RES_DIP", label: `🟡抄底${dipCnt ? '(' + dipCnt + ')' : ''}` },
+        { k: "RES_CLEAR", label: `💚共振清倉${clearCnt ? '(' + clearCnt + ')' : ''}` },
         { k: "V15_NEW_EXIT", label: "📤已離場" },
         { k: "V15_BEAR", label: "🔴弱勢" },
       ];
@@ -1571,6 +1575,11 @@
         const showResRow = (engine === "res" || activeCat === "RES_RECENT") && w.res_recent;
         const statusTxt = plainStatus(w);
         const statusCol = w.v15_dist_alert ? "--chart-3" : v15CatColor(w.v15_cat);
+        const resTag = (w.res_recent && (w.res_last_type === "RES_BUY" || w.res_last_type === "RES_BUYDIV"))
+          ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(217,119,6,0.14);color:#b45309">🟡${w.res_last_type === "RES_BUYDIV" ? "抄底背離" : "抄底"} ${(w.res_last_d || "").slice(5)}</span>`
+          : (w.res_recent && w.res_last_type === "RES_SELL_CONFIRM")
+            ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(22,163,74,0.14);color:#15803d">💚共振清倉 ${(w.res_last_d || "").slice(5)}</span>`
+            : "";
         const gs = gradeStyle(w.score_grade);
         const scTxt = w.score_total != null ? `${w.score_grade} ${w.score_total.toFixed(0)}` : "--";
         const triad = `動能${Math.round(w.score_mom ?? 0)} 資金${Math.round(w.score_flow ?? 0)}${w.score_fund != null ? ' 基本' + Math.round(w.score_fund) : ''}`;
@@ -1589,7 +1598,7 @@
               </div>
             </div>
             <div class="mt-1 flex items-center justify-between gap-2 text-[11px]">
-              <span class="truncate font-medium" style="color:var(${statusCol})">${statusTxt}</span>
+              <span class="truncate font-medium" style="color:var(${statusCol})">${statusTxt}${resTag}</span>
               <span class="font-mono text-[var(--muted-foreground)] shrink-0">${triad}</span>
             </div>
           </button>
