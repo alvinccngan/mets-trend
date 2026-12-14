@@ -89,7 +89,7 @@
    "SP500",
    "NDX"
   ],
-  "mcap_b": 1757.01
+  "mcap_b": 1755.66
  },
  {
   "symbol": "AVGO",
@@ -2284,7 +2284,7 @@
   "indices": [
    "HSCI"
   ],
-  "mcap_b": 66.88
+  "mcap_b": 66.93
  },
  {
   "symbol": "2359.HK",
@@ -5748,7 +5748,7 @@
   "indices": [
    "HSCI"
   ],
-  "mcap_b": 17.55
+  "mcap_b": 17.54
  },
  {
   "symbol": "MTSI",
@@ -9329,6 +9329,16 @@
   "mcap_b": 5.33
  },
  {
+  "symbol": "3668.HK",
+  "name": "Yancoal Australia Ltd.",
+  "sector": "能源",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 5.32
+ },
+ {
   "symbol": "ZGN",
   "name": "Ermenegildo Zegna N.V.",
   "sector": "必需消費",
@@ -9342,16 +9352,6 @@
   "symbol": "2799.HK",
   "name": "China CITIC Financial Asset Management Co., Ltd. Class H",
   "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 5.31
- },
- {
-  "symbol": "3668.HK",
-  "name": "Yancoal Australia Ltd.",
-  "sector": "能源",
   "mkt": "HK",
   "indices": [
    "HSCI"
@@ -11208,16 +11208,6 @@
   "mcap_b": 3.77
  },
  {
-  "symbol": "0486.HK",
-  "name": "United Company RUSAL international PJSC",
-  "sector": "原物料",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 3.76
- },
- {
   "symbol": "1797.HK",
   "name": "East Buy Holding Limited",
   "sector": "工業",
@@ -11236,6 +11226,16 @@
    "RUT"
   ],
   "mcap_b": 3.75
+ },
+ {
+  "symbol": "0486.HK",
+  "name": "United Company RUSAL international PJSC",
+  "sector": "原物料",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 3.74
  },
  {
   "symbol": "NP",

@@ -1,0 +1,211 @@
+{
+  "updated_at": "2026-12-14 16:49 HKT",
+  "as_of": "2026-12-14",
+  "source": "Hang Seng Indexes Company (hsi.com.hk)",
+  "industries": [
+    {
+      "code": "HSCIIT",
+      "name": "資訊科技業",
+      "rep_sym": "0700.HK",
+      "date": "2026-12-14",
+      "close": 10768.24,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          10768.24
+        ]
+      ]
+    },
+    {
+      "code": "HSCIFN",
+      "name": "金融業",
+      "rep_sym": "0005.HK",
+      "date": "2026-12-14",
+      "close": 5002.91,
+      "r2w": -3.64,
+      "r1m": -8.78,
+      "r3m": -13.39,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          5002.91
+        ]
+      ]
+    },
+    {
+      "code": "HSCICD",
+      "name": "非必需性消費",
+      "rep_sym": "9988.HK",
+      "date": "2026-12-14",
+      "close": 1994.62,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          1994.62
+        ]
+      ]
+    },
+    {
+      "code": "HSCICS",
+      "name": "必需性消費",
+      "rep_sym": "9633.HK",
+      "date": "2026-12-14",
+      "close": 14024.65,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          14024.65
+        ]
+      ]
+    },
+    {
+      "code": "HSCICH",
+      "name": "醫療保健業",
+      "rep_sym": "2359.HK",
+      "date": "2026-12-14",
+      "close": 11683.87,
+      "r2w": 0.62,
+      "r1m": -1.98,
+      "r3m": -3.14,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          11683.87
+        ]
+      ]
+    },
+    {
+      "code": "HSCIIN",
+      "name": "工業",
+      "rep_sym": "0066.HK",
+      "date": "2026-12-14",
+      "close": 1039.91,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          1039.91
+        ]
+      ]
+    },
+    {
+      "code": "HSCIEN",
+      "name": "能源業",
+      "rep_sym": "0857.HK",
+      "date": "2026-12-14",
+      "close": 12989.68,
+      "r2w": -0.39,
+      "r1m": -6.95,
+      "r3m": -11.1,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          12989.68
+        ]
+      ]
+    },
+    {
+      "code": "HSCIMT",
+      "name": "原材料業",
+      "rep_sym": "2899.HK",
+      "date": "2026-12-14",
+      "close": 10726.2,
+      "r2w": 1.6,
+      "r1m": -8.47,
+      "r3m": -28.81,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          10726.2
+        ]
+      ]
+    },
+    {
+      "code": "HSCIPC",
+      "name": "地產建築業",
+      "rep_sym": "0016.HK",
+      "date": "2026-12-14",
+      "close": 1579.91,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          1579.91
+        ]
+      ]
+    },
+    {
+      "code": "HSCIUT",
+      "name": "公用事業",
+      "rep_sym": "0002.HK",
+      "date": "2026-12-14",
+      "close": 5828.05,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          5828.05
+        ]
+      ]
+    },
+    {
+      "code": "HSCITC",
+      "name": "電訊業",
+      "rep_sym": "0941.HK",
+      "date": "2026-12-14",
+      "close": 1533.24,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          1533.24
+        ]
+      ]
+    },
+    {
+      "code": "HSCICO",
+      "name": "綜合企業",
+      "rep_sym": "0001.HK",
+      "date": "2026-12-14",
+      "close": 2054.12,
+      "r2w": null,
+      "r1m": null,
+      "r3m": null,
+      "source": "Hang Seng Indexes (hsi.com.hk)",
+      "history": [
+        [
+          "2026-12-14",
+          2054.12
+        ]
+      ]
+    }
+  ]
+}
