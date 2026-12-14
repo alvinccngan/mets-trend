@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多重優勢量化選股｜美港股訊號雷達 M.E.T.S.</title>
+  <meta name="description" content="每日自動掃描近 3,000 隻美港股及 ETF，結合右側趨勢訊號、三維綜合評分、大市風險狀態與資金流監察，30 秒鎖定當日強勢焦點。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="多重優勢量化選股｜美港股訊號雷達 M.E.T.S." />
+  <meta property="og:description" content="每日自動更新近 3,000 隻美港股與 ETF 訊號、三維評分、大市 Risk-On/Off 狀態與 12 隻恒生官方行業指數。" />
+  <meta property="og:image" content="https://alvinccngan.github.io/mets-trend/assets/og-cover.jpg" />
+  <meta property="og:url" content="https://alvinccngan.github.io/mets-trend/landing.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="多重優勢量化選股｜美港股訊號雷達 M.E.T.S." />
+  <meta name="twitter:description" content="每日自動更新美港股趨勢訊號、三維綜合評分與大市風險監察，30 秒看清當日焦點。" />
+  <meta name="twitter:image" content="https://alvinccngan.github.io/mets-trend/assets/og-cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --ink: #121826;
+      --muted: #5a6273;
+      --line: #e4dfd4;
+      --navy: #0b1120;
+      --navy-2: #111a2e;
+      --gold: #a68542;
+      --gold-bright: #d4b062;
+      --emerald: #15803d;
+      --emerald-bright: #22c55e;
+      --rose: #dc2626;
+      --amber: #d97706;
+      --radius: 16px;
+      --maxw: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+    }
+    .topbar-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #c9a24b, #8b6d2e);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #0b1120;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 900; font-size: 15px; letter-spacing: 0.01em; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: #94a3b8; letter-spacing: 0.06em; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #c9a24b, #9e7b32);
+      color: #0b1120;
+      box-shadow: 0 8px 24px rgba(201, 162, 75, 0.25);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #d7b25f, #ad893a); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.32); }
+    .btn-sm { padding: 8px 15px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero Cover */
+    .hero {
+      position: relative;
+      background-color: var(--navy);
+      color: #f8fafc;
+      overflow: hidden;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(11, 17, 32, 0.96) 0%, rgba(11, 17, 32, 0.84) 48%, rgba(11, 17, 32, 0.34) 100%),
+        linear-gradient(180deg, rgba(11, 17, 32, 0.2) 0%, rgba(11, 17, 32, 0.72) 100%),
+        url("./assets/og-cover.jpg");
+      background-size: cover;
+      background-position: center right;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--maxw);
+      width: 100%;
+      margin: 0 auto;
+      padding: 72px 20px 84px;
+    }
+    .hero-content { max-width: 600px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+    .hero-lead {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: #cbd5e1;
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Live Pulse Strip */
+    .pulse-wrap {
+      max-width: var(--maxw);
+      margin: -38px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 5;
+    }
+    .pulse-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+    }
+    .pulse-item {
+      padding: 20px 22px;
+      border-right: 1px solid var(--line);
+    }
+    .pulse-item:last-child { border-right: none; }
+    .pulse-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+    .pulse-val { font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
+    .pulse-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .tone-on { color: var(--emerald); }
+    .tone-off { color: var(--rose); }
+    .tone-warn { color: var(--amber); }
+
+    /* Sections */
+    .section {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 68px 20px 12px;
+    }
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 32px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .section h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+    .section-desc { font-size: 15px; color: var(--muted); }
+
+    /* Feature Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+    }
+    .card-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+    .card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* 3-Step Guide */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .step-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: var(--muted); }
+    .step-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .step-link:hover { text-decoration: underline; }
+
+    /* Bottom CTA Banner */
+    .cta-box {
+      margin: 68px auto 48px;
+      max-width: var(--maxw);
+      padding: 0 20px;
+    }
+    .cta-inner {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 48px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background-image: radial-gradient(circle at 85% 20%, rgba(201, 162, 75, 0.22), transparent 55%);
+    }
+    .cta-inner h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-bottom: 8px; }
+    .cta-inner p { color: #cbd5e1; font-size: 14.5px; max-width: 540px; }
+
+    /* Footer */
+    footer {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .pulse-bar { grid-template-columns: repeat(2, 1fr); }
+      .pulse-item { border-bottom: 1px solid var(--line); }
+      .pulse-item:nth-child(2n) { border-right: none; }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero { min-height: 460px; }
+      .hero-inner { padding: 52px 20px 72px; }
+      .cta-inner { padding: 34px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./landing.html" class="brand">
+        <span class="brand-mark">M</span>
+        <span>
+          <div class="brand-title">多重優勢量化選股</div>
+          <div class="brand-sub mono">美港股訊號雷達 M.E.T.S.</div>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#features">核心優勢</a>
+        <a href="#howto">30 秒上手</a>
+        <a href="./index.html#market">大市監察</a>
+        <a href="./index.html#today" class="btn btn-primary btn-sm">進入雷達 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Cover -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="eyebrow mono">M.E.T.S. · 美港股訊號雷達</div>
+          <h1>多重優勢量化選股</h1>
+          <p class="hero-lead">
+            每日自動掃描近 3,000 隻美股、港股與 ETF，整合右側趨勢訊號、三維綜合評分、大市風險狀態與資金流向，讓你用 30 秒鎖定當日真正值得關注的強勢標的。
+          </p>
+          <div class="hero-cta">
+            <a id="cta-enter-radar" href="./index.html#today" class="btn btn-primary">立即開啟訊號雷達 →</a>
+            <a id="cta-market-check" href="./index.html#market" class="btn btn-ghost">查看大市風險狀態</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Market Pulse Strip -->
+    <div class="pulse-wrap">
+      <div class="pulse-bar" aria-label="即時市場概覽">
+        <div class="pulse-item">
+          <div class="pulse-label">每日覆蓋標的</div>
+          <div id="live-total" class="pulse-val mono">2,900+</div>
+          <div class="pulse-sub">美股・港股・核心 ETF</div>
+        </div>
+        <div class="pulse-item">
+          <div class="pulse-label">🇭🇰 港股大市狀態</div>
+          <div id="live-hk-reg" class="pulse-val">載入中...</div>
+          <div class="pulse-sub">綜合市寬・波幅・匯率</div>
+        </div>
+        <div class="pulse-item">
+          <div class="pulse-label">🇺🇸 美股大市狀態</div>
+          <div id="live-us-reg" class="pulse-val">載入中...</div>
+          <div class="pulse-sub">綜合市寬・VIX・信用利差</div>
+        </div>
+        <div class="pulse-item">
+          <div class="pulse-label">最新數據收盤日</div>
+          <div id="live-date" class="pulse-val mono">--</div>
+          <div class="pulse-sub">港美收市後全自動更新</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <div class="section-kicker mono">WHY M.E.T.S.</div>
+        <h2>把複雜的市場數據，濃縮成每天看懂的決策畫面</h2>
+        <p class="section-desc">不用盯盤一整天，也不用自己拉十幾個網站對照。所有訊號、評分與風險狀態每日收市後自動算好。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-num mono">01 / 右側趨勢與風控</div>
+          <h3>只做趨勢確認，自帶動態風險防線</h3>
+          <p>以右側順勢為核心，於圖表清晰標示突破買點、短線異常派貨警號與動態止蝕防線，並支援一鍵疊加「抄底／共振清倉」參考，強勢時坐穩、轉弱時果斷退場。</p>
+        </article>
+        <article class="card">
+          <div class="card-num mono">02 / 三維綜合評分</div>
+          <h3>S 至 D 級量化排名，一眼分辨真龍頭</h3>
+          <p>從「市場動能」、「資金流向」及「基本面與估值」三大維度每日自動評分，配合同步對齊的股價與評分走勢副圖，以及近八個財報期財務數據，快速篩走基本面空殼股。</p>
+        </article>
+        <article class="card">
+          <div class="card-num mono">03 / 大市與宏觀雷達</div>
+          <h3>先看大環境順風還是逆風，再決定倉位</h3>
+          <p>即時追蹤港美股市寬、騰落線、VIX、恐懼貪婪指數、美債息與信用利差、六大央行 10 年政策利率，以及 12 隻恒生指數公司官方行業分類指數，掌握資金輪動。</p>
+        </article>
+        <article class="card">
+          <div class="card-num mono">04 / 自選與每日焦點</div>
+          <h3>港美分欄「今日要做咩」＋ 專屬自選警報</h3>
+          <p>每日首頁直接將港股與美股分欄列出「要買、要賣、留意、最強 10 隻」；加入你的自選與持倉後，一旦出現離場或派貨警號立即置頂提醒。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3-Step Guide -->
+    <section id="howto" class="section">
+      <div class="section-head">
+        <div class="section-kicker mono">30-SECOND WORKFLOW</div>
+        <h2>三步上手：每天只需 3 分鐘的看盤流程</h2>
+        <p class="section-desc">無論你是上班族還是中長線投資者，跟著這三個步驟即可完成每日覆盤。</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <div>
+            <span class="step-badge mono">STEP 01</span>
+            <h3>先睇大市 Risk-On / Risk-Off</h3>
+            <p>打開首頁頂部即可看到港股與美股的風險狀態及半年／1 年／3 年歷史圖。大市順風時積極篩選，逆風時收緊倉位、只聚焦最高評分標的。</p>
+          </div>
+          <a href="./index.html#market" class="step-link">前往大市監察 →</a>
+        </div>
+        <div class="step-card">
+          <div>
+            <span class="step-badge mono">STEP 02</span>
+            <h3>睇「今日要做咩」（港美分欄）</h3>
+            <p>直接切換「要買」、「要賣」、「留意」及「最強 10 隻」，港股與美股一目了然；有持股的朋友先看「我的自選／持倉」有無警報。</p>
+          </div>
+          <a href="./index.html#today" class="step-link">打開今日焦點 →</a>
+        </div>
+        <div class="step-card">
+          <div>
+            <span class="step-badge mono">STEP 03</span>
+            <h3>點入個股睇 K 線、評分與財報</h3>
+            <p>點擊任何代號即時跳轉互動 K 線圖，查看阻力位、支撐位、風險防線、評分走勢及近八期財報診斷，做好風險計算再行動。</p>
+          </div>
+          <a href="./index.html" class="step-link">立即查股睇圖 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-box">
+      <div class="cta-inner">
+        <div>
+          <h2>準備好用數據取代感覺？</h2>
+          <p>無需註冊、即開即用。每日港股及美股收市後全自動更新，免費開放瀏覽。</p>
+        </div>
+        <a id="cta-bottom-enter" href="./index.html#today" class="btn btn-primary">馬上體驗多重優勢量化選股 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>多重優勢量化選股｜美港股訊號雷達 M.E.T.S. · 每日自動更新</div>
+    <div>免責聲明：本網站所有數據、評分與訊號僅供研究參考，不構成任何投資建議或要約。</div>
+  </footer>
+
+  <script>
+    (async function loadLivePulse() {
+      try {
+        const [sRes, mRes] = await Promise.all([
+          fetch(`./data/summary.json?t=${Date.now()}`).catch(() => null),
+          fetch(`./data/macro_monitor.json?t=${Date.now()}`).catch(() => null),
+        ]);
+        if (sRes && sRes.ok) {
+          const s = await sRes.json();
+          const tot = s?.meta?.counts?.total || (s?.stocks || []).length;
+          if (tot) document.getElementById("live-total").textContent = tot.toLocaleString() + " 隻";
+          if (s?.meta?.market_date) document.getElementById("live-date").textContent = s.meta.market_date;
+        }
+        if (mRes && mRes.ok) {
+          const m = await mRes.json();
+          const r = m?.regime || {};
+          const applyTone = (el, txt, tone) => {
+            if (!el || !txt) return;
+            el.textContent = txt;
+            el.classList.add(tone === "on" ? "tone-on" : tone === "off" ? "tone-off" : "tone-warn");
+          };
+          applyTone(document.getElementById("live-hk-reg"), r.hk_regime || "NEUTRAL", r.hk_tone);
+          applyTone(document.getElementById("live-us-reg"), r.us_regime || "NEUTRAL", r.us_tone);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
