@@ -6430,16 +6430,6 @@
   "mcap_b": 13.7
  },
  {
-  "symbol": "REG",
-  "name": "Regency Centers",
-  "sector": "Real Estate",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 13.55
- },
- {
   "symbol": "APA",
   "name": "APA Corporation",
   "sector": "Energy",
@@ -6448,6 +6438,16 @@
    "SP500"
   ],
   "mcap_b": 13.42
+ },
+ {
+  "symbol": "REG",
+  "name": "Regency Centers",
+  "sector": "Real Estate",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 13.4
  },
  {
   "symbol": "SITM",
@@ -11138,16 +11138,6 @@
   "mcap_b": 3.82
  },
  {
-  "symbol": "FFIN",
-  "name": "First Financial Bankshares Inc",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.81
- },
- {
   "symbol": "IRTC",
   "name": "iRhythm Holdings, Inc.",
   "sector": "醫療保健",
@@ -11181,6 +11171,16 @@
   "symbol": "BATRK",
   "name": "Atlanta Braves Holdings Inc Class C",
   "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.77
+ },
+ {
+  "symbol": "FFIN",
+  "name": "First Financial Bankshares Inc",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
