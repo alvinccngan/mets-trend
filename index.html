@@ -484,6 +484,10 @@
     <details id="ds-more" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 text-xs">
       <summary class="cursor-pointer select-none text-sm font-bold">📂 完整明細清單 <span class="text-[11px] font-normal text-[var(--muted-foreground)]">今日／本週／週五確認，可排序</span></summary>
       <div class="mt-3 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="ds-mkt-tabs" class="inline-flex flex-wrap rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5" role="tablist"></div>
+        <span id="ds-mkt-note" class="text-[11px] font-mono text-[var(--muted-foreground)]"></span>
+      </div>
       <div id="ds-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       <div id="ds-view-daily" class="space-y-3"><div id="ds-daily-body" class="space-y-3">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
@@ -5074,21 +5078,53 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
     }
+    let DS_MKT = "ALL"; // "ALL" | "HK" | "US"
+    function dsFilterStocks(all) {
+      if (DS_MKT === "HK") return all.filter(s => s.mkt === "HK");
+      if (DS_MKT === "US") return all.filter(s => s.mkt !== "HK");
+      return all;
+    }
+    function dsMarketDate(arr, fallback) {
+      return arr.reduce((m, s) => ((s.date || "") > m ? s.date : m), "") || fallback;
+    }
     function renderDailySummary() {
       if (!SUMMARY || !SUMMARY.stocks) return;
-      const md = SUMMARY.meta.market_date;
+      const mdAll = SUMMARY.meta.market_date;
       const c = SUMMARY.meta.counts || {};
-      const stocks = SUMMARY.stocks;
-      const wd = ["日", "一", "二", "三", "四", "五", "六"][new Date(md + "T00:00:00").getDay()];
-      const built = SUMMARY.meta.built_utc || "—";
-      document.getElementById("ds-meta").textContent = `${md}（星期${wd}）收市 · ${fmtNum(c.total || stocks.length, 0)} 隻`;
-      document.getElementById("ds-scope").textContent = `掃描範圍 ${fmtNum(c.total || stocks.length, 0)} 隻 · 每日數據更新自動更新`;
+      const allStocks = SUMMARY.stocks;
+      const hkAll = allStocks.filter(s => s.mkt === "HK");
+      const usAll = allStocks.filter(s => s.mkt !== "HK");
+      const stocks = dsFilterStocks(allStocks);
+      const md = DS_MKT === "ALL" ? mdAll : dsMarketDate(stocks, mdAll);
+      const mdHK = dsMarketDate(hkAll, mdAll);
+      const mdUS = dsMarketDate(usAll, mdAll);
+      const wd = ["日", "一", "二", "三", "四", "五", "六"][new Date(mdAll + "T00:00:00").getDay()];
+      document.getElementById("ds-meta").textContent = `${mdAll}（星期${wd}）收市 · ${fmtNum(c.total || allStocks.length, 0)} 隻`;
+      document.getElementById("ds-scope").textContent = `掃描範圍 ${fmtNum(c.total || allStocks.length, 0)} 隻 · 每日數據更新自動更新`;
+      const dsMktEl = document.getElementById("ds-mkt-tabs");
+      if (dsMktEl) {
+        const opts = [
+          { k: "ALL", lbl: `📊 全部 (${allStocks.length})` },
+          { k: "HK", lbl: `🇭🇰 港股 (${hkAll.length})` },
+          { k: "US", lbl: `🇺🇸 美股 (${usAll.length})` },
+        ];
+        dsMktEl.innerHTML = opts.map(o => {
+          const on = DS_MKT === o.k;
+          return `<button type="button" data-dsmkt="${o.k}" class="px-2.5 py-1 rounded-md font-bold cursor-pointer text-[12px]" style="${on ? "background:var(--primary);color:#fff" : "color:var(--muted-foreground)"}">${o.lbl}</button>`;
+        }).join("");
+        dsMktEl.querySelectorAll("[data-dsmkt]").forEach(b => b.addEventListener("click", () => { DS_MKT = b.dataset.dsmkt; renderDailySummary(); }));
+      }
+      const dsMktNote = document.getElementById("ds-mkt-note");
+      if (dsMktNote) {
+        dsMktNote.textContent = DS_MKT === "HK" ? `🇭🇰 港股明細 · 數據日 ${mdHK}` : DS_MKT === "US" ? `🇺🇸 美股明細 · 數據日 ${mdUS}` : `港股 ${mdHK} · 美股 ${mdUS}`;
+      }
       // 最高 conviction 頭 10 隻：每日即時計，score_total 最高，限 V15_NEW_BUY / V15_HOLD（榜單，唔係持倉）
       const top10 = stocks
         .filter(s => s.v15_cat === "V15_NEW_BUY" || s.v15_cat === "V15_HOLD")
         .slice().sort((a, b) => (b.score_total ?? -1) - (a.score_total ?? -1))
         .slice(0, 10);
-      document.getElementById("ds-top10-count").textContent = `綜合評分最高 10 隻 · ${md} 收市`;
+      const mktTag = DS_MKT === "HK" ? "🇭🇰 港股" : DS_MKT === "US" ? "🇺🇸 美股" : "港股＋美股";
+      document.getElementById("ds-top10-count").textContent = `${mktTag} 綜合評分最高 10 隻 · ${md} 收市`;
       dsRenderTable("ds-top10", top10,
         [{ key: "rank", label: "#", val: s => top10.indexOf(s) + 1, fmt: s => `<td class="py-2 pr-2 text-right font-bold" data-label="排名">${top10.indexOf(s) + 1}</td>` },
          { key: "symbol", label: "標的", val: s => s.symbol, fmt: s => dsNameCell(s) },
@@ -5097,18 +5133,27 @@
          { key: "status", label: "狀態", val: s => s.v15_status || "", fmt: s => `<td class="py-2 px-2 font-sans" data-label="狀態">${escHtml(s.v15_status || "")}</td>` },
          { key: "close", label: "現價", num: true, val: s => s.close ?? null, fmt: s => `<td class="py-2 px-2 text-right font-bold" data-label="現價">${fmtNum(s.close)}</td>` }],
         "score_total", -1, "暫無符合標的");
-      document.getElementById("ds-kpis").innerHTML = [
-        dsKpi("🚀 本週新買入", fmtNum(c.v15_new_buy ?? 0, 0), "V15_NEW_BUY · 週一開盤執行", "--success"),
-        dsKpi("🟡 待週五確認", fmtNum(c.v15_wait ?? 0, 0), "V15_WAIT · 等週五收市確認", "--warning"),
-        dsKpi("📤 本週新離場", fmtNum(c.v15_new_exit ?? 0, 0), "V15_NEW_EXIT · 近 10 日新離場", "--error"),
-        dsKpi("🚨 派貨警號中", fmtNum(c.v15_dist_alert ?? 0, 0), "放量破 20MA · 建議減半倉", "--error"),
-      ].join("");
-      const todayExits = stocks.filter(s => s.v15_exit_d === md);
-      const todayDist = stocks.filter(s => s.v15_dist_d === md);
       const waitList = stocks.filter(s => s.v15_cat === "V15_WAIT");
       const distList = stocks.filter(s => s.v15_dist_alert);
       const exitList = stocks.filter(s => s.v15_cat === "V15_NEW_EXIT");
       const buyList = stocks.filter(s => s.v15_cat === "V15_NEW_BUY");
+      const splitTxt = (arr) => {
+        if (DS_MKT !== "ALL") return `${mktTag}明細`;
+        const hkN = arr.filter(x => x.mkt === "HK").length;
+        return `🇭🇰 港 ${hkN} · 🇺🇸 美 ${arr.length - hkN}`;
+      };
+      document.getElementById("ds-kpis").innerHTML = [
+        dsKpi("🚀 本週新買入", fmtNum(buyList.length, 0), splitTxt(buyList), "--success"),
+        dsKpi("🟡 待週五確認", fmtNum(waitList.length, 0), splitTxt(waitList), "--warning"),
+        dsKpi("📤 本週新離場", fmtNum(exitList.length, 0), splitTxt(exitList), "--error"),
+        dsKpi("🚨 派貨警號中", fmtNum(distList.length, 0), splitTxt(distList), "--error"),
+      ].join("");
+      const isTodayFor = (s, dField) => {
+        const target = s.mkt === "HK" ? mdHK : mdUS;
+        return s[dField] === target;
+      };
+      const todayExits = stocks.filter(s => isTodayFor(s, "v15_exit_d"));
+      const todayDist = stocks.filter(s => isTodayFor(s, "v15_dist_d"));
       document.getElementById("ds-today-exit-count").textContent = `今日 ${todayExits.length} 隻`;
       document.getElementById("ds-today-dist-count").textContent = `今日 ${todayDist.length} 隻`;
       document.getElementById("ds-wait-count").textContent = `共 ${waitList.length} 隻`;
@@ -5604,8 +5649,9 @@
     }
     function renderWeeklyLists() {
       if (!SUMMARY || !SUMMARY.stocks) return;
-      const md = SUMMARY.meta.market_date;
-      const stocks = SUMMARY.stocks;
+      const mdAll = SUMMARY.meta.market_date;
+      const stocks = dsFilterStocks(SUMMARY.stocks);
+      const md = DS_MKT === "ALL" ? mdAll : dsMarketDate(stocks, mdAll);
       const mon = dsConfirmMonday(md);
       const friBuys = stocks.filter(s => s.v15_cat === "V15_NEW_BUY" && s.v15_buy_d === mon);
       const friExits = stocks.filter(s => s.v15_cat === "V15_NEW_EXIT" && s.v15_exit_d === mon);
