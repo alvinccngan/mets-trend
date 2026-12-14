@@ -92,7 +92,7 @@
         <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#a68a4d] text-white font-mono text-xs font-extrabold tracking-wider shrink-0">METS</span>
         <div>
           <div class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">趨勢護盾 TrendShield</div>
-          <div class="text-[11px] text-slate-300 font-medium">美港股右側買賣訊號雷達 · METS v15.1 主動趨勢護盾</div>
+          <div class="text-[11px] text-slate-300 font-medium">美港股訊號雷達 · METS v15.1</div>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -104,40 +104,39 @@
   </div>
   <div class="bg-[#162036] text-slate-200 border-b border-white/10 text-xs">
     <div class="max-w-[1480px] mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-2 overflow-x-auto">
-      <span class="font-bold text-slate-300 shrink-0">🌡️ 大市風險：</span>
+      <span class="font-bold text-slate-300 shrink-0">🌡️ 大市：</span>
       <span id="reg-us-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-white/15 bg-white/10 shrink-0">載入美股狀態...</span>
-      <span id="reg-hk-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-white/15 bg-white/10 shrink-0">載入港股狀態...</span><span id="reg-hk-dxy-badge" class="px-2 py-0.5 rounded-full border border-white/15 text-[11px] font-bold shrink-0">美元/港股：載入中</span><span id="reg-hk-tech-badge" class="px-2 py-0.5 rounded-full border border-white/15 text-[11px] font-bold shrink-0">科指/恒指：載入中</span>
-      <span id="reg-spy-ma-badge" class="px-2 py-0.5 rounded-full border border-white/15 text-[11px] font-bold shrink-0">SPY 均線：載入中</span>
-      <span id="nav-mon-pill" class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-slate-200 shrink-0">市寬 · VIX · 恐懼貪婪 · AAII</span>
-      <span id="nav-macro-pill" class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-slate-200 shrink-0">美債 · SOFR · HY OAS · 匯率 · 央行</span>
-      <button id="btn-regime-3y" type="button" class="ml-auto shrink-0 px-2.5 py-0.5 rounded-md border border-white/20 bg-white/10 hover:bg-white/20 text-white font-mono text-[11px] font-semibold cursor-pointer">▾ 收合風險圖</button>
+      <span id="reg-hk-badge" class="font-mono font-bold px-2 py-0.5 rounded-md border border-white/15 bg-white/10 shrink-0">載入港股狀態...</span><span id="reg-hk-dxy-badge" class="hidden px-2 py-0.5 rounded-full border border-white/15 text-[11px] font-bold shrink-0">美元/港股：載入中</span><span id="reg-hk-tech-badge" class="hidden px-2 py-0.5 rounded-full border border-white/15 text-[11px] font-bold shrink-0">科指/恒指：載入中</span>
+      <span id="reg-spy-ma-badge" class="hidden px-2 py-0.5 rounded-full border border-white/15 text-[11px] font-bold shrink-0">SPY 均線：載入中</span>
+      <span id="nav-mon-pill" class="hidden font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-slate-200 shrink-0">市寬 · VIX · 恐懼貪婪 · AAII</span>
+      <span id="nav-macro-pill" class="hidden font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-slate-200 shrink-0">美債 · SOFR · HY OAS · 匯率 · 央行</span>
+      <button id="btn-regime-3y" type="button" class="hidden ml-auto shrink-0 px-2.5 py-0.5 rounded-md border border-white/20 bg-white/10 hover:bg-white/20 text-white font-mono text-[11px] font-semibold cursor-pointer">▾ 收合風險圖</button>
     </div>
   </div>
   <div class="bg-[var(--card)] border-b border-[var(--border)] overflow-x-auto">
     <div id="page-nav" class="max-w-[1480px] mx-auto px-3 sm:px-5 flex items-center gap-1">
-      <button type="button" data-page="daily" class="page-nav-btn is-active"><span class="tab-num">01</span>每日關注重點</button>
-      <button type="button" data-page="radar" class="page-nav-btn"><span class="tab-num">02</span>個股與 ETF 雷達</button>
-      <button type="button" data-page="monitor" class="page-nav-btn"><span class="tab-num">03</span>市場監察</button>
-      <button type="button" data-page="macro" class="page-nav-btn"><span class="tab-num">04</span>宏觀指標監察</button>
-      <button type="button" data-page="strategy" class="page-nav-btn"><span class="tab-num">05</span>策略回測與實盤</button>
+      <button type="button" data-page="daily" class="page-nav-btn is-active">✅ 今日</button>
+      <button type="button" data-page="radar" class="page-nav-btn">🔎 查股</button>
+      <button type="button" data-page="market" class="page-nav-btn">🌍 大市</button>
+      <button type="button" data-page="strategy" class="page-nav-btn ml-auto" style="font-size:12px">📖 策略與回測</button>
     </div>
   </div>
 </nav>
 <div class="max-w-[1480px] mx-auto px-3 sm:px-5 py-4 space-y-4 min-w-0">
 
     <!-- Top-of-Page Live Risk-On / Risk-Off Commentary Banner + 3-Year US/HK Regime Charts -->
-    <section id="regime-banner" class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 text-xs">
+    <section id="regime-banner" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 text-xs">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <p id="reg-headline" class="text-[var(--foreground)] leading-snug font-medium">正在綜合市寬、VIX、恐懼貪婪、高收益債利差與美債利率評估美港股 Risk-On / Risk-Off 狀態...</p>
-      <div class="flex flex-col sm:items-end gap-0.5 shrink-0"><p id="reg-spy-ma-detail" class="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0"></p><p id="reg-hk-macro-detail" class="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0"></p></div>
+      <div class="hidden flex flex-col sm:items-end gap-0.5 shrink-0"><p id="reg-spy-ma-detail" class="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0"></p><p id="reg-hk-macro-detail" class="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0"></p></div>
     </div>
       <div id="regime-factors-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 pt-2 mt-2 border-t border-[var(--border)]">
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)]/60 p-2">
-          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold text-[var(--foreground)]">🇺🇸 美股大市狀態（10 因子）</span><span id="reg-us-net-sig" class="text-[10px] font-mono text-[var(--muted-foreground)]"></span></div>
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold text-[var(--foreground)]">🇺🇸 美股大市狀態（10 因子）<span id="reg-us-verdict" class="ml-1.5"></span></span><span id="reg-us-net-sig" class="text-[10px] font-mono text-[var(--muted-foreground)]"></span></div>
           <div id="reg-us-factors" class="flex flex-wrap gap-1.5 text-[10.5px]"></div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)]/60 p-2">
-          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold text-[var(--foreground)]">🇭🇰 港股大市狀態（8 因子）</span><span id="reg-hk-net-sig" class="text-[10px] font-mono text-[var(--muted-foreground)]"></span></div>
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-bold text-[var(--foreground)]">🇭🇰 港股大市狀態（8 因子）<span id="reg-hk-verdict" class="ml-1.5"></span></span><span id="reg-hk-net-sig" class="text-[10px] font-mono text-[var(--muted-foreground)]"></span></div>
           <div id="reg-hk-factors" class="flex flex-wrap gap-1.5 text-[10.5px]"></div>
         </div>
       </div>
@@ -180,10 +179,10 @@
           </div>
         </div>
       </div>
-    <div id="sector-momentum-wrap" class="pt-2.5 mt-2 border-t border-[var(--border)] space-y-2.5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-[var(--foreground)]">🔥 美港股細分板塊動能（近 2 週 · 1 個月 · 3 個月）</div><button id="btn-sector-mom" type="button" class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收合</button></div><div id="sector-momentum-body" class="grid grid-cols-1 lg:grid-cols-2 gap-3"><div id="sec-mom-us" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇺🇸 美股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div><div id="sec-mom-hk" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇭🇰 港股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div></div><div id="sec-mom-commentary" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/70 p-2.5 text-[11.5px] leading-relaxed space-y-1 text-[var(--foreground)] hidden"></div></div></section>
+    <div id="sector-momentum-wrap" class="pt-2.5 mt-2 border-t border-[var(--border)] space-y-2.5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-[var(--foreground)]">🔥 板塊動能（2 週 · 1 月 · 3 月）</div><button id="btn-sector-mom" type="button" class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收合</button></div><div id="sector-momentum-body" class="grid grid-cols-1 lg:grid-cols-2 gap-3"><div id="sec-mom-us" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇺🇸 美股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div><div id="sec-mom-hk" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇭🇰 港股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div></div><div id="sec-mom-commentary" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/70 p-2.5 text-[11.5px] leading-relaxed space-y-1 text-[var(--foreground)] hidden"></div></div></section>
 
     <!-- Header -->
-    <header class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)] text-xs">
+    <header class="hidden">
   <div id="hdr-engine-box" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
     <button data-eng="v15" class="eng-btn px-2.5 py-1 rounded-md font-medium transition-colors">🛡️ METS v15.1 主動護盾</button>
     <button data-eng="v14" class="eng-btn px-2.5 py-1 rounded-md font-medium transition-colors">🎯 V14 趨勢突破</button>
@@ -197,7 +196,7 @@
       <!-- Macro Toolbar -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold tracking-tight">🌍 全球宏觀指標與六大央行政策監察台</h2>
+          <h2 class="text-base sm:text-lg font-bold tracking-tight">🏦 宏觀指標</h2>
           <p id="macro-meta" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">正在載入美債利率、貨幣市場流動性、信用利差、外匯、大宗商品、運費與裂解價差數據...</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -215,7 +214,7 @@
       <!-- Section 1: Latest Readings Master Table (All 18 Macro Series) -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-bold">📋 全球核心宏觀指標最新報價與多週期變動一覽</h3>
+          <h3 class="text-sm font-bold">📋 指標一覽</h3>
           <span class="text-[11px] font-mono text-[var(--muted-foreground)]">數據源：FRED 美聯儲官方 · ICE BofA · Yahoo Finance / NYMEX / COMEX</span>
         </div>
         <div class="overflow-x-auto">
@@ -245,8 +244,8 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
           <div>
-            <h3 class="text-base font-bold">🏛️ 六大央行利率政策與近 10 年政策利率走勢（美・歐・日・英・澳洲・人行）</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">每格附 2016–2026 近十年官方政策利率階梯走勢圖（BIS / FRED / TradingView），同步最新議息動向與未來前景預期</p>
+            <h3 class="text-base font-bold">🏛️ 六大央行利率</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">近 10 年政策利率走勢＋最新議息動向</p>
           </div>
           <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">美歐日英澳偏緊 vs 人行適度寬鬆</span>
         </div>
@@ -261,7 +260,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-base sm:text-lg font-bold tracking-tight">🧭 市場監察台｜市寬・騰落指標・升跌比率・VIX・CNN 恐懼貪婪・AAII 散戶調查</h2>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight">🧭 市場闊度與情緒</h2>
           </div>
           <p id="mon-meta" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">正在載入市場廣度與情緒監察數據...</p>
         </div>
@@ -289,7 +288,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 id="mon-t-breadth" class="text-sm font-bold">📊 市寬（站上 20 / 50 / 200 日均線比例）</h3>
+              <h3 id="mon-t-breadth" class="text-sm font-bold">📊 市寬</h3>
               <div class="text-[11px] text-[var(--muted-foreground)]">衡量大盤健康度：&gt;80% 過熱警戒 · &lt;20% 超賣反彈區</div>
             </div>
             <div id="mon-hud-breadth" class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]"></div>
@@ -309,7 +308,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 id="mon-t-adline" class="text-sm font-bold">📈 騰落指標（AD Line）與基準指數對照</h3>
+              <h3 id="mon-t-adline" class="text-sm font-bold">📈 騰落線</h3>
               <div class="text-[11px] text-[var(--muted-foreground)]">指數創新高而 AD Line 走低代表「頂背離」，反之為「底背離」</div>
             </div>
             <div id="mon-hud-adline" class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]"></div>
@@ -327,7 +326,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 id="mon-t-adr" class="text-sm font-bold">⚖️ 升跌比率（10 日平滑 ADR ＋ 每日上漲佔比）</h3>
+              <h3 id="mon-t-adr" class="text-sm font-bold">⚖️ 升跌比率</h3>
               <div class="text-[11px] text-[var(--muted-foreground)]">10日漲跌家數比：&gt;1.3 過熱 / 1.0 多空分界 / &lt;0.7 超賣</div>
             </div>
             <div id="mon-hud-adr" class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]"></div>
@@ -346,7 +345,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold">⚡ VIX 恐慌指數（CBOE Volatility Index）</h3>
+              <h3 class="text-sm font-bold">⚡ VIX 恐慌指數</h3>
               <div class="text-[11px] text-[var(--muted-foreground)]">&lt;15 低波樂觀 · 15–20 正常 · 20–30 警戒升溫 · &gt;30 恐慌極端</div>
             </div>
             <div id="mon-hud-vix" class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]"></div>
@@ -364,7 +363,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold">😨 CNN 恐懼與貪婪指數（Fear &amp; Greed Index）</h3>
+              <h3 class="text-sm font-bold">😨 CNN 恐懼貪婪</h3>
               <div class="text-[11px] text-[var(--muted-foreground)]">0–25 極度恐懼（逆向留意底部）· 45–55 中性 · 75–100 極度貪婪（防回調）</div>
             </div>
             <div id="mon-hud-cnn" class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]"></div>
@@ -382,7 +381,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold">🗳️ AAII 美國散戶投資人情緒調查（每週官方讀數）</h3>
+              <h3 class="text-sm font-bold">🗳️ AAII 散戶情緒（每週）</h3>
               <div class="text-[11px] text-[var(--muted-foreground)]">歷史均值：看多 37.5% · 中性 31.5% · 看空 31.0%（極端看空常為逆向買點）</div>
             </div>
             <div id="mon-hud-aaii" class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]"></div>
@@ -401,7 +400,7 @@
 
       <!-- Market Regime Interpretation Guide -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] leading-relaxed">
-        <div class="font-semibold text-sm text-[var(--foreground)] mb-1.5">💡 實戰讀圖指南（結合 METS v15.1 右側順勢策略）</div>
+        <div class="font-semibold text-sm text-[var(--foreground)] mb-1.5">💡 點樣睇</div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5">
             <strong class="text-[var(--foreground)]">① 廣度確認趨勢（市寬 + AD Line）：</strong>當標普/納指創高且 <span class="font-mono">&gt;50MA 市寬 &gt; 60%</span>、AD Line 同步走高，代表升勢健康全面；若指數走高但 AD Line 下滑（背離），需收緊止蝕防回調。
@@ -417,179 +416,59 @@
       <div class="flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
     </section>
 
-    <!-- ==================== PAGE 1: 📈 個股與 ETF 雷達 ==================== -->
+    <!-- ==================== PAGE: 今日 ==================== -->
     <div id="view-daily" class="hidden space-y-4">
-    <!-- ==================== 每日更新摘要 (Daily Summary · 全覆蓋 summary.json 2,924 隻) ==================== -->
+
+    <!-- ① 今日大市：一句結論 -->
     <section id="daily-summary" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
-      <div class="ds-hide-classic flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold tracking-tight">📅 每日關注重點</h2>
-          <p id="ds-meta" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">載入中…</p>
+      <div id="ds-market" class="space-y-2.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-base font-bold tracking-tight">🌡️ 今日大市</h2>
+          <span id="ds-meta" class="text-[11px] font-mono text-[var(--muted-foreground)]">載入中…</span>
         </div>
-        <span id="ds-scope" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">掃描範圍 2,924 隻 · 每日數據更新自動更新</span>
-      </div>
-      <!-- 大市狀態一覽（每日摘要最頂：全池狀態＋闊度＋風險狀態＋一句人話結論） -->
-      <div id="ds-market" class="ds-hide-classic rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold">🌡️ 大市狀態一覽</h3>
-          <span id="ds-market-date" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+        <div id="ds-market-verdict" class="text-base sm:text-lg font-bold leading-snug"></div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div id="ds-market-regime" class="flex flex-wrap items-center gap-1.5"></div>
+          <div id="ds-market-counts" class="flex flex-wrap gap-1.5"></div>
         </div>
-        <div id="ds-market-verdict" class="text-base font-bold leading-snug"></div>
-        <div id="ds-market-counts" class="flex flex-wrap gap-1.5"></div>
-        <div id="ds-market-breadth" class="font-mono tabular-nums leading-relaxed"></div>
-        <div id="ds-market-regime" class="flex flex-wrap items-center gap-1.5"></div>
-        <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">計法（唔係黑盒）：美股／港股 Risk-On 各 +1 分、Risk-Off 各 −1 分；美股／港股 &gt;50MA% ≥50% 各 +1、&lt;40% 各 −1；本週新買入多過新離場 +1、少過 −1。總分 ≥+3「宜郁手」、≤−3「宜收手，嚴守止蝕」，其餘「觀望」。呢句只係大市氣氛參考，唔係買賣建議；個別股跟返 METS 訊號。</p>
-      </div>
-
-      <!-- 你的持倉警報（有持有先顯示；持有股一出派貨警號／離場就喺呢度置頂顯示） -->
-      <div id="ds-hold-alerts" class="ds-hide-classic rounded-lg border p-3 space-y-2" style="display:none;border-color:var(--error);background:rgba(220,38,38,0.06)"></div>
-
-      <!-- 4 張數卡（meta.counts 動態值） -->
-      <div id="ds-kpis" class="ds-hide-classic grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-
-      <!-- 分頁掣：本日焦點／每周焦點／全景掃描 -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" role="tablist" aria-label="每日摘要視圖">
-          <button type="button" class="ds-tab" data-ds-view="daily" role="tab" aria-selected="true">📅 本日焦點</button>
-          <button type="button" class="ds-tab" data-ds-view="weekly" role="tab" aria-selected="false">🗓️ 每周焦點</button>
-          <button type="button" class="ds-tab" data-ds-view="classic" role="tab" aria-selected="false">🏛️ 全景掃描</button>
-        </div>
-        <span class="text-[11px] text-[var(--muted-foreground)]">本日焦點：今日要關注咩 · 每周焦點：四個大清單 · 全景掃描：未加每日摘要之前嗰個樣</span>
-      </div>
-
-      <div id="ds-view-daily" class="space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-[var(--foreground)]">📅 本日焦點（預設收起）</span><button type="button" id="btn-ds-daily-toggle" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold hover:opacity-80 cursor-pointer" aria-expanded="false">▸ 展開本日焦點清單</button></div><div id="ds-daily-body" class="space-y-3 hidden">
-      <p class="text-[11px] text-[var(--muted-foreground)]">撳表頭可排序 · 撳代號睇 K 線 · 中文名取自選股器對照表，無中文名顯示英文名</p>
-
-      <!-- 今日更新 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">📤 今日新離場</h3>
-            <span id="ds-today-exit-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+        <details class="group">
+          <summary class="cursor-pointer select-none text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">ⓘ 點樣判斷？睇晒大市頁嘅因子</summary>
+          <div class="mt-2 space-y-1.5">
+            <div id="ds-market-breadth" class="font-mono tabular-nums leading-relaxed"></div>
+            <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">同大市頁一樣：美股 10 個、港股 8 個因子，綠（強）+1、紅（弱）−1、黃 0；淨分 ≥ +3 = Risk-On，≤ −3 = Risk-Off，其餘中性。美港股都 Risk-On「宜郁手」，都 Risk-Off「宜收手」，其他情況「觀望」。撳上面美股／港股標籤可以跳去大市頁。</p>
+            <span id="ds-market-date" class="hidden"></span><span id="ds-scope" class="hidden"></span>
           </div>
-          <div id="ds-today-exits"></div>
-        </div>
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">🚨 今日新派貨警號</h3>
-            <span id="ds-today-dist-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-          </div>
-          <div id="ds-today-dist"></div>
-        </div>
+        </details>
       </div>
-
-      <!-- 最高 conviction 頭 10 隻（每日重排榜單，唔係持倉） -->
-      <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold">🏆 最高 conviction 頭 10 隻</h3>
-          <span id="ds-top10-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-        </div>
-        <p class="text-[11px] text-[var(--muted-foreground)]">每日由 summary.json 即時計出，綜合評分（score_total）最高頭 10 隻，限系統話買／持有（V15_NEW_BUY / V15_HOLD）。呢個係每日重排嘅榜單，唔係持倉建議。</p>
-        <div id="ds-top10"></div>
-      </div>
-      </div>
-      </div>
-
-      <div id="ds-view-weekly" class="space-y-3 hidden"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-[var(--foreground)]">🗓️ 每周焦點（預設收起）</span><button type="button" id="btn-ds-weekly-toggle" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold hover:opacity-80 cursor-pointer" aria-expanded="false">▸ 展開每周焦點清單</button></div><div id="ds-weekly-body" class="space-y-3 hidden">
-      <!-- 要關注邊隻 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">🟡 待週五確認</h3>
-            <span id="ds-wait-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-          </div>
-          <div id="ds-wait"></div>
-        </div>
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">🚨 派貨警號中</h3>
-            <span id="ds-dist-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-          </div>
-          <div id="ds-dist"></div>
-        </div>
-      </div>
-
-      <!-- 賣出信號 vs 買入對照 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">📤 本週新離場</h3>
-            <span id="ds-exit-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-          </div>
-          <div id="ds-exits"></div>
-        </div>
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">🚀 本週新買入</h3>
-            <span id="ds-buy-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-          </div>
-          <div id="ds-buys"></div>
-        </div>
-      </div>
-      </div>
-      </div>
-      <p class="ds-hide-classic text-[11px] leading-relaxed text-[var(--muted-foreground)]">💡 計法：狀態以 summary.json v15_cat 為準（V15_NEW_BUY / V15_WAIT / V15_NEW_EXIT / V15_HOLD / V15_BEAR），唔係重新定義。買入於週一開盤執行，平日「今日新買入」為 0 屬正常；待週五確認須等週五收市守得住 3 週頂先買入。回測口徑為 627 隻大盤成份股等權組合，掃描範圍為近 3,000 隻。</p>
-      <div class="ds-hide-classic flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
     </section>
 
+    <!-- ② 我嘅持倉警報（有持有先顯示） -->
+    <div id="ds-hold-alerts" class="rounded-xl border p-3.5 space-y-2 text-xs" style="display:none;border-color:var(--error);background:rgba(220,38,38,0.06)"></div>
 
-    <!-- ==================== 週五提醒＋週一執行清單 ==================== -->
-    <section id="weekly-lists" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
+    <!-- ③ 今日要做咩：要買／要賣／留意／最強 10 隻 -->
+    <section id="today-actions" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold tracking-tight">🗓️ 週五提醒＋週一執行清單</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">星期五收市確認買入／離場，星期一開盤執行。全部由 summary.json 即時計出。</p>
-        </div>
-        <div class="flex items-center gap-2">
-        <span id="wl-phase" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]"></span>
-        <button type="button" id="btn-weekly-lists-toggle" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold hover:opacity-80 cursor-pointer" aria-expanded="false">▸ 展開週五／週一清單</button>
+        <h2 class="text-base font-bold tracking-tight">✅ 今日要做咩</h2>
+        <span id="wl-phase" class="text-[11px] text-[var(--muted-foreground)]"></span>
       </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="ta-tabs" class="inline-flex flex-wrap rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5" role="tablist"></div>
+        <div id="ta-mkt-tabs" class="inline-flex flex-wrap rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5" role="tablist"></div>
       </div>
-      <div id="weekly-lists-body" class="hidden space-y-3">
-    <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">⏰ 時間要講老實：美股星期五收市係星期六約 05:00 HKT，第一個有齊星期五數據嘅更新係星期六 06:30——「週五已確認」清單喺星期六更新嗰陣出現；「星期一執行清單」由星期一 06:30 更新出（港股 09:30 開市之前）。星期五晚唔會有，唔好等。每日 TrendShield 電郵（mets-engine 發）都有確認買入／待確認內容，可配合呢版站內清單一齊睇。</p>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">✅ 週五已確認買入</h3>
-            <span id="wl-fri-buy-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-          </div>
-          <p class="text-[11px] text-[var(--muted-foreground)]">① 已確認——星期一開盤執行；同一批股會再喺下面「星期一執行清單」出現。</p>
-          <div id="wl-fri-buys"></div>
-        </div>
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">📤 週五已確認離場</h3>
-            <span id="wl-fri-exit-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-          </div>
-          <p class="text-[11px] text-[var(--muted-foreground)]">① 已確認——星期一開盤離場。</p>
-          <div id="wl-fri-exits"></div>
-        </div>
-      </div>
-      <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold">🚀 星期一執行清單（開盤買入）</h3>
-          <span id="wl-mon-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-        </div>
-        <p class="text-[11px] text-[var(--muted-foreground)]">② 今日執行——下面係星期一開盤要買嘅股：照「買入位」買，實際成交價係開盤價，可能同星期五收市價有差距。</p>
-        <div id="wl-mon-buys"></div>
-      </div>
-      <p id="wl-wait-note" class="text-[11px] leading-relaxed text-[var(--muted-foreground)]"></p>
-      <div class="flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
-        </div>
-  </section>
-    </div>
-    <div id="view-radar" class="space-y-4">
-      
+      <p id="ta-note" class="text-[11px] leading-relaxed text-[var(--muted-foreground)]"></p>
+      <div id="ta-body"></div>
+    </section>
+
+    <!-- ④ 我的自選（由查股頁搬過嚟） -->
     <!-- ==================== 我的組合（自選＋持有 · localStorage，只存喺呢個瀏覽器） ==================== -->
     <section id="my-portfolio" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-bold tracking-tight">⭐ 我的組合</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">只睇自己嗰 10–20 隻：METS 狀態、現價、16W 底、熔斷價、距離 %，每隻連 K 線。</p>
+          <h2 class="text-base font-bold tracking-tight">⭐ 我的自選／持倉</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">加入你跟緊嘅股，剔「持有」就會喺上面出警報。</p>
         </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">localStorage · 只存喺呢個瀏覽器</span>
+        <span class="text-[11px] text-[var(--muted-foreground)]">只存喺呢部機嘅瀏覽器</span>
       </div>
-      <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">⚠️ 自選同持有紀錄只儲存喺呢個瀏覽器，唔會跨裝置同步；清瀏覽器數據會唔見。網站本身唔發電郵／推送——持有股出警號／離場會喺每日摘要頂部「你的持倉警報」顯示，記得每日返嚟睇；每日 TrendShield 電郵由 mets-engine 嗰邊發，持倉警報要加落電郵要喺嗰邊改。</p>
       <div class="flex flex-wrap items-center gap-2">
         <input id="mypf-search" type="text" placeholder="輸入代號／中文名／英文名，例如 00700、騰訊、AAPL" class="flex-1 min-w-[220px] px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono" autocomplete="off" />
         <button id="mypf-add" class="px-3 py-2 rounded-lg font-bold cursor-pointer" style="background:var(--primary);color:#fff">＋ 加入自選</button>
@@ -598,10 +477,77 @@
       <div id="mypf-summary" class="flex flex-wrap gap-1.5"></div>
       <div id="mypf-holdings"></div>
       <div id="mypf-table"></div>
-      <p class="text-[11px] text-[var(--muted-foreground)]">持有：剔「持有」再填入場價／入場日，未實現盈虧用現價對入場價計。中文名取自選股器對照表（repo profiles 得 105 隻真正中文名，其餘用對照表／英文名，唔估）。</p>
-      <div class="flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
     </section>
 
+
+    <!-- ⑤ 完整明細（舊版所有清單，預設收埋） -->
+    <details id="ds-more" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 text-xs">
+      <summary class="cursor-pointer select-none text-sm font-bold">📂 完整明細清單 <span class="text-[11px] font-normal text-[var(--muted-foreground)]">今日／本週／週五確認，可排序</span></summary>
+      <div class="mt-3 space-y-3">
+      <div id="ds-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      <div id="ds-view-daily" class="space-y-3"><div id="ds-daily-body" class="space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">📤 今日新離場</h3><span id="ds-today-exit-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="ds-today-exits" class="max-h-[420px] overflow-y-auto"></div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">🚨 今日新派貨警號</h3><span id="ds-today-dist-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="ds-today-dist" class="max-h-[420px] overflow-y-auto"></div>
+        </div>
+      </div>
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">🏆 評分最高 10 隻</h3><span id="ds-top10-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+        <div id="ds-top10"></div>
+      </div>
+      </div></div>
+      <div id="ds-view-weekly" class="space-y-3"><div id="ds-weekly-body" class="space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">🟡 待週五確認</h3><span id="ds-wait-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="ds-wait" class="max-h-[420px] overflow-y-auto"></div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">🚨 派貨警號中</h3><span id="ds-dist-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="ds-dist" class="max-h-[420px] overflow-y-auto"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">📤 本週新離場</h3><span id="ds-exit-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="ds-exits" class="max-h-[420px] overflow-y-auto"></div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">🚀 本週新買入</h3><span id="ds-buy-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="ds-buys" class="max-h-[420px] overflow-y-auto"></div>
+        </div>
+      </div>
+      </div></div>
+      <section id="weekly-lists" class="space-y-3">
+      <div id="weekly-lists-body" class="space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">✅ 週五已確認買入</h3><span id="wl-fri-buy-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="wl-fri-buys"></div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">📤 週五已確認離場</h3><span id="wl-fri-exit-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+          <div id="wl-fri-exits"></div>
+        </div>
+      </div>
+      <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold">🚀 星期一開盤執行</h3><span id="wl-mon-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span></div>
+        <div id="wl-mon-buys"></div>
+      </div>
+      <p id="wl-wait-note" class="text-[11px] leading-relaxed text-[var(--muted-foreground)]"></p>
+      </div>
+      </section>
+      <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">狀態以 summary.json 嘅 v15_cat 為準。買入喺星期一開盤執行；「待週五確認」要等星期五收市守得住 3 週頂先買。美股星期五收市後嘅清單，星期六 06:30 先更新。</p>
+      </div>
+    </details>
+    </div>
+    <div id="view-radar" class="space-y-4">
+      
   <!-- Primary Market Switcher (US / HK / ETF / All) + Market-Cap Filter + Sub-Index Strip -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 text-xs">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -623,7 +569,7 @@
     </section>
 
     <!-- 7 Live State KPI Cards (Scoped to Active Market / Index / Market Cap!) -->
-    <section id="signal-kpi-strip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-xs"></section>
+    <section id="signal-kpi-strip" class="hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-xs"></section>
 
     <!-- ETF Fund Flows Dashboard (Shown prominently in ETF Dedicated View, also toggleable!) -->
     <section id="etf-flow-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs"></section>
@@ -635,10 +581,10 @@
       <aside class="lg:col-span-4 xl:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
         <div class="p-3 border-b border-[var(--border)] space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold" id="wl-title">即時訊號清單</h2>
+            <h2 class="text-sm font-semibold" id="wl-title">股票清單</h2>
             <span id="wl-count" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
           </div>
-          <input id="wl-search" type="text" placeholder="搜尋代號 / 名稱 / 板塊 (如 NVDA、0700、TSM)" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          <input id="wl-search" type="text" placeholder="搜尋代號／名稱（如 NVDA、0700）" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
           <div id="wl-cats" class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5 text-xs"></div>
         </div>
         <div id="wl-list" class="divide-y divide-[var(--border)] max-h-[420px] lg:max-h-[750px] overflow-y-auto"></div>
@@ -682,24 +628,24 @@
               <button data-rng="65"   class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">3M</button>
               <button data-rng="130"  class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">6M</button>
               <button data-rng="252"  class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">1Y</button>
-              <button data-rng="504"  class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">2Y</button>
+              <button data-rng="504"  class="hidden rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">2Y</button>
               <button data-rng="756"  class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">3Y</button>
-              <button data-rng="1260" class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">5Y</button>
-              <button data-rng="2016" class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">8Y (全部)</button>
+              <button data-rng="1260" class="hidden rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">5Y</button>
+              <button data-rng="2016" class="rng-btn px-2 py-1 rounded-md border border-[var(--border)] font-mono">8Y</button>
               <span class="mx-1 text-[var(--border)]">|</span>
-              <button id="btn-zoom-in"  class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-mono" title="放大">＋</button>
-              <button id="btn-zoom-out" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-mono" title="縮小">－</button>
-              <button id="btn-reset"    class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]">重置8年</button>
+              <button id="btn-zoom-in"  class="hidden px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-mono" title="放大">＋</button>
+              <button id="btn-zoom-out" class="hidden px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-mono" title="縮小">－</button>
+              <button id="btn-reset"    class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]" title="返回預設">↺</button>
               <span class="mx-1 text-[var(--border)]">|</span>
-              <button id="btn-res-toggle" class="px-2.5 py-1 rounded-md border font-semibold transition-colors" title="一鍵開啟或熄滅「六指標共振 + 超買高沽 + K線高亮」圖層">⚡ 多指標共振：已熄滅</button>
+              <button id="btn-res-toggle" class="hidden px-2.5 py-1 rounded-md border font-semibold transition-colors" title="一鍵開啟或熄滅「六指標共振 + 超買高沽 + K線高亮」圖層">⚡ 多指標共振：已熄滅</button>
             </div>
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[var(--muted-foreground)]">
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-v15ch" type="checkbox" checked class="accent-[var(--primary)]" /><span>V15通道</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-v15ch" type="checkbox" checked class="accent-[var(--primary)]" /><span>止蝕通道</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-v15res" type="checkbox" checked class="accent-[#eab308]" /><span style="color:#d97706" class="font-semibold">抄底/共振清倉</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma10"  type="checkbox" checked class="accent-[#d97706]" /><span style="color:#d97706" class="font-semibold">10MA</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma20"  type="checkbox" checked class="accent-[#ea580c]" /><span style="color:#ea580c" class="font-semibold">20MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma10"  type="checkbox" class="accent-[#d97706]" /><span style="color:#d97706" class="font-semibold">10MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma20"  type="checkbox" class="accent-[#ea580c]" /><span style="color:#ea580c" class="font-semibold">20MA</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma50"  type="checkbox" checked class="accent-[#0284c7]" /><span style="color:#0284c7" class="font-semibold">50MA</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma100" type="checkbox" checked class="accent-[#9333ea]" /><span style="color:#9333ea" class="font-semibold">100MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma100" type="checkbox" class="accent-[#9333ea]" /><span style="color:#9333ea" class="font-semibold">100MA</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma200" type="checkbox" checked class="accent-[#94a3b8]" /><span class="font-semibold">200MA</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-sig"   type="checkbox" checked class="accent-[var(--primary)]" /><span>訊號</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-vol"   type="checkbox" checked class="accent-[var(--primary)]" /><span>量</span></label>
@@ -721,7 +667,7 @@
             <div id="score-trend-card" class="border-t border-[var(--border)] bg-[var(--background)]">
               <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 bg-[var(--card)]/70 border-b border-[var(--border)] text-xs">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-semibold">📈 綜合評分同步走勢（與上方股價時間軸對齊）</span>
+                  <span class="font-semibold">📈 綜合評分走勢</span>
                   <span id="score-hist-delta" class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]">--</span>
                 </div>
                 <div id="score-hist-hud" class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums"></div>
@@ -735,14 +681,14 @@
           <!-- Legend -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
             <div id="chart-legend" class="flex flex-wrap items-center gap-x-3 gap-y-1"></div>
-            <span class="font-mono">滾輪縮放 · 拖曳平移 · 評分與股價同步十字準線</span>
+            <span class="font-mono">滾輪縮放 · 拖曳平移</span>
           </div>
         </div>
 
         <!-- Lower Inspector: Checklist + 8-Year Signals Table -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
           <div class="xl:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
-            <h3 id="chk-title" class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">METS v15.1 即時結構護盾檢查表</h3>
+            <h3 id="chk-title" class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">訊號檢查表</h3>
             <div id="st-checklist" class="divide-y divide-[var(--border)] text-xs"></div>
           </div>
           <div class="xl:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
@@ -931,7 +877,7 @@
     <section id="backtest-highlights" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
         <div>
-          <h2 class="text-base font-bold tracking-tight">🏆 METS v15.1 實證回測亮點（8 年回報 +114% vs B&amp;H +281% · 零重繪 · 扣雙邊 0.20% 滑點）</h2>
+          <h2 id="bt-title" class="text-base font-bold tracking-tight">📊 8 年回測</h2>
           <p id="bt-meta" class="text-xs text-[var(--muted-foreground)] mt-0.5">正在載入最新 8 年 627 隻大盤成份股實測數據...</p>
         </div>
         <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
@@ -1048,24 +994,22 @@
     </section>
 
     <!-- Full Multi-Index Scanner & Ranking Leaderboard Table -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+    <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4"><summary class="cursor-pointer select-none text-sm font-bold">📋 完整排行榜 <span class="text-[11px] font-normal text-[var(--muted-foreground)]">評分、基本面、阻力支撐，可篩選排序</span></summary>
+    <section class="mt-3 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 id="scanner-title" class="text-sm font-semibold">🏆 美港股個股與 ETF 三維綜合評分排行榜 ＋ METS v15.1 即時掃描表</h2>
+          <h2 id="scanner-title" class="text-sm font-semibold">🏆 綜合評分排行榜</h2>
           <p id="all-trig-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <select id="trig-cat" class="px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
             <option value="ALL">狀態：全部顯示</option>
-            <option value="V15_NEW_BUY">🚀 V15 近10日新買點</option>
-            <option value="V15_HOLD">🟢 V15 主升持倉中</option>
-            <option value="V15_DIST">🚨 短線派貨警號</option>
-            <option value="RES_RECENT">⚡ 多指標共振 (近5日觸發)</option>
-            <option value="RES_DIP">🟡 抄底訊號 (近5日觸發)</option>
-            <option value="RES_CLEAR">💚 共振清倉 (近5日觸發)</option>
-            <option value="V15_WAIT">🟡 強勢觀察待突破</option>
-            <option value="V15_NEW_EXIT">📤 V15 近10日新離場</option>
-            <option value="V15_BEAR">🔴 弱勢空倉避險</option>
+            <option value="V15_NEW_BUY">🚀 新買入</option>
+            <option value="V15_HOLD">🟢 持有中</option>
+            <option value="V15_DIST">🚨 派貨警號</option>
+            <option value="V15_WAIT">🟡 就快突破</option>
+            <option value="V15_NEW_EXIT">📤 已離場</option>
+            <option value="V15_BEAR">🔴 弱勢</option>
           </select>
           <select id="trig-sort" class="px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
             <option value="score">🏆 排序：綜合評分 高→低（總排名）</option>
@@ -1102,12 +1046,13 @@
       </div>
       <div class="flex justify-end pt-1"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
     </section>
+    </details>
 
     </div><!-- /#view-radar -->
   <div id="view-strategy" class="hidden space-y-4"></div>
     
     <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4">
-      趨勢護盾 TrendShield（METS v15.1 主動趨勢引擎）· 美港股雷達（SP500/NDX/DJI/SOX/羅素2000/恒指/恒科/恒綜）· ETF 資金流 · 市場監察（市寬/AD/VIX/CNN/AAII）· <a href="methodology.html" class="font-semibold hover:underline" style="color:var(--primary)">方法論</a> · 每日自動更新（僅供研究參考，不構成投資建議）
+      趨勢護盾 TrendShield · METS v15.1 · <a href="methodology.html" class="font-semibold hover:underline" style="color:var(--primary)">方法論</a> · 每日自動更新 · 僅供參考，不構成投資建議
       <div class="mt-2"><button type="button" class="back-to-top px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer text-[11px] text-[var(--muted-foreground)]">↑ 返回最頂</button></div>
     </footer>
   </div>
@@ -1136,6 +1081,7 @@
   <script>
     // Supports BOTH external fetch (GitHub Pages) AND optional inline DATA injection
     let SUMMARY = null;
+    let FACTOR_REGIME = null;   // 由大市頁因子計出嘅美股／港股 Risk 狀態
     let LIVE_PORTFOLIO = null;
     let ETF_FLOWS = null;
     const CHART_CACHE = {};
@@ -1148,7 +1094,7 @@
     let activeCat = "ALL";     // ALL, V15_NEW_BUY, V15_HOLD, V15_WAIT, V15_NEW_EXIT, V15_BEAR, V15_DIST, RES_RECENT
     let etfFlowSort = "flow_1m_m";
     let selectedSym = null;
-    let viewBars = 2016;       // Default: Full 8-Year / 5-Year K-Line view!
+    let viewBars = 252;        // 預設 1 年
     let viewEnd = 0;
     let hoverIdx = null;
     let focusIdx = null;
@@ -1156,7 +1102,7 @@
     let dragStartX = 0;
     let dragStartEnd = 0;
 
-    const overlays = { v15ch: true, v15res: true, ma10: true, ma20: true, ma50: true, ma100: true, ma200: true, sig: true, vol: true, res: false };
+    const overlays = { v15ch: true, v15res: true, ma10: false, ma20: false, ma50: true, ma100: false, ma200: true, sig: true, vol: true, res: false };
     let chartTF = "D";
 
     function updateResToggleBtn() {
@@ -1503,7 +1449,7 @@
     function renderHeader() {
       const m = SUMMARY.meta;
       document.getElementById("hdr-meta").textContent =
-        `${m.version} · ${m.data_source} · 市場收盤日 ${m.market_date} · 系統建置 ${m.built_utc} · 涵蓋 ${m.counts.total} 檔股票與ETF`;
+        `${m.market_date} 收市 · 更新 ${m.built_utc}`;
       document.getElementById("hdr-badges").innerHTML = `
         <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">SPY ${m.spy_close} / 50SMA ${m.spy_sma50}</span>
         <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-semibold" style="color:var(${m.mkt_bull ? '--success' : '--warning'})">${m.mkt_state}</span>
@@ -1559,15 +1505,12 @@
       const clearCnt = sc.filter(x => Boolean(x.res_recent && x.res_last_type === "RES_SELL_CONFIRM")).length;
       const cats = [
         { k: "ALL", label: "全部" },
-        { k: "V15_NEW_BUY", label: "🚀新買" },
-        { k: "V15_HOLD", label: "🟢持倉" },
-        { k: "V15_DIST", label: `🚨破20MA${distCnt ? '(' + distCnt + ')' : ''}` },
-        { k: "RES_RECENT", label: `⚡共振${resCnt ? '(' + resCnt + ')' : ''}` },
-        { k: "RES_DIP", label: `🟡抄底(${dipCnt})` },
-        { k: "RES_CLEAR", label: `💚清倉(${clearCnt})` },
-        { k: "V15_WAIT", label: "🟡待破" },
-        { k: "V15_NEW_EXIT", label: "📤新離" },
-        { k: "V15_BEAR", label: "🔴熊市" },
+        { k: "V15_NEW_BUY", label: "🚀新買入" },
+        { k: "V15_HOLD", label: "🟢持有中" },
+        { k: "V15_WAIT", label: "🟡就快突破" },
+        { k: `V15_DIST`, label: `🚨派貨警號${distCnt ? '(' + distCnt + ')' : ''}` },
+        { k: "V15_NEW_EXIT", label: "📤已離場" },
+        { k: "V15_BEAR", label: "🔴弱勢" },
       ];
       document.getElementById("wl-cats").innerHTML = cats.map(c => {
         const on = activeCat === c.k;
@@ -1594,7 +1537,7 @@
       return v == null || Number.isNaN(v) ? "--" : `${v >= 0 ? '+' : ''}${Number(v).toFixed(dec)}%`;
     }
 
-    function renderWatchlist() {
+    function renderWatchlist(fromSelect = false) {
       const q = document.getElementById("wl-search").value.trim().toUpperCase();
       const rows = scopedStocks().filter(w => {
         if (activeCat === "V15_DIST") {
@@ -1622,11 +1565,11 @@
         const isEtf = Boolean(w.is_etf) || (w.indices || []).includes("ETF");
         const subLbl = (w.mkt === 'HK' || isEtf) ? w.name.split(' (')[0] : w.sector;
         const showResRow = (engine === "res" || activeCat === "RES_RECENT") && w.res_recent;
-        const statusTxt = showResRow ? `${w.res_last_lbl} (${(w.res_last_d || '').slice(5)})` : w.v15_status;
-        const statusCol = showResRow ? "--chart-2" : (w.v15_dist_alert ? "--chart-3" : v15CatColor(w.v15_cat));
+        const statusTxt = plainStatus(w);
+        const statusCol = w.v15_dist_alert ? "--chart-3" : v15CatColor(w.v15_cat);
         const gs = gradeStyle(w.score_grade);
         const scTxt = w.score_total != null ? `${w.score_grade} ${w.score_total.toFixed(0)}` : "--";
-        const triad = `動${Math.round(w.score_mom ?? 0)}·資${Math.round(w.score_flow ?? 0)}·${w.score_fund != null ? '基' + Math.round(w.score_fund) : 'ETF'}`;
+        const triad = `動能${Math.round(w.score_mom ?? 0)} 資金${Math.round(w.score_flow ?? 0)}${w.score_fund != null ? ' 基本' + Math.round(w.score_fund) : ''}`;
         return `
           <button data-sym="${w.symbol}" class="wl-row w-full text-left px-3 py-2.5 transition-colors hover:bg-[var(--background)]/70 ${sel ? 'bg-[var(--background)] border-l-2 border-l-[var(--primary)]' : ''}">
             <div class="flex items-center justify-between gap-1.5">
@@ -1650,6 +1593,8 @@
       }).join("") : `<div class="p-4 text-center text-xs text-[var(--muted-foreground)]">無符合條件的股票</div>`;
 
       document.querySelectorAll(".wl-row").forEach(b => b.addEventListener("click", () => selectStock(b.dataset.sym)));
+      // 預設跟清單第一隻：轉篩選／搜尋後，如果而家揀緊嘅股唔喺清單，就自動揀第一隻
+      if (!fromSelect && selectedSym !== null && rows.length && !rows.some(r => r.symbol === selectedSym)) selectStock(rows[0].symbol);
     }
 
     function _calcSMA(arr, period, offset) {
@@ -1764,7 +1709,7 @@
     async function selectStock(sym, jumpBarIdx = null) {
      if (typeof activePage !== "undefined" && activePage !== "radar") setActivePage("radar");
       selectedSym = sym;
-      renderWatchlist();
+      renderWatchlist(true);
       const chart = await loadChartData(sym);
       if (!chart) return;
       const n = chart.bars.length;
@@ -1942,9 +1887,9 @@
       if (!info) return;
       document.getElementById("chk-title").textContent = engine === "res"
         ? "⚡ 多指標共振即時檢查表"
-        : "METS v15.1 即時結構護盾檢查表";
+        : "訊號檢查表";
       document.getElementById("sig-tbl-title").textContent = engine === "v15"
-        ? "該股近 8 年全部 METS v15.1 進出信號（點擊定位K線）"
+        ? "近 8 年買賣訊號（撳一行跳去 K 線）"
         : engine === "res"
           ? "該股近 8 年全部「多指標共振」信號（點擊定位K線與TP/SL）"
           : "該股近 8 年 V14 趨勢突破信號（點擊定位K線）";
@@ -1955,12 +1900,12 @@
         <span><strong style="color:#2563eb">▉ 藍K</strong> SELL/背離</span>
         <span><strong style="color:#db2777">▉ 紫K</strong> 順勢空</span>
         <span><strong style="color:#16a34a">▼共振清倉</strong></span>
-        <span><strong style="color:#c026d3">RP!</strong> 超買預警</span>
+        <span><strong style="color:#c026d3">超買</strong> 超買預警</span>
       `;
       document.getElementById("chart-legend").innerHTML = engine === "res" ? `
         ${resLegend}
         <span>━━ <strong style="color:#ea580c">20MA</strong></span>
-        <span>━━ <strong style="color:#0284c7">60MA</strong></span>
+        <span>━━ <strong style="color:#0284c7">50MA</strong></span>
         <span>━━ <strong style="color:#ff8800">120MA</strong></span>
         <span>╌╌ <strong style="color:var(--muted-foreground)">200MA</strong></span>
       ` : engine === "v15" ? `
@@ -1968,10 +1913,11 @@
         <span>▲ <strong style="color:var(--warning)">待確認</strong> 週中預告</span>
         <span>▼ <strong style="color:#ea580c">派貨</strong> 異常放量轉弱</span>
         <span>▼ <strong style="color:var(--error)">EXIT</strong> 主動護盾離場</span>
+        ${overlays.v15res && !overlays.res ? '<span>▲ <strong style="color:#d97706">抄底</strong> 超賣反轉</span><span><strong style="color:#16a34a">▼共振清倉</strong></span><span><strong style="color:#c026d3">超買</strong> 超買預警</span>' : ''}
         ${overlays.res ? resLegend : ''}
         <span>━━ <strong style="color:#d97706">10MA</strong></span>
         <span>━━ <strong style="color:#ea580c">20MA</strong></span>
-        <span>━━ <strong style="color:#0284c7">60MA</strong></span>
+        <span>━━ <strong style="color:#0284c7">50MA</strong></span>
         <span>━━ <strong style="color:#9333ea">100MA</strong></span>
         ${overlays.ma120 ? '<span>━━ <strong style="color:#ff8800">120MA</strong></span>' : ''}
         <span>╌╌ <strong style="color:var(--muted-foreground)">200MA</strong></span>
@@ -1984,7 +1930,7 @@
         ${overlays.res ? resLegend : ''}
         <span>━━ <strong style="color:#d97706">10MA</strong></span>
         <span>━━ <strong style="color:#ea580c">20MA</strong></span>
-        <span>━━ <strong style="color:#0284c7">60MA</strong></span>
+        <span>━━ <strong style="color:#0284c7">50MA</strong></span>
         <span>━━ <strong style="color:#9333ea">100MA</strong></span>
         <span>╌╌ <strong style="color:var(--muted-foreground)">200MA</strong></span>
       `;
@@ -2003,15 +1949,14 @@
         ["8. V15.1 主動護盾狀態", info.v15_in_pos && !info.v15_dist_alert, info.v15_status, info.v15_dist_alert ? "--chart-3" : null],
       ];
       const checks = engine === "res" ? resChecks : [
-        ["1. V15.1 當前主動狀態", info.v15_in_pos && !info.v15_dist_alert, info.v15_status, info.v15_dist_alert ? "--chart-3" : null],
-        ["2. 🚨 短線派貨警號", !info.v15_dist_alert && info.v15_in_pos, distRowTxt, info.v15_dist_alert ? "--chart-3" : null],
-        ["3. ⚡ 多指標共振 (近5日)", Boolean(info.res_recent), info.res_recent ? `${info.res_last_lbl} (${info.res_last_d})` : (info.res_all_bull ? "多頭共振中" : "無新觸發"), info.res_recent ? "--chart-2" : null],
-        ["4. 長期趨勢濾網", info.v15_above200, info.v15_above200 ? `🟢 多頭區` : `🔴 弱勢區`],
-        ["5. 關鍵阻力（進場觸發）", info.v15_res3 != null && info.close > info.v15_res3, `${fmtNum(info.v15_res3)} (${info.v15_dist_res >= 0 ? '+' : ''}${info.v15_dist_res}%)`],
-        ["6. 結構支撐（護盾）", info.v15_sup16 != null && info.close > info.v15_sup16, `${fmtNum(info.v15_sup16)} (+${info.v15_dist_sup}%)`],
-        ["7. 動態風險防線", info.v15_stop != null && info.close > info.v15_stop, `${fmtNum(info.v15_stop)} (-${info.v15_stop_pct}%)`],
-        ["8. 近 8 年 V15 交易表現", info.v15_5y_wr >= 50, `${info.v15_5y_n} 筆 · 勝率 ${info.v15_5y_wr}%`],
-        ["9. 中長期相對強度", info.rs60 > 0, `${info.rs60 >= 0 ? '+' : ''}${info.rs60}% / ${info.rs120 >= 0 ? '+' : ''}${info.rs120}%`],
+        ["1. 目前狀態", info.v15_in_pos && !info.v15_dist_alert, info.v15_status, info.v15_dist_alert ? "--chart-3" : null],
+        ["2. 派貨警號", !info.v15_dist_alert && info.v15_in_pos, distRowTxt, info.v15_dist_alert ? "--chart-3" : null],
+        ["3. 長期趨勢（200 日線）", info.v15_above200, info.v15_above200 ? `🟢 多頭區` : `🔴 弱勢區`],
+        ["4. 突破位（3 週高）", info.v15_res3 != null && info.close > info.v15_res3, `${fmtNum(info.v15_res3)} (${info.v15_dist_res >= 0 ? '+' : ''}${info.v15_dist_res}%)`],
+        ["5. 支撐位（16 週低）", info.v15_sup16 != null && info.close > info.v15_sup16, `${fmtNum(info.v15_sup16)} (+${info.v15_dist_sup}%)`],
+        ["6. 止蝕位", info.v15_stop != null && info.close > info.v15_stop, `${fmtNum(info.v15_stop)} (-${info.v15_stop_pct}%)`],
+        ["7. 近 8 年勝率", info.v15_5y_wr >= 50, `${info.v15_5y_n} 筆 · 勝率 ${info.v15_5y_wr}%`],
+        ["8. 相對強度（60/120 日）", info.rs60 > 0, `${info.rs60 >= 0 ? '+' : ''}${info.rs60}% / ${info.rs120 >= 0 ? '+' : ''}${info.rs120}%`],
       ];
       document.getElementById("st-checklist").innerHTML = checks.map(([k, ok, txt, forceCol]) => `
         <div class="py-1.5 flex items-center justify-between gap-2">
@@ -2372,14 +2317,14 @@
         if (count <= 320 && chart.resRpIdx) {
           ctx.save();
           ctx.fillStyle = "#c026d3";
-          ctx.font = "bold 9.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.font = 'bold 10px -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif';
           ctx.textAlign = "center";
           ctx.textBaseline = "bottom";
           for (const idx of chart.resRpIdx) {
             if (idx < start || idx >= end) continue;
             const px = xOf(idx);
             const py = Math.max(pad.top + 12, yOf(bars[idx][2]) - 3);
-            ctx.fillText("RP!", px, py);
+            ctx.fillText("超買", px, py);
           }
           ctx.restore();
         }
@@ -3037,6 +2982,8 @@
       const idxList = BACKTEST.indices_8y || BACKTEST.indices_5y || [];
       const all8 = idxList.find(x => x.key === "ALL") || {};
 
+      try { const A = (BACKTEST.indices_8y || []).find(x => x.key === "ALL"); if (A) document.getElementById("bt-title").textContent =
+        `📊 8 年回測（${A.stocks} 隻等權）：回報 ${A.port_v15_ret >= 0 ? "+" : ""}${A.port_v15_ret}%（買入持有 +${A.port_bh_ret}%）· 最大回撤 ${A.port_v15_dd}%（買入持有 ${A.port_bh_dd}%）`; } catch (e) {}
       document.getElementById("bt-meta").textContent =
         `627 隻大盤成份股（五大指數股票＋22隻 ETF 專區）近 8 年實測 (${BACKTEST.period_8y || BACKTEST.period_5y}) · 重算時間 ${BACKTEST.generated_utc}`;
 
@@ -3569,30 +3516,29 @@
     const monHover = { breadth: null, adline: null, adr: null, vix: null, cnn: null, aaii: null };
 
    const _vStrat = document.getElementById("view-strategy"); if (_vStrat) ["strategy-guide", "backtest-highlights", "live-portfolio"].forEach(id => { const el = document.getElementById(id); if (el) _vStrat.appendChild(el); });
+    // 大市頁：風險橫額 → 市場闊度 → 宏觀
+    (function () {
+      const vMon = document.getElementById("view-monitor"), vMac = document.getElementById("view-macro"), reg = document.getElementById("regime-banner");
+      if (vMon && vMac && vMac.parentNode) vMac.parentNode.insertBefore(vMon, vMac);
+      if (reg && vMon && vMon.parentNode) vMon.parentNode.insertBefore(reg, vMon);
+    })();
     function setActivePage(page, updateHash = true) {
-   activePage = page === "daily" ? "daily" : page === "monitor" ? "monitor" : page === "macro" ? "macro" : page === "strategy" ? "strategy" : "radar"; const isMon = activePage === "monitor", isMac = activePage === "macro", isDaily = activePage === "daily", isStrat = activePage === "strategy"; const vDaily = document.getElementById("view-daily"), vStrat = document.getElementById("view-strategy"), vRad = document.getElementById("view-radar"), vMon = document.getElementById("view-monitor"), vMac = document.getElementById("view-macro"), engBox = document.getElementById("hdr-engine-box"); if (vRad) vRad.classList.toggle("hidden", isMon || isMac || isDaily || isStrat); if (vDaily) vDaily.classList.toggle("hidden", !isDaily); if (vStrat) vStrat.classList.toggle("hidden", !isStrat); if (vMon) vMon.classList.toggle("hidden", !isMon); if (vMac) vMac.classList.toggle("hidden", !isMac); if (engBox) engBox.classList.toggle("hidden", isMon || isMac || isDaily || isStrat); document.querySelectorAll(".page-nav-btn").forEach(btn => { const on = btn.dataset.page === activePage; btn.classList.toggle("is-active", on);
-      });
-
+      if (page === "monitor" || page === "macro") page = "market";
+      activePage = ["daily", "market", "strategy"].includes(page) ? page : "radar";
+      const isDaily = activePage === "daily", isMkt = activePage === "market", isStrat = activePage === "strategy", isRad = activePage === "radar";
+      const show = (id, on) => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !on); };
+      show("view-daily", isDaily); show("view-radar", isRad); show("view-strategy", isStrat);
+      show("view-monitor", isMkt); show("view-macro", isMkt); show("regime-banner", isMkt);
+      document.querySelectorAll(".page-nav-btn").forEach(btn => btn.classList.toggle("is-active", btn.dataset.page === activePage));
       if (updateHash) {
-        if (isMon) history.replaceState(null, "", "#market-monitor"); else if (isStrat) history.replaceState(null, "", "#strategy-backtest");
-        else if (isMac) history.replaceState(null, "", "#macro-monitor"); else if (isDaily) history.replaceState(null, "", "#daily-focus");
-        else if (window.location.hash === "#daily-focus" || window.location.hash === "#market-monitor" || window.location.hash === "#macro-monitor" || window.location.hash === "#strategy-backtest") {
-          history.replaceState(null, "", window.location.pathname + window.location.search);
-        }
+        const h = isDaily ? "#today" : isMkt ? "#market" : isStrat ? "#strategy" : null;
+        if (h) history.replaceState(null, "", h); else history.replaceState(null, "", window.location.pathname + window.location.search);
       }
-
-      if (isMon) {
-        renderMarketMonitor();
-        requestAnimationFrame(() => drawAllMonitorCharts());
-      } else if (isMac) {
-        renderMacroMonitor();
-        requestAnimationFrame(() => drawAllMacroCharts());
-      } else if (isStrat) { requestAnimationFrame(() => drawBacktestCurve()); } else {
-        requestAnimationFrame(() => {
-          drawKLine();
-          drawBacktestCurve();
-        });
-      }
+      if (isMkt) {
+        renderMarketMonitor(); renderMacroMonitor();
+        requestAnimationFrame(() => { drawAllMonitorCharts(); drawAllMacroCharts(); if (typeof drawAllRegime3yCharts === "function") drawAllRegime3yCharts(); });
+      } else if (isStrat) { requestAnimationFrame(() => drawBacktestCurve()); }
+      else if (isRad) { requestAnimationFrame(() => drawKLine()); }
     }
 
     document.querySelectorAll(".page-nav-btn").forEach(b => b.addEventListener("click", () => {
@@ -3664,9 +3610,9 @@
       const benchSym = brObj.bench || "SPY";
       document.getElementById("mon-meta").textContent =
         `廣度口徑：${scopeLbl} (${brObj.count || 0} 檔成分股 · 截至 ${br.date || '--'}) · 情緒數據更新：${MARKET_MONITOR.updated_utc || '--'} · 顯示區間：${MON_RANGE_LABELS[monRange] || monRange}`;
-      document.getElementById("mon-t-breadth").textContent = `📊 ${scopeLbl} 市寬（站上 20 / 50 / 200 日均線比例）`;
-      document.getElementById("mon-t-adline").textContent = `📈 ${scopeLbl} 騰落指標（AD Line）與 ${benchSym} 對照`;
-      document.getElementById("mon-t-adr").textContent = `⚖️ ${scopeLbl} 升跌比率（10 日平滑 ADR ＋ 每日上漲佔比）`;
+      document.getElementById("mon-t-breadth").textContent = `📊 ${scopeLbl} 市寬（企穩 20/50/200 日線比例）`;
+      document.getElementById("mon-t-adline").textContent = `📈 ${scopeLbl} 騰落線 vs ${benchSym}`;
+      document.getElementById("mon-t-adr").textContent = `⚖️ ${scopeLbl} 升跌比率（10 日）`;
       document.getElementById("mon-bench-leg").textContent = `${benchSym} 收市價（右軸）`;
 
       const brReg = br.pct50 == null ? "--"
@@ -4164,7 +4110,7 @@
     }
 
     function drawAllMonitorCharts() {
-      if (activePage !== "monitor" || !MARKET_MONITOR) return;
+      if (activePage !== "market" || !MARKET_MONITOR) return;
       drawMonBreadth();
       drawMonAdLine();
       drawMonAdr();
@@ -4552,7 +4498,7 @@
       });
     }
     document.querySelectorAll("[data-ds-view]").forEach(b => b.addEventListener("click", () => setDsView(b.dataset.dsView)));
-    setDsView("daily"); let dsDailyOpen = false; const dsDailyBtn = document.getElementById("btn-ds-daily-toggle"); if (dsDailyBtn) dsDailyBtn.addEventListener("click", () => { dsDailyOpen = !dsDailyOpen; const body = document.getElementById("ds-daily-body"); if (body) body.classList.toggle("hidden", !dsDailyOpen); dsDailyBtn.setAttribute("aria-expanded", dsDailyOpen ? "true" : "false"); dsDailyBtn.textContent = dsDailyOpen ? "▾ 收起本日焦點清單" : "▸ 展開本日焦點清單"; }); let dsWeeklyOpen = false; const dsWeeklyBtn = document.getElementById("btn-ds-weekly-toggle"); if (dsWeeklyBtn) dsWeeklyBtn.addEventListener("click", () => { dsWeeklyOpen = !dsWeeklyOpen; const body = document.getElementById("ds-weekly-body"); if (body) body.classList.toggle("hidden", !dsWeeklyOpen); dsWeeklyBtn.setAttribute("aria-expanded", dsWeeklyOpen ? "true" : "false"); dsWeeklyBtn.textContent = dsWeeklyOpen ? "▾ 收起每周焦點清單" : "▸ 展開每周焦點清單"; });
+    let dsDailyOpen = false; const dsDailyBtn = document.getElementById("btn-ds-daily-toggle"); if (dsDailyBtn) dsDailyBtn.addEventListener("click", () => { dsDailyOpen = !dsDailyOpen; const body = document.getElementById("ds-daily-body"); if (body) body.classList.toggle("hidden", !dsDailyOpen); dsDailyBtn.setAttribute("aria-expanded", dsDailyOpen ? "true" : "false"); dsDailyBtn.textContent = dsDailyOpen ? "▾ 收起本日焦點清單" : "▸ 展開本日焦點清單"; }); let dsWeeklyOpen = false; const dsWeeklyBtn = document.getElementById("btn-ds-weekly-toggle"); if (dsWeeklyBtn) dsWeeklyBtn.addEventListener("click", () => { dsWeeklyOpen = !dsWeeklyOpen; const body = document.getElementById("ds-weekly-body"); if (body) body.classList.toggle("hidden", !dsWeeklyOpen); dsWeeklyBtn.setAttribute("aria-expanded", dsWeeklyOpen ? "true" : "false"); dsWeeklyBtn.textContent = dsWeeklyOpen ? "▾ 收起每周焦點清單" : "▸ 展開每周焦點清單"; });
 
     // 返回最頂：每個 section 尾嘅掣（event delegation，唔使逐個綁）
     document.addEventListener("click", (e) => {
@@ -4587,21 +4533,7 @@
       const hkEl = document.getElementById("reg-hk-badge");
       const hdEl = document.getElementById("reg-headline");
       const banner = document.getElementById("regime-banner");
-      if (usEl) {
-        const s = toneStyle(reg.us_tone);
-        usEl.textContent = reg.us_badge;
-        usEl.style.color = s.fg; usEl.style.background = s.bg; usEl.style.borderColor = s.bd;
-      }
-      if (hkEl) {
-        const s = toneStyle(reg.hk_tone);
-        hkEl.textContent = reg.hk_badge;
-        hkEl.style.color = s.fg; hkEl.style.background = s.bg; hkEl.style.borderColor = s.bd;
-      }
-      if (hdEl) hdEl.textContent = reg.headline;
-      if (banner) {
-        const worst = (reg.us_tone === "off" || reg.hk_tone === "off") ? "off" : (reg.us_tone === "warn" || reg.hk_tone === "warn") ? "warn" : "on";
-        banner.style.borderColor = toneStyle(worst).bd;
-      }
+      applyFactorRegime();   // Risk 狀態一律由大市頁因子決定
         (async () => { const spyBadgeEl = document.getElementById("reg-spy-ma-badge"); const spyDetailEl = document.getElementById("reg-spy-ma-detail"); if (!spyBadgeEl && !spyDetailEl) return; try {
       const v = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : ""; const res = await fetch("./data/charts/SPY.json" + v); if (!res.ok) throw new Error("HTTP " + res.status); const data = await res.json(); const allC = (data.preC || []).concat((data.bars || []).map(b => b[4])).filter(x => Number.isFinite(x)); if (allC.length < 51) throw new Error("insufficient bars");
       const sma = (end, p) => { let s = 0; for (let i = end - p; i < end; i++) s += allC[i]; return s / p; }; const n = allC.length, ma10 = sma(n, 10), p10 = sma(n - 1, 10), ma20 = sma(n, 20), p20 = sma(n - 1, 20), ma50 = sma(n, 50), p50 = sma(n - 1, 50); const arr = (c, p) => c > p ? "↑" : c < p ? "↓" : "→"; const a10 = arr(ma10, p10), a20 = arr(ma20, p20), a50 = arr(ma50, p50);
@@ -4940,12 +4872,12 @@
     }
 
     function drawAllCb10yCharts() {
-      if (activePage !== "macro" || !MACRO_MONITOR?.central_banks) return;
+      if (activePage !== "market" || !MACRO_MONITOR?.central_banks) return;
       for (const cb of MACRO_MONITOR.central_banks) drawCentralBank10yChart(cb);
     }
 
     function drawAllMacroCharts() {
-      if (activePage !== "macro" || !MACRO_MONITOR) return;
+      if (activePage !== "market" || !MACRO_MONITOR) return;
       ensureMacroChartDOM();
       for (const cfg of MACRO_CHARTS) drawMacroChart(cfg);
       drawAllCb10yCharts();
@@ -5055,8 +4987,7 @@
 
     window.addEventListener("resize", () => {
       drawAllRegime3yCharts();
-      if (activePage === "monitor") drawAllMonitorCharts();
-      else if (activePage === "macro") drawAllMacroCharts();
+      if (activePage === "market") { drawAllMonitorCharts(); drawAllMacroCharts(); }
       else { drawKLine(); drawBacktestCurve(); }
     });
 
@@ -5150,8 +5081,7 @@
       const stocks = SUMMARY.stocks;
       const wd = ["日", "一", "二", "三", "四", "五", "六"][new Date(md + "T00:00:00").getDay()];
       const built = SUMMARY.meta.built_utc || "—";
-      document.getElementById("ds-meta").textContent =
-        `數據截至 ${md} 收市（星期${wd}）· summary.json 更新於 ${built.endsWith("UTC") ? built : built + " UTC"} · 覆蓋 ${fmtNum(c.total || stocks.length, 0)} 隻`;
+      document.getElementById("ds-meta").textContent = `${md}（星期${wd}）收市 · ${fmtNum(c.total || stocks.length, 0)} 隻`;
       document.getElementById("ds-scope").textContent = `掃描範圍 ${fmtNum(c.total || stocks.length, 0)} 隻 · 每日數據更新自動更新`;
       // 最高 conviction 頭 10 隻：每日即時計，score_total 最高，限 V15_NEW_BUY / V15_HOLD（榜單，唔係持倉）
       const top10 = stocks
@@ -5226,6 +5156,173 @@
       renderHoldAlerts();
       renderWeeklyLists();
       renderMyPf();
+      renderTodayActions();
+    }
+
+
+    // ==================== 簡化版：今日要做咩（要買／要賣／留意／最強 10 隻） ====================
+    function plainStatus(s) {
+      if (!s) return "--";
+      const m = (s.v15_status || "").match(/\(([+-]?\d+(?:\.\d+)?%)\)/);
+      const pct = m ? ` ${m[1]}` : "";
+      switch (s.v15_cat) {
+        case "V15_NEW_BUY": return `🚀 新買入${pct}`;
+        case "V15_HOLD": return s.v15_dist_alert ? `🚨 持有・派貨警號${pct}` : `🟢 持有中${pct}`;
+        case "V15_WAIT": return "🟡 就快突破";
+        case "V15_NEW_EXIT": return "📤 已離場";
+        case "V15_BEAR": return "🔴 弱勢・唔買";
+        default: return s.v15_status || "--";
+      }
+    }
+    let TA_TAB = "buy";
+    let TA_MKT = "SPLIT"; // "SPLIT" | "US" | "HK"
+    const TA_EXPANDED = {};
+    function renderTodayActions() {
+      const body = document.getElementById("ta-body");
+      if (!body || !SUMMARY || !SUMMARY.stocks) return;
+      const mdFallback = SUMMARY.meta.market_date || "";
+      const allStocks = SUMMARY.stocks;
+      const usAll = allStocks.filter(s => s.mkt !== "HK");
+      const hkAll = allStocks.filter(s => s.mkt === "HK");
+      const latestDateOf = (arr) => arr.reduce((m, s) => ((s.date || "") > m ? s.date : m), "") || mdFallback;
+      const mdUS = latestDateOf(usAll);
+      const mdHK = latestDateOf(hkAll);
+
+      const mine = new Map(myPfLoad().map(x => [x.sym.toUpperCase(), x]));
+      const isMine = s => mine.has(s.symbol.toUpperCase());
+      const mineFirst = (a, b) => (isMine(b) ? 1 : 0) - (isMine(a) ? 1 : 0);
+      const d3 = s => (s.close != null && s.v15_res3) ? (s.close / s.v15_res3 - 1) * 100 : null;
+
+      const buildMarketData = (arr, md) => {
+        const buys = arr.filter(s => s.v15_cat === "V15_NEW_BUY" && (s.v15_buy_d || "") >= md)
+          .sort((a, b) => mineFirst(a, b) || (b.score_total ?? -1) - (a.score_total ?? -1));
+        const sells = arr.filter(s => s.v15_cat === "V15_NEW_EXIT" && (s.v15_exit_d || "") >= md)
+          .sort((a, b) => mineFirst(a, b) || (b.mcap_b ?? 0) - (a.mcap_b ?? 0));
+        const waits = arr.filter(s => s.v15_cat === "V15_WAIT")
+          .sort((a, b) => mineFirst(a, b) || (d3(b) ?? -99) - (d3(a) ?? -99));
+        const dists = arr.filter(s => s.v15_dist_alert && s.v15_dist_d === md)
+          .sort((a, b) => mineFirst(a, b) || (b.mcap_b ?? 0) - (a.mcap_b ?? 0));
+        const watch = [...waits.map(s => ({ s, kind: "wait" })), ...dists.map(s => ({ s, kind: "dist" }))]
+          .sort((a, b) => mineFirst(a.s, b.s));
+        const top10 = arr.filter(s => s.v15_cat === "V15_NEW_BUY" || s.v15_cat === "V15_HOLD")
+          .sort((a, b) => (b.score_total ?? -1) - (a.score_total ?? -1)).slice(0, 10);
+        return { md, buys, sells, waits, dists, watch, top10 };
+      };
+
+      const usData = buildMarketData(usAll, mdUS);
+      const hkData = buildMarketData(hkAll, mdHK);
+
+      const activeBuyN = TA_MKT === "US" ? usData.buys.length : TA_MKT === "HK" ? hkData.buys.length : (usData.buys.length + hkData.buys.length);
+      const activeSellN = TA_MKT === "US" ? usData.sells.length : TA_MKT === "HK" ? hkData.sells.length : (usData.sells.length + hkData.sells.length);
+      const activeWatchN = TA_MKT === "US" ? usData.watch.length : TA_MKT === "HK" ? hkData.watch.length : (usData.watch.length + hkData.watch.length);
+      const activeWaitN = TA_MKT === "US" ? usData.waits.length : TA_MKT === "HK" ? hkData.waits.length : (usData.waits.length + hkData.waits.length);
+      const activeDistN = TA_MKT === "US" ? usData.dists.length : TA_MKT === "HK" ? hkData.dists.length : (usData.dists.length + hkData.dists.length);
+
+      const tabs = [
+        { k: "buy", label: "🟢 要買", n: activeBuyN, col: "--success" },
+        { k: "sell", label: "🔴 要賣", n: activeSellN, col: "--error" },
+        { k: "watch", label: "🟡 留意", n: activeWatchN, col: "--warning" },
+        { k: "top", label: "🏆 最強 10 隻", n: null, col: "--primary" },
+      ];
+      document.getElementById("ta-tabs").innerHTML = tabs.map(t => {
+        const on = TA_TAB === t.k;
+        return `<button type="button" data-ta="${t.k}" class="px-3 py-1.5 rounded-md font-bold cursor-pointer text-[13px]" style="${on ? `background:var(${t.col});color:#fff` : "color:var(--muted-foreground)"}">${t.label}${t.n != null ? ` <span class="font-mono">${t.n}</span>` : ""}</button>`;
+      }).join("");
+      document.querySelectorAll("#ta-tabs [data-ta]").forEach(b => b.addEventListener("click", () => { TA_TAB = b.dataset.ta; renderTodayActions(); }));
+
+      const mktTabs = [
+        { k: "SPLIT", label: "📊 港股＋美股" },
+        { k: "HK", label: "🇭🇰 港股" },
+        { k: "US", label: "🇺🇸 美股" },
+      ];
+      const mktWrap = document.getElementById("ta-mkt-tabs");
+      if (mktWrap) {
+        mktWrap.innerHTML = mktTabs.map(m => {
+          const on = TA_MKT === m.k;
+          return `<button type="button" data-tamkt="${m.k}" class="px-2.5 py-1.5 rounded-md font-bold cursor-pointer text-[12px]" style="${on ? "background:var(--primary);color:#fff" : "color:var(--muted-foreground)"}">${m.label}</button>`;
+        }).join("");
+        mktWrap.querySelectorAll("[data-tamkt]").forEach(b => b.addEventListener("click", () => { TA_MKT = b.dataset.tamkt; renderTodayActions(); }));
+      }
+
+      const notes = {
+        buy: activeBuyN ? "最新確認嘅買入訊號，每行有執行日（開盤買入）、買入位同止蝕位。按評分排，⭐ 係你自選／持有。" : "暫時冇要執行嘅新買入。新一批要等星期五收市確認（星期六早更新）。",
+        sell: "最新出咗離場訊號嘅股，按市值大細排；⭐ 你自選／持有嘅排最前。持有嘅話就要處理。",
+        watch: `🟡 就快突破 ${activeWaitN} 隻：要星期五收市企穩 3 週高位先會變買入；🚨 今日新派貨警號 ${activeDistN} 隻：放量跌穿 20 日線，持有可考慮減半。`,
+        top: "而家持有／新買入訊號之中，港股與美股各自綜合評分最高 10 隻（排名每日變，唔係持倉建議）。",
+      };
+      document.getElementById("ta-note").textContent = notes[TA_TAB];
+
+      const nm = s => escHtml(dsZh(s.symbol) || (s.name || s.symbol).split(" (")[0]);
+      const star = s => isMine(s) ? `<span title="你嘅自選／持有" class="text-[var(--warning)]">⭐</span>` : "";
+      const row = (s, right, sub) => `
+        <button type="button" data-sym="${escHtml(s.symbol)}" class="ta-row w-full text-left flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg hover:bg-[var(--background)] cursor-pointer">
+          <span class="min-w-0">
+            <span class="flex items-center gap-1.5 min-w-0">${star(s)}<b class="text-sm truncate">${nm(s)}</b><span class="font-mono text-[11px] font-bold shrink-0" style="color:var(--primary)">${escHtml(s.symbol)}</span></span>
+            <span class="block text-[11px] text-[var(--muted-foreground)] truncate">${sub}</span>
+          </span>
+          <span class="text-right shrink-0 font-mono tabular-nums">${right}</span>
+        </button>`;
+      const score = s => s.score_total == null ? "" : `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[11px] font-bold">${escHtml(s.score_grade || "")} ${fmtNum(s.score_total, 0)}</span>`;
+      const mktLbl = s => s.mkt === "HK" ? "港股" : (s.is_etf ? "ETF" : "美股");
+
+      const makeItems = (d) => {
+        if (TA_TAB === "buy") return d.buys.map(s => row(s,
+          `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]">${score(s)}</div>`,
+          `${mktLbl(s)} · 買入位 ${fmtNum(s.v15_buy_px)} · 止蝕 ${fmtNum(s.v15_stop)} · 執行 ${escHtml(s.v15_buy_d || "--")}`));
+        if (TA_TAB === "sell") return d.sells.map(s => row(s,
+          `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px] font-bold" style="${dsPctColor(s.v15_exit_pct)}">呢轉 ${dsPct(s.v15_exit_pct)}</div>`,
+          `${mktLbl(s)} · ${escHtml(s.v15_exit_why || "離場")} · 離場價 ${fmtNum(s.v15_exit_px)} · ${escHtml(s.v15_exit_d || "")}`));
+        if (TA_TAB === "watch") return d.watch.map(({ s, kind }) => kind === "wait"
+          ? row(s, `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]" style="${dsPctColor(d3(s))}">距突破 ${dsPct(d3(s))}</div>`,
+              `🟡 就快突破 · 3 週高位 ${fmtNum(s.v15_res3)} · ${mktLbl(s)}`)
+          : row(s, `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]" style="color:var(--error)">放量 ${s.v15_dist_volx == null ? "--" : fmtNum(s.v15_dist_volx, 1) + "x"}</div>`,
+              `🚨 派貨警號 · 跌穿 20 日線 · ${mktLbl(s)}`));
+        if (TA_TAB === "top") return d.top10.map((s, i) => row(s,
+          `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]">${score(s)}</div>`,
+          `#${i + 1} · ${plainStatus(s)} · ${mktLbl(s)}`));
+        return [];
+      };
+
+      const renderPanel = (title, mktKey, d, twoCol) => {
+        const items = makeItems(d);
+        const expKey = `${TA_TAB}:${mktKey}`;
+        const LIMIT = 10, full = Boolean(TA_EXPANDED[expKey]);
+        const shown = full ? items : items.slice(0, LIMIT);
+        const gridCls = twoCol ? "grid grid-cols-1 md:grid-cols-2 gap-x-4 divide-y md:divide-y-0 divide-[var(--border)]" : "divide-y divide-[var(--border)]";
+        const content = items.length
+          ? `<div class="${gridCls}">${shown.join("")}</div>` +
+            (items.length > LIMIT ? `<div class="pt-2"><button type="button" data-tamore="${expKey}" class="ta-more px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold cursor-pointer">${full ? "▴ 收返" : `▾ 顯示全部 ${items.length} 隻`}</button></div>` : "")
+          : `<div class="py-6 text-center text-[var(--muted-foreground)]">而家冇嘢要做 👍</div>`;
+        return `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/40 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+              <div class="font-bold text-sm">${title}</div>
+              <div class="flex items-center gap-1.5 font-mono text-[11px] text-[var(--muted-foreground)]">
+                <span>${escHtml(d.md)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-bold text-[var(--foreground)]">${items.length} 隻</span>
+              </div>
+            </div>
+            ${content}
+          </div>`;
+      };
+
+      if (TA_MKT === "SPLIT") {
+        body.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          ${renderPanel("🇭🇰 港股", "HK", hkData, false)}
+          ${renderPanel("🇺🇸 美股", "US", usData, false)}
+        </div>`;
+      } else if (TA_MKT === "HK") {
+        body.innerHTML = renderPanel("🇭🇰 港股", "HK", hkData, true);
+      } else {
+        body.innerHTML = renderPanel("🇺🇸 美股", "US", usData, true);
+      }
+
+      body.querySelectorAll(".ta-row").forEach(b => b.addEventListener("click", () => { selectStock(b.dataset.sym); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+      body.querySelectorAll(".ta-more").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.tamore;
+        TA_EXPANDED[k] = !TA_EXPANDED[k];
+        renderTodayActions();
+      }));
     }
 
     // ==================== 大市狀態一覽（Feature 3：全池狀態＋闊度＋風險狀態＋人話結論） ====================
@@ -5242,43 +5339,32 @@
       const sGrade = c.grade_s ?? stocks.filter(s => s.score_grade === "S").length;
       const chip = (label, n, colorVar) => `<span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] font-mono tabular-nums"><span class="font-sans text-[var(--muted-foreground)]">${label} </span><b style="color:var(${colorVar})">${fmtNum(n, 0)}</b></span>`;
       document.getElementById("ds-market-date").textContent = `數據截至 ${md} 收市 · 全池 ${fmtNum(c.total || stocks.length, 0)} 隻`;
-      document.getElementById("ds-market-counts").innerHTML =
-        chip("持有", holdN, "--success") + chip("本週新買入", buyN, "--success") +
-        chip("待週五確認", waitN, "--warning") + chip("本週新離場", exitN, "--error") +
-        chip("空倉", bearN, "--muted-foreground") + chip("S 級", sGrade, "--primary");
+      document.getElementById("ds-market-counts").innerHTML = "";
       // 闊度＋風險狀態（嚟自 macro_monitor.json；未載入就明寫）
-      const usRow = mm?.regime_3y?.us?.series?.slice(-1)[0] || null;
-      const hkRow = mm?.regime_3y?.hk?.series?.slice(-1)[0] || null;
-      const reg = mm?.regime || null;
-      const usB = usRow ? usRow[3] : null, usVix = usRow ? usRow[4] : null, usHy = usRow ? usRow[5] : null;
-      const hkB = hkRow ? hkRow[3] : null, hkB200 = hkRow ? hkRow[4] : null, hkAdr = hkRow ? hkRow[5] : null;
-      const bHtml = (usRow || hkRow)
-        ? `美股 &gt;50MA <b>${usB == null ? "--" : fmtNum(usB, 1) + "%"}</b>${usRow ? `（${usRow[0]}）` : ""} · VIX <b>${usVix == null ? "--" : fmtNum(usVix, 1)}</b> · HY OAS <b>${usHy == null ? "--" : fmtNum(usHy, 2) + "%"}</b><br>` +
-          `港股 &gt;50MA <b>${hkB == null ? "--" : fmtNum(hkB, 1) + "%"}</b> · &gt;200MA <b>${hkB200 == null ? "--" : fmtNum(hkB200, 1) + "%"}</b> · ADR <b>${hkAdr == null ? "--" : fmtNum(hkAdr, 2)}</b>${hkRow ? `（${hkRow[0]}）` : ""}`
-        : `闊度數據未載入（macro_monitor.json）`;
-      document.getElementById("ds-market-breadth").innerHTML = bHtml;
-      const tonePill = (label, tone) => {
-        const col = tone === "on" ? "--success" : tone === "off" ? "--error" : "--warning";
-        const txt = tone === "on" ? "Risk-On" : tone === "off" ? "Risk-Off" : "中性";
-        return `<span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] font-mono"><span class="font-sans text-[var(--muted-foreground)]">${label} </span><b style="color:var(${col})">${txt}</b></span>`;
-      };
-      document.getElementById("ds-market-regime").innerHTML = reg
-        ? tonePill("🇺🇸 美股", reg.us_tone) + tonePill("🇭🇰 港股", reg.hk_tone)
-        : `<span class="text-[var(--muted-foreground)]">風險狀態未載入（macro_monitor.json）</span>`;
-      // 一句人話結論：透明計分（規則寫喺頁面，唔係黑盒）
-      let pts = 0;
-      if (reg?.us_tone === "on") pts += 1; else if (reg?.us_tone === "off") pts -= 1;
-      if (reg?.hk_tone === "on") pts += 1; else if (reg?.hk_tone === "off") pts -= 1;
-      if (usB != null) pts += usB >= 50 ? 1 : usB < 40 ? -1 : 0;
-      if (hkB != null) pts += hkB >= 50 ? 1 : hkB < 40 ? -1 : 0;
-      if (buyN > exitN) pts += 1; else if (buyN < exitN) pts -= 1;
-      const verdict = pts >= 3
-        ? { t: "🟢 今日宜郁手：大市氣氛配合，新買入多過新離場，可跟 METS 訊號做嘢。", col: "--success" }
-        : pts <= -3
-          ? { t: "🔴 今日宜收手：大市偏弱＋闊度窄＋離場多過買入，嚴守止蝕，唔好亂加倉。", col: "--error" }
-          : { t: "🟡 今日觀望：訊號參差，唔宜大郁手；個別股跟返 METS 訊號，嚴守 16W 底／熔斷止蝕。", col: "--warning" };
+      // 全部參考大市頁因子（FACTOR_REGIME）
+      const F = FACTOR_REGIME;
+      const txt = t => t === "on" ? "Risk-On" : t === "off" ? "Risk-Off" : "中性";
+      const colOf = t => t === "on" ? "--success" : t === "off" ? "--error" : "--warning";
+      const pill = (label, v) => v
+        ? `<button type="button" data-goto-market class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] font-mono cursor-pointer hover:border-[var(--primary)]"><span class="font-sans text-[var(--muted-foreground)]">${label} </span><b style="color:var(${colOf(v.tone)})">${txt(v.tone)}</b> <span class="text-[11px] text-[var(--muted-foreground)]">${v.on}強 ${v.off}弱</span></button>`
+        : `<span class="px-2 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]">${label} 計算中…</span>`;
+      document.getElementById("ds-market-regime").innerHTML = pill("🇺🇸 美股", F?.us) + pill("🇭🇰 港股", F?.hk);
+      const facList = (label, v) => v ? `<div class="space-y-1"><div class="font-bold font-sans">${label}：<span style="color:var(${colOf(v.tone)})">${txt(v.tone)}</span> <span class="font-normal text-[var(--muted-foreground)]">（${v.n} 因子 · ${v.on} 強 ${v.off} 弱 · 淨分 ${v.net >= 0 ? "+" : ""}${v.net}）</span></div><div class="flex flex-wrap gap-1">${v.factors.map(f =>
+          `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]"><span class="font-sans">${escHtml(f.name)}</span> <b style="color:var(${colOf(f.tone)})">${escHtml(String(f.value))}</b></span>`).join("")}</div></div>` : "";
+      document.getElementById("ds-market-breadth").innerHTML = F
+        ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${facList("🇺🇸 美股", F.us)}${facList("🇭🇰 港股", F.hk)}</div>`
+        : `<span class="text-[var(--muted-foreground)]">計算緊大市因子…</span>`;
+      el.querySelectorAll("[data-goto-market]").forEach(b => b.addEventListener("click", () => setActivePage("market")));
+      const us = F?.us?.tone, hk = F?.hk?.tone;
+      const verdict = !F ? { t: "⏳ 計算緊大市因子…", col: "--muted-foreground" }
+        : us === "on" && hk === "on" ? { t: "🟢 宜郁手：美港股都係 Risk-On，可以跟訊號買。", col: "--success" }
+        : us === "off" && hk === "off" ? { t: "🔴 宜收手：美港股都係 Risk-Off，嚴守止蝕，唔好加倉。", col: "--error" }
+        : (us === "off" || hk === "off") && !(us === "on" || hk === "on") ? { t: `🟡 偏弱觀望：${us === "off" ? "美股" : "港股"} Risk-Off，少郁手，持倉守住止蝕。`, col: "--warning" }
+        : (us === "on" || hk === "on") && !(us === "off" || hk === "off") ? { t: `🟡 偏強觀望：${us === "on" ? "美股" : "港股"} Risk-On，可以揀強勢股細注跟。`, col: "--warning" }
+        : (us === "on" || hk === "on") ? { t: "🟡 觀望：美港股方向相反，跟返個別市場訊號。", col: "--warning" }
+        : { t: "🟡 觀望：美港股都係中性，少郁手，持倉守住止蝕。", col: "--warning" };
       document.getElementById("ds-market-verdict").innerHTML =
-        `<span style="color:var(${verdict.col})">${escHtml(verdict.t)}</span> <span class="font-mono text-xs text-[var(--muted-foreground)]">（大市分 ${pts >= 0 ? "+" : ""}${pts} 分）</span>`;
+        `<span style="color:var(${verdict.col})">${escHtml(verdict.t)}</span>`;
     }
 
     // ==================== 我的組合（Feature 1：自選＋持有 · localStorage） ====================
@@ -5400,9 +5486,8 @@
         const sumEl0 = document.getElementById("mypf-summary");
         if (sumEl0) sumEl0.innerHTML = "";
         tbl.innerHTML = `<div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
-          <p class="font-bold font-sans">未加入任何自選股</p>
-          <p class="text-[var(--muted-foreground)]">呢度係你自己嘅監察名單：加入想跟嘅股（10–20 隻就夠），每日返嚟睇佢哋嘅 METS 狀態、16W 底同熔斷價。</p>
-          <p class="text-[var(--muted-foreground)]">點加：上面輸入代號／中文名／英文名（例如 AAPL、騰訊、00700），撳「＋ 加入自選」。想記持倉就剔「持有」再填入場價／入場日；持倉一出派貨警號或者離場訊號，就會喺每日摘要頂部「你的持倉警報」顯示。</p>
+          <p class="font-bold font-sans">未有自選股</p>
+          <p class="text-[var(--muted-foreground)]">喺上面輸入代號或名稱（例如 AAPL、騰訊、00700）加入。剔「持有」再填入場價，有警號就會喺頂部提你。</p>
         </div>`;
         return;
       }
@@ -5472,19 +5557,20 @@
       const box = document.getElementById("ds-hold-alerts");
       if (!box) return;
       const list = myPfLoad().filter(x => x.holding);
+      if (typeof TA_TAB !== "undefined" && SUMMARY) renderTodayActions();
       if (!list.length || !SUMMARY || !SUMMARY.stocks) { box.style.display = "none"; box.innerHTML = ""; return; }
       const hits = list.map(it => ({ it, s: myPfFindStock(it.sym) })).filter(r => r.s && (r.s.v15_dist_alert || r.s.v15_cat === "V15_NEW_EXIT"));
       box.style.display = "";
       if (!hits.length) {
         box.style.borderColor = "var(--border)";
         box.style.background = "var(--background)";
-        box.innerHTML = `<h3 class="text-sm font-bold" style="color:var(--success)">✅ 你的持倉暫無警報</h3><p class="text-[11px] text-[var(--muted-foreground)]">持有 ${list.length} 隻，今日冇派貨警號、冇離場訊號。記住：呢度只係站內顯示，網站本身唔發電郵／推送；每日 TrendShield 電郵由 mets-engine 嗰邊發，持倉警報要加落電郵要喺嗰邊改。</p>`;
+        box.innerHTML = `<h3 class="text-sm font-bold" style="color:var(--success)">✅ 你嘅 ${list.length} 隻持倉今日冇警報</h3>`;
         return;
       }
       box.style.borderColor = "var(--error)";
       box.style.background = "rgba(220,38,38,0.06)";
-      box.innerHTML = `<h3 class="text-sm font-bold" style="color:var(--error)">🚨 你的持倉警報（${hits.length} 隻）</h3>
-        <p class="text-[11px] text-[var(--muted-foreground)]">以下持有股今日出咗派貨警號或者離場訊號，請即刻睇吓要唔要減倉／離場。</p>
+      box.innerHTML = `<h3 class="text-sm font-bold" style="color:var(--error)">🚨 你嘅持倉有 ${hits.length} 隻要處理</h3>
+        
         <div class="space-y-1.5">${hits.map(({ it, s }) => {
           const why = s.v15_cat === "V15_NEW_EXIT"
             ? `已離場（${escHtml(s.v15_exit_d || "")} · ${escHtml(s.v15_exit_why || "")} · 離場價 ${fmtNum(s.v15_exit_px)}）`
@@ -5529,8 +5615,9 @@
       let phase = "";
       try {
         const wdEn = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Hong_Kong", weekday: "short" }).format(new Date());
-        const map = { Mon: "今日星期一：執行日——星期一開盤執行清單（港股 09:30 前已更新）", Tue: "今日星期二：跟進持有，等星期五收市確認", Wed: "今日星期三：跟進持有，等星期五收市確認", Thu: "今日星期四：跟進持有，等星期五收市確認", Fri: "今日星期五：收市後確認——美股收市約星期六 05:00 HKT，確認清單星期六 06:30 更新先有", Sat: "今日星期六：週五已確認清單已出（06:30 更新），星期一執行清單同步可睇", Sun: "今日星期日：準備星期一執行" };
-        phase = map[wdEn] || "";
+        const map0 = { Mon: "今日星期一：執行日——星期一開盤執行清單（港股 09:30 前已更新）", Tue: "今日星期二：跟進持有，等星期五收市確認", Wed: "今日星期三：跟進持有，等星期五收市確認", Thu: "今日星期四：跟進持有，等星期五收市確認", Fri: "今日星期五：收市後確認——美股收市約星期六 05:00 HKT，確認清單星期六 06:30 更新先有", Sat: "今日星期六：週五已確認清單已出（06:30 更新），星期一執行清單同步可睇", Sun: "今日星期日：準備星期一執行" };
+        const mapS = { Mon: "星期一：開盤執行買賣", Tue: "星期二：跟住持倉", Wed: "星期三：跟住持倉", Thu: "星期四：跟住持倉", Fri: "星期五：收市後確認（星期六早更新）", Sat: "星期六：已確認清單出咗", Sun: "星期日：準備星期一執行" };
+        phase = mapS[wdEn] || "";
       } catch (e) { phase = ""; }
       const phaseEl = document.getElementById("wl-phase");
       if (phaseEl) phaseEl.textContent = phase;
@@ -5562,7 +5649,7 @@
          { key: "score", label: "綜合評分", num: true, val: s => s.score_total ?? null, fmt: s => `<td class="py-2 px-2 text-right font-bold" data-label="綜合評分">${s.score_total == null ? "--" : fmtNum(s.score_total, 1)}</td>` }],
         "score", -1, `暫時冇嘢要做——今個星期一冇要執行嘅買入。下一批要等週五（${dsFmtDate(new Date(new Date(md + "T00:00:00").getTime() + ((5 - new Date(md + "T00:00:00").getDay() + 7) % 7) * 86400000))}）收市確認，星期六 06:30 更新先有`);
       const wn = document.getElementById("wl-wait-note");
-      if (wn) wn.textContent = `待週五確認候選：${waitN} 隻（見每日摘要〈待週五確認〉）。呢啲要等星期五收市守得住 3 週頂，先會入下星期一執行清單。注意：週中熔斷離場唔係星期五確認，見每日摘要〈今日新離場／本週新離場〉。`;
+      if (wn) wn.textContent = `待週五確認 ${waitN} 隻：要星期五收市企穩 3 週高位，先會入下星期一執行清單。週中熔斷離場唔使等星期五。`;
     }
 
     // ==================== 實盤追蹤組合 Top 5（data/live_portfolio.json） ====================
@@ -5838,6 +5925,39 @@
       ];
       renderPills(usBox, usFactors);
       renderPills(hkBox, hkFactors);
+      const verdictOf = fs => { const on = fs.filter(f => f.tone === "on").length, off = fs.filter(f => f.tone === "off").length, net = on - off;
+        return { on, off, n: fs.length, net, tone: net >= 3 ? "on" : net <= -3 ? "off" : "warn", factors: fs }; };
+      FACTOR_REGIME = { us: verdictOf(usFactors), hk: verdictOf(hkFactors) };
+      applyFactorRegime();
+    }
+    // 將因子判斷寫落頂部標籤、大市頁標題／評語，再刷新今日頁
+    function applyFactorRegime() {
+      const F = FACTOR_REGIME;
+      const toneStyle = t => t === "on" ? { fg: "var(--success)", bg: "rgba(22,163,74,0.10)", bd: "rgba(22,163,74,0.38)" }
+        : t === "off" ? { fg: "var(--error)", bg: "rgba(220,38,38,0.10)", bd: "rgba(220,38,38,0.38)" }
+        : { fg: "var(--warning)", bg: "rgba(217,119,6,0.10)", bd: "rgba(217,119,6,0.38)" };
+      const txt = t => t === "on" ? "Risk-On" : t === "off" ? "Risk-Off" : "中性";
+      const ico = t => t === "on" ? "🟢" : t === "off" ? "🔴" : "🟡";
+      const badge = (id, label, v) => { const el = document.getElementById(id); if (!el) return;
+        if (!v) { el.textContent = `⏳ ${label} 計算中`; return; }
+        const st = toneStyle(v.tone); el.textContent = `${ico(v.tone)} ${label} ${txt(v.tone)} · ${v.on}強 ${v.off}弱`;
+        el.style.color = st.fg; el.style.background = st.bg; el.style.borderColor = st.bd; };
+      badge("reg-us-badge", "美股", F?.us); badge("reg-hk-badge", "港股", F?.hk);
+      const head = (id, v) => { const el = document.getElementById(id); if (!el || !v) return;
+        el.innerHTML = `<b style="color:${toneStyle(v.tone).fg}">${ico(v.tone)} ${txt(v.tone)}</b> <span class="font-mono font-normal text-[var(--muted-foreground)]">淨分 ${v.net >= 0 ? "+" : ""}${v.net}</span>`; };
+      head("reg-us-verdict", F?.us); head("reg-hk-verdict", F?.hk);
+      const hd = document.getElementById("reg-headline");
+      if (hd) {
+        if (!F) hd.textContent = "計算緊大市因子…";
+        else {
+          const line = (mkt, v) => { const w = v.factors.filter(f => f.tone === "off").map(f => f.name), g = v.factors.filter(f => f.tone === "on").map(f => f.name);
+            return `${ico(v.tone)} ${mkt} ${txt(v.tone)}：${v.n} 個因子 ${v.on} 強（${g.join("、") || "冇"}）、${v.off} 弱（${w.join("、") || "冇"}），淨分 ${v.net >= 0 ? "+" : ""}${v.net}。`; };
+          hd.textContent = `${line("美股", F.us)}　${line("港股", F.hk)}　規則：強 +1、弱 −1，淨分 ≥ +3 = Risk-On，≤ −3 = Risk-Off，其餘中性。`;
+        }
+      }
+      const banner = document.getElementById("regime-banner");
+      if (banner && F) { const worst = (F.us.tone === "off" || F.hk.tone === "off") ? "off" : (F.us.tone === "on" && F.hk.tone === "on") ? "on" : "warn"; banner.style.borderColor = toneStyle(worst).bd; }
+      if (SUMMARY && SUMMARY.stocks) renderMarketOverview();
     }
     async function fetchChartReturns(sym) { try { const v = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : ""; const res = await fetch("./data/charts/" + encodeURIComponent(sym) + ".json" + v); if (!res.ok) return [null, null, null]; const data = await res.json(); const allC = (data.preC || []).concat((data.bars || []).map(b => b[4])).filter(x => Number.isFinite(x)); const n = allC.length; if (n < 2) return [null, null, null]; const c0 = allC[n - 1]; const calc = d => (n > d && allC[n - 1 - d] !== 0) ? ((c0 - allC[n - 1 - d]) / allC[n - 1 - d]) * 100 : null; return [calc(10), calc(21), calc(63)]; } catch (_) { return [null, null, null]; } }
     async function renderSectorMomentum() {
@@ -6024,9 +6144,12 @@
         const urlSym = new URLSearchParams(window.location.search).get("sym");
         const defSym = (urlSym && SUMMARY.stocks.some(s => s.symbol.toUpperCase() === urlSym.toUpperCase()))
           ? SUMMARY.stocks.find(s => s.symbol.toUpperCase() === urlSym.toUpperCase()).symbol
-          : (SUMMARY.stocks.some(s => s.symbol === "NVDA") ? "NVDA" : SUMMARY.stocks[0].symbol);
+          : ((document.querySelector("#wl-list .wl-row") || {}).dataset?.sym || SUMMARY.stocks[0].symbol);
         await selectStock(defSym);
-        const initPage = (["#strategy-backtest", "#backtest-highlights", "#live-portfolio", "#strategy-guide"].includes(window.location.hash)) ? "strategy" : window.location.hash === "#my-portfolio" ? "radar" : window.location.hash === "#market-monitor" ? "monitor" : window.location.hash === "#macro-monitor" ? "macro" : "daily";
+        const hsh = window.location.hash;
+        const initPage = (["#strategy", "#strategy-backtest", "#backtest-highlights", "#live-portfolio", "#strategy-guide"].includes(hsh)) ? "strategy"
+          : (["#market", "#market-monitor", "#macro-monitor"].includes(hsh)) ? "market"
+          : (hsh === "#radar" || new URLSearchParams(window.location.search).get("sym")) ? "radar" : "daily";
         setActivePage(initPage, false);
       } catch (e) {
         document.getElementById("hdr-meta").textContent = "載入失敗：請透過網頁伺服器或 GitHub Pages 開啟 (./data/summary.json)";
