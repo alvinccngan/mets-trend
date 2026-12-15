@@ -1011,10 +1011,11 @@
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <select id="trig-cat" class="px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
             <option value="ALL">狀態：全部顯示</option>
+            <option value="RES_DIP">🟡 抄底訊號</option>
+            <option value="V15_SCOUT">🟦 初步建倉 (30%)</option>
             <option value="V15_NEW_BUY">🚀 新買入</option>
             <option value="V15_HOLD">🟢 持有中</option>
             <option value="V15_DIST">🚨 派貨警號</option>
-            <option value="RES_DIP">🟡 抄底訊號</option>
             <option value="RES_CLEAR">💚 共振清倉</option>
             <option value="V15_WAIT">🟡 就快突破</option>
             <option value="V15_NEW_EXIT">📤 已離場</option>
@@ -1185,6 +1186,7 @@
     }
     function sigColor(type) {
       if (type === "V15_BUY" || type === "BUY_BRK55") return cssVar("--success", "#22c55e");
+      if (type === "V15_SCOUT") return "#2563eb";
       if (type === "V15_EXIT") return cssVar("--error", "#ef4444");
       if (type === "V15_DIST") return "#ea580c";
       if (type === "V15_WATCH" || type === "V15_WARN" || type === "EARLY_TURN") return cssVar("--warning", "#f59e0b");
@@ -1476,14 +1478,16 @@
       const list = scopedStocks();
       const cnt = k => list.filter(x => x.v15_cat === k).length;
       const distCnt = list.filter(x => Boolean(x.v15_dist_alert)).length;
+      const scoutCnt = list.filter(x => Boolean(x.v15_scout_active)).length;
       const dipCnt = list.filter(x => Boolean(x.res_recent && (x.res_last_type === "RES_BUY" || x.res_last_type === "RES_BUYDIV"))).length;
       const clearCnt = list.filter(x => Boolean(x.res_recent && x.res_last_type === "RES_SELL_CONFIRM")).length;
       const kpis = [
         { cat: "ALL",          label: "📊 當前專區總標的",   val: list.length,        sub: "全數支援近 8 年 K 線", col: "--primary" },
-        { cat: "V15_NEW_BUY",  label: "🚀 V15 近10日新買點", val: cnt("V15_NEW_BUY"), sub: "右側趨勢確認進場",     col: "--success" },
+        { cat: "RES_DIP",      label: "🟡 抄底訊號",         val: dipCnt,             sub: "超賣反轉 / 底背離",    col: "--warning" },
+        { cat: "V15_SCOUT",    label: "🟦 初步建倉 (30%)",   val: scoutCnt,           sub: "空倉啟動 · 止蝕 −8%",  col: "--primary" },
+        { cat: "V15_NEW_BUY",  label: "🚀 V15 近10日新買點", val: cnt("V15_NEW_BUY"), sub: "右側趨勢確認 100%",    col: "--success" },
         { cat: "V15_HOLD",     label: "🟢 V15 主升持倉中",   val: cnt("V15_HOLD"),    sub: "主升結構抱倉護航",     col: "--chart-1" },
         { cat: "V15_DIST",     label: "🚨 短線派貨警號",     val: distCnt,            sub: "異常放量減倉提醒",     col: "--chart-3" },
-        { cat: "RES_DIP",      label: "🟡 抄底訊號",         val: dipCnt,             sub: "超賣反轉 / 底背離",    col: "--warning" },
         { cat: "RES_CLEAR",    label: "💚 共振清倉",         val: clearCnt,           sub: "六指標共振轉空清倉",   col: "--success" },
         { cat: "V15_WAIT",     label: "🟡 強勢觀察待突破",   val: cnt("V15_WAIT"),    sub: "多頭格局候突破",       col: "--warning" },
         { cat: "V15_NEW_EXIT", label: "📤 V15 近10日新離場", val: cnt("V15_NEW_EXIT"),sub: "趨勢轉弱 / 觸發護盾",  col: "--error" },
@@ -1509,16 +1513,18 @@
     function renderWatchlistCats() {
       const sc = scopedStocks();
       const distCnt = sc.filter(x => Boolean(x.v15_dist_alert)).length;
+      const scoutCnt = sc.filter(x => Boolean(x.v15_scout_active)).length;
       const resCnt = sc.filter(x => Boolean(x.res_recent)).length;
       const dipCnt = sc.filter(x => Boolean(x.res_recent && (x.res_last_type === "RES_BUY" || x.res_last_type === "RES_BUYDIV"))).length;
       const clearCnt = sc.filter(x => Boolean(x.res_recent && x.res_last_type === "RES_SELL_CONFIRM")).length;
       const cats = [
         { k: "ALL", label: "全部" },
+        { k: "RES_DIP", label: `🟡抄底${dipCnt ? '(' + dipCnt + ')' : ''}` },
+        { k: "V15_SCOUT", label: `🟦初步建倉${scoutCnt ? '(' + scoutCnt + ')' : ''}` },
         { k: "V15_NEW_BUY", label: "🚀新買入" },
         { k: "V15_HOLD", label: "🟢持有中" },
         { k: "V15_WAIT", label: "🟡就快突破" },
         { k: `V15_DIST`, label: `🚨派貨警號${distCnt ? '(' + distCnt + ')' : ''}` },
-        { k: "RES_DIP", label: `🟡抄底${dipCnt ? '(' + dipCnt + ')' : ''}` },
         { k: "RES_CLEAR", label: `💚共振清倉${clearCnt ? '(' + clearCnt + ')' : ''}` },
         { k: "V15_NEW_EXIT", label: "📤已離場" },
         { k: "V15_BEAR", label: "🔴弱勢" },
@@ -1553,6 +1559,8 @@
       const rows = scopedStocks().filter(w => {
         if (activeCat === "V15_DIST") {
           if (!w.v15_dist_alert) return false;
+        } else if (activeCat === "V15_SCOUT") {
+          if (!w.v15_scout_active) return false;
         } else if (activeCat === "RES_RECENT") {
           if (!w.res_recent) return false;
         } else if (activeCat === "RES_DIP") {
@@ -1578,6 +1586,9 @@
         const showResRow = (engine === "res" || activeCat === "RES_RECENT") && w.res_recent;
         const statusTxt = plainStatus(w);
         const statusCol = w.v15_dist_alert ? "--chart-3" : v15CatColor(w.v15_cat);
+        const scoutTag = w.v15_scout_active
+          ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(37,99,235,0.14);color:#1d4ed8" title="初步建倉 30% · 參考價 ${fmtNum(w.v15_scout_px)} · 止蝕 ${fmtNum(w.v15_scout_stop)} (-8%)">🟦初步30% ${(w.v15_scout_d || "").slice(5)}</span>`
+          : "";
         const resTag = (w.res_recent && (w.res_last_type === "RES_BUY" || w.res_last_type === "RES_BUYDIV"))
           ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(217,119,6,0.14);color:#b45309">🟡${w.res_last_type === "RES_BUYDIV" ? "抄底背離" : "抄底"} ${(w.res_last_d || "").slice(5)}</span>`
           : (w.res_recent && w.res_last_type === "RES_SELL_CONFIRM")
@@ -1601,7 +1612,7 @@
               </div>
             </div>
             <div class="mt-1 flex items-center justify-between gap-2 text-[11px]">
-              <span class="truncate font-medium" style="color:var(${statusCol})">${statusTxt}${resTag}</span>
+              <span class="truncate font-medium" style="color:var(${statusCol})">${statusTxt}${scoutTag}${resTag}</span>
               <span class="font-mono text-[var(--muted-foreground)] shrink-0">${triad}</span>
             </div>
           </button>
@@ -1925,7 +1936,8 @@
         <span>━━ <strong style="color:#ff8800">120MA</strong></span>
         <span>╌╌ <strong style="color:var(--muted-foreground)">200MA</strong></span>
       ` : engine === "v15" ? `
-        <span>▲ <strong style="color:var(--success)">BUY</strong> 確認買點</span>
+        <span>▲ <strong style="color:#2563eb">初步30%</strong> 初步建倉(−8%止蝕)</span>
+        <span>▲ <strong style="color:var(--success)">BUY</strong> 確認買點(100%)</span>
         <span>▲ <strong style="color:var(--warning)">待確認</strong> 週中預告</span>
         <span>▼ <strong style="color:#ea580c">派貨</strong> 異常放量轉弱</span>
         <span>▼ <strong style="color:var(--error)">EXIT</strong> 主動護盾離場</span>
@@ -2253,7 +2265,7 @@
             const py = Math.min(pad.top + priceH - 20, yOf(b[3]) + 12);
             ctx.beginPath(); ctx.moveTo(px, py - 7); ctx.lineTo(px - 6, py + 5); ctx.lineTo(px + 6, py + 5); ctx.closePath(); ctx.fill();
             ctx.textBaseline = "top";
-            const txt = s.type === "V15_BUY" ? "BUY" : s.type === "V15_WATCH" ? "待確認" : s.type === "EARLY_TURN" ? "50MA" : "BRK";
+            const txt = s.type === "V15_BUY" ? "BUY" : s.type === "V15_SCOUT" ? "初步30%" : s.type === "V15_WATCH" ? "待確認" : s.type === "EARLY_TURN" ? "50MA" : "BRK";
             ctx.fillText(txt, lblX, py + 7);
           }
           ctx.restore();
@@ -2394,6 +2406,7 @@
       const srt = document.getElementById("trig-sort").value;
       let rows = scopedStocks().filter(r =>
         cat === "V15_DIST" ? Boolean(r.v15_dist_alert)
+        : cat === "V15_SCOUT" ? Boolean(r.v15_scout_active)
         : cat === "RES_RECENT" ? Boolean(r.res_recent)
         : cat === "RES_DIP" ? Boolean(r.res_recent && (r.res_last_type === "RES_BUY" || r.res_last_type === "RES_BUYDIV"))
         : cat === "RES_CLEAR" ? Boolean(r.res_recent && r.res_last_type === "RES_SELL_CONFIRM")
@@ -2431,6 +2444,7 @@
           ? `<span class="text-[var(--muted-foreground)] font-sans">ETF (動能+資金流正規化)</span>`
           : `營${fmtPctSign(r.rev_yoy, 0)}${accHtml}${mgnHtml}${valHtml} · ${roeHtml}`;
         const macdTag = r.macd_gc ? ` <span class="text-[10px] font-sans font-bold px-1 rounded" style="background:rgba(37,99,235,0.12);color:var(--primary)" title="近5日觸發 MACD(12,26,9) 金叉 (+5分)">✨金叉</span>` : "";
+        const scoutPill = r.v15_scout_active ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(37,99,235,0.14);color:#1d4ed8" title="初步建倉 30% · 參考價 ${fmtNum(r.v15_scout_px)} · 止蝕 ${fmtNum(r.v15_scout_stop)} (-8%)">🟦初步30%</span>` : "";
         const triadHtml = `<span style="color:var(--primary)">${Math.round(r.score_mom ?? 0)}</span> / <span style="color:var(--chart-2)">${Math.round(r.score_flow ?? 0)}</span> / <span style="color:var(--success)">${isEtf ? 'ETF' : Math.round(r.score_fund ?? 0)}</span>${macdTag}`;
         return `
           <tr class="hover:bg-[var(--background)]/70">
@@ -2442,7 +2456,7 @@
             <td class="py-2 px-2 text-center whitespace-nowrap font-semibold">${triadHtml}</td>
             <td class="py-2 px-2 whitespace-nowrap text-[11px]">${fundCell}</td>
             <td class="py-2 px-2 text-right">${fmtNum(r.close)}</td>
-            <td class="py-2 px-2 font-sans font-semibold whitespace-nowrap" style="color:var(${statusCol})">${r.v15_status}</td>
+            <td class="py-2 px-2 font-sans font-semibold whitespace-nowrap" style="color:var(${statusCol})">${r.v15_status}${scoutPill}</td>
             <td class="py-2 px-2 text-right whitespace-nowrap"><span style="color:var(--warning)">${fmtNum(r.v15_res3)}</span> / <span style="color:var(--chart-2)">${fmtNum(r.v15_sup16)}</span></td>
             <td class="py-2 px-2 text-right font-semibold whitespace-nowrap" style="color:var(--error)">${fmtNum(r.v15_stop)} <span class="text-[var(--muted-foreground)] font-normal">(-${r.v15_stop_pct ?? '--'}%)</span></td>
             <td class="py-2 px-2 text-right text-[var(--muted-foreground)] whitespace-nowrap">${r.v15_5y_n}筆 · ${r.v15_5y_wr}%</td>
@@ -5253,6 +5267,8 @@
       const buildMarketData = (arr, md) => {
         const buys = arr.filter(s => s.v15_cat === "V15_NEW_BUY" && (s.v15_buy_d || "") >= md)
           .sort((a, b) => mineFirst(a, b) || (b.score_total ?? -1) - (a.score_total ?? -1));
+        const scouts = arr.filter(s => Boolean(s.v15_scout_active))
+          .sort((a, b) => mineFirst(a, b) || (b.score_total ?? -1) - (a.score_total ?? -1));
         const sells = arr.filter(s => s.v15_cat === "V15_NEW_EXIT" && (s.v15_exit_d || "") >= md)
           .sort((a, b) => mineFirst(a, b) || (b.mcap_b ?? 0) - (a.mcap_b ?? 0));
         const waits = arr.filter(s => s.v15_cat === "V15_WAIT")
@@ -5263,13 +5279,14 @@
           .sort((a, b) => mineFirst(a.s, b.s));
         const top10 = arr.filter(s => s.v15_cat === "V15_NEW_BUY" || s.v15_cat === "V15_HOLD")
           .sort((a, b) => (b.score_total ?? -1) - (a.score_total ?? -1)).slice(0, 10);
-        return { md, buys, sells, waits, dists, watch, top10 };
+        return { md, buys, scouts, sells, waits, dists, watch, top10 };
       };
 
       const usData = buildMarketData(usAll, mdUS);
       const hkData = buildMarketData(hkAll, mdHK);
 
       const activeBuyN = TA_MKT === "US" ? usData.buys.length : TA_MKT === "HK" ? hkData.buys.length : (usData.buys.length + hkData.buys.length);
+      const activeScoutN = TA_MKT === "US" ? usData.scouts.length : TA_MKT === "HK" ? hkData.scouts.length : (usData.scouts.length + hkData.scouts.length);
       const activeSellN = TA_MKT === "US" ? usData.sells.length : TA_MKT === "HK" ? hkData.sells.length : (usData.sells.length + hkData.sells.length);
       const activeWatchN = TA_MKT === "US" ? usData.watch.length : TA_MKT === "HK" ? hkData.watch.length : (usData.watch.length + hkData.watch.length);
       const activeWaitN = TA_MKT === "US" ? usData.waits.length : TA_MKT === "HK" ? hkData.waits.length : (usData.waits.length + hkData.waits.length);
@@ -5277,6 +5294,7 @@
 
       const tabs = [
         { k: "buy", label: "🟢 要買", n: activeBuyN, col: "--success" },
+        { k: "scout", label: "🟦 初步建倉(30%)", n: activeScoutN, col: "--primary" },
         { k: "sell", label: "🔴 要賣", n: activeSellN, col: "--error" },
         { k: "watch", label: "🟡 留意", n: activeWatchN, col: "--warning" },
         { k: "top", label: "🏆 最強 10 隻", n: null, col: "--primary" },
@@ -5302,7 +5320,8 @@
       }
 
       const notes = {
-        buy: activeBuyN ? "最新確認嘅買入訊號，每行有執行日（開盤買入）、買入位同止蝕位。按評分排，⭐ 係你自選／持有。" : "暫時冇要執行嘅新買入。新一批要等星期五收市確認（星期六早更新）。",
+        buy: activeBuyN ? "最新確認嘅買入訊號（100% 全倉），每行有執行日（開盤買入）、買入位同止蝕位。按評分排，⭐ 係你自選／持有。" : "暫時冇要執行嘅新買入。新一批要等星期五收市確認（星期六早更新）。",
+        scout: "🟦 獨立「初步建倉 (30%)」訊號（限個股、排除 ETF）：空倉股剛轉入短線多頭啟動結構，嚴設 30% 止蝕參考 −8%；形成完整三部曲：🟡 抄底 → 🟦 初步建倉(30%) → 🚀 BUY(100%)。原版 BUY 與 16W+ATR 護盾不變。",
         sell: "最新出咗離場訊號嘅股，按市值大細排；⭐ 你自選／持有嘅排最前。持有嘅話就要處理。",
         watch: `🟡 就快突破 ${activeWaitN} 隻：要星期五收市企穩 3 週高位先會變買入；🚨 今日新派貨警號 ${activeDistN} 隻：放量跌穿 20 日線，持有可考慮減半。`,
         top: "而家持有／新買入訊號之中，港股與美股各自綜合評分最高 10 隻（排名每日變，唔係持倉建議）。",
@@ -5326,6 +5345,9 @@
         if (TA_TAB === "buy") return d.buys.map(s => row(s,
           `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]">${score(s)}</div>`,
           `${mktLbl(s)} · 買入位 ${fmtNum(s.v15_buy_px)} · 止蝕 ${fmtNum(s.v15_stop)} · 執行 ${escHtml(s.v15_buy_d || "--")}`));
+        if (TA_TAB === "scout") return d.scouts.map(s => row(s,
+          `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]">${score(s)}</div>`,
+          `🟦 初步建倉 30% · ${mktLbl(s)} · 參考價 ${fmtNum(s.v15_scout_px)} · 止蝕 ${fmtNum(s.v15_scout_stop)} (-8%) · ${escHtml(s.v15_scout_d || "--")}`));
         if (TA_TAB === "sell") return d.sells.map(s => row(s,
           `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px] font-bold" style="${dsPctColor(s.v15_exit_pct)}">呢轉 ${dsPct(s.v15_exit_pct)}</div>`,
           `${mktLbl(s)} · ${escHtml(s.v15_exit_why || "離場")} · 離場價 ${fmtNum(s.v15_exit_px)} · ${escHtml(s.v15_exit_d || "")}`));
