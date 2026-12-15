@@ -853,7 +853,7 @@
             <span>🛡️</span><span>二、多層訊號與風控護盾</span>
           </div>
           <p class="text-[var(--muted-foreground)]">
-            以 <strong>METS v15.1 主動趨勢護盾</strong> 為主軸，於圖表清晰呈現進場確認（<strong style="color:var(--success)">▲ BUY</strong>）、短線派貨警號（<strong style="color:#ea580c">▼ 派貨</strong>）與趨勢離場防線（<strong style="color:var(--error)">▼ EXIT</strong>），並可獨立開關 <strong>⚡ 多指標共振</strong> 與 <strong>V14 趨勢突破</strong> 作輔助參考。
+            以 <strong>METS v15.1 主動趨勢護盾</strong> 為主軸，於圖表清晰呈現初步建倉（<strong style="color:#2563eb">▲ 初步30%</strong> 及藍色虛線 −8% 止蝕）、全倉確認（<strong style="color:var(--success)">▲ BUY</strong>）、減倉鎖利（<strong style="color:#ea580c">▼ 派貨</strong>／<strong style="color:#16a34a">▼ 共振清倉</strong>）與主動護盾離場（<strong style="color:var(--error)">▼ EXIT</strong>）。
           </p>
         </div>
 
@@ -934,6 +934,70 @@
       <div class="text-[11px] leading-relaxed text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 space-y-1">
         <p>⚠️ 「627 隻等權組合最大回撤 -14.2%」係等權組合數字：單隻股回撤中位數 -44.9%，約 27% 股票用 V15 回撤仲大過 Buy &amp; Hold；要持有晒成個組合兼每日再平衡先攞到呢個數。</p>
         <p>股票池為今日成份股（有生存偏差）；掃描範圍 2,958 隻中，2,300+ 隻細盤股未經回測。</p>
+      </div>
+
+      <!-- 2026-12-15 Latest Backtest: 初步建倉 (30%) + 共振清倉減半 + ✨金叉優先 (NDX 99 股 · 8 年) -->
+      <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <h3 class="text-xs font-bold">🟦 2026-12-15 最新實戰升級回測：初步建倉 (30%) ＋ 共振清倉減半（NDX 99 隻成份股 · 8 年）</h3>
+          <span class="text-[11px] font-mono text-[var(--muted-foreground)]">2018-12 至 2026-12 · 次日開盤 · 0.20% 雙邊滑點</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-1.5 pr-2">實戰執行模式</th>
+                <th class="py-1.5 px-1.5 text-right">8 年回報（月均）</th>
+                <th class="py-1.5 px-1.5 text-right">個股中位數</th>
+                <th class="py-1.5 px-1.5 text-right">組合最大回撤</th>
+                <th class="py-1.5 px-1.5 text-right">Sharpe</th>
+                <th class="py-1.5 px-1.5 text-right">交易筆數 / 勝率</th>
+                <th class="py-1.5 pl-1.5 text-right">平均盈虧比 / PF</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] font-mono tabular-nums">
+              <tr class="font-semibold">
+                <td class="py-1.5 pr-2 font-sans">✅ 初步30% + BUY100% + 共振減半50% + 護盾清尾</td>
+                <td class="py-1.5 px-1.5 text-right">+122.0% (+0.86%)</td>
+                <td class="py-1.5 px-1.5 text-right">+52.1%</td>
+                <td class="py-1.5 px-1.5 text-right" style="color:var(--success)">−10.5%</td>
+                <td class="py-1.5 px-1.5 text-right" style="color:var(--primary)">1.17</td>
+                <td class="py-1.5 px-1.5 text-right">1,916 / 46.0%</td>
+                <td class="py-1.5 pl-1.5 text-right">2.32x / 1.98</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-2 font-sans">✅ 初步30% + BUY100% + 原版護盾坐全程</td>
+                <td class="py-1.5 px-1.5 text-right" style="color:var(--success)">+156.2% (+1.04%)</td>
+                <td class="py-1.5 px-1.5 text-right">+58.5%</td>
+                <td class="py-1.5 px-1.5 text-right">−13.2%</td>
+                <td class="py-1.5 px-1.5 text-right">1.06</td>
+                <td class="py-1.5 px-1.5 text-right">1,916 / 42.0%</td>
+                <td class="py-1.5 pl-1.5 text-right">3.02x / 2.19</td>
+              </tr>
+              <tr class="text-[var(--muted-foreground)]">
+                <td class="py-1.5 pr-2 font-sans">❌ 共振清倉 OR 護盾先到即 100% 全清（不採用）</td>
+                <td class="py-1.5 px-1.5 text-right">+101.9% (+0.76%)</td>
+                <td class="py-1.5 px-1.5 text-right">+37.4%</td>
+                <td class="py-1.5 px-1.5 text-right">−11.2%</td>
+                <td class="py-1.5 px-1.5 text-right">1.08</td>
+                <td class="py-1.5 px-1.5 text-right">2,916 / 48.1%</td>
+                <td class="py-1.5 pl-1.5 text-right">1.70x / 1.58</td>
+              </tr>
+              <tr class="text-[var(--muted-foreground)]">
+                <td class="py-1.5 pr-2 font-sans">對照：原版 V15.1（只 BUY100% + 護盾）</td>
+                <td class="py-1.5 px-1.5 text-right">+153.7% (+1.03%)</td>
+                <td class="py-1.5 px-1.5 text-right">+47.8%</td>
+                <td class="py-1.5 px-1.5 text-right">−13.3%</td>
+                <td class="py-1.5 px-1.5 text-right">1.05</td>
+                <td class="py-1.5 px-1.5 text-right">1,794 / 44.1%</td>
+                <td class="py-1.5 pl-1.5 text-right">3.07x / 2.43</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+          ✨ <strong>金叉優先過濾實測：</strong>在「初步建倉 (30%)」個股中，同時具備「近 5 日 MACD 金叉（✨金叉）」的標的，歷史成功接力升級至 🚀 BUY (100%) 的比率由 73.5% 提升至 <strong>76.6%–83.8%</strong>（−8% 止蝕率由 26.5% 降至 16.2%–23.4%）；排行榜、股票清單與每日電郵已自動優先置頂。
+        </p>
       </div>
 
       <!-- Equity Curve + Multi-Index 8Y Table -->
