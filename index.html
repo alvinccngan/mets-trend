@@ -1927,7 +1927,6 @@
         <span><strong style="color:#2563eb">▉ 藍K</strong> SELL/背離</span>
         <span><strong style="color:#db2777">▉ 紫K</strong> 順勢空</span>
         <span><strong style="color:#16a34a">▼共振清倉</strong></span>
-        <span><strong style="color:#c026d3">超買</strong> 超買預警</span>
       `;
       document.getElementById("chart-legend").innerHTML = engine === "res" ? `
         ${resLegend}
@@ -1936,12 +1935,13 @@
         <span>━━ <strong style="color:#ff8800">120MA</strong></span>
         <span>╌╌ <strong style="color:var(--muted-foreground)">200MA</strong></span>
       ` : engine === "v15" ? `
-        <span>▲ <strong style="color:#2563eb">初步30%</strong> 初步建倉(−8%止蝕)</span>
+        <span>▲ <strong style="color:#2563eb">初步30%</strong> 初步建倉</span>
+        <span>╌╌ <strong style="color:#2563eb">初步止蝕(−8%)</strong></span>
         <span>▲ <strong style="color:var(--success)">BUY</strong> 確認買點(100%)</span>
         <span>▲ <strong style="color:var(--warning)">待確認</strong> 週中預告</span>
         <span>▼ <strong style="color:#ea580c">派貨</strong> 異常放量轉弱</span>
         <span>▼ <strong style="color:var(--error)">EXIT</strong> 主動護盾離場</span>
-        ${overlays.v15res && !overlays.res ? '<span>▲ <strong style="color:#d97706">抄底</strong> 超賣反轉</span><span><strong style="color:#16a34a">▼共振清倉</strong></span><span><strong style="color:#c026d3">超買</strong> 超買預警</span>' : ''}
+        ${overlays.v15res && !overlays.res ? '<span>▲ <strong style="color:#d97706">抄底</strong> 超賣反轉</span><span><strong style="color:#16a34a">▼共振清倉</strong></span>' : ''}
         ${overlays.res ? resLegend : ''}
         <span>━━ <strong style="color:#d97706">10MA</strong></span>
         <span>━━ <strong style="color:#ea580c">20MA</strong></span>
@@ -1949,7 +1949,6 @@
         <span>━━ <strong style="color:#9333ea">100MA</strong></span>
         ${overlays.ma120 ? '<span>━━ <strong style="color:#ff8800">120MA</strong></span>' : ''}
         <span>╌╌ <strong style="color:var(--muted-foreground)">200MA</strong></span>
-        <span>━━ <strong style="color:var(--warning)">阻力線</strong></span>
         <span>━━ <strong style="color:var(--chart-2)">支撐線</strong></span>
         <span>╌╌ <strong style="color:var(--error)">風險防線</strong></span>
       ` : `
@@ -2041,7 +2040,6 @@
         <span style="color:#0284c7">50MA ${fmtNum(chart.sma50?.[barIdx])}</span>
         <span style="color:#9333ea">100MA ${fmtNum(chart.sma100?.[barIdx])}</span>
         <span class="text-[var(--muted-foreground)]">200MA ${fmtNum(chart.sma200?.[barIdx])}</span>
-        <span style="color:var(--warning)">阻力 ${fmtNum(chart.v15Res3?.[barIdx])}</span>
         <span style="color:var(--chart-2)">支撐 ${fmtNum(chart.v15Sup16?.[barIdx])}</span>
         <span style="color:var(--error)">風險線 ${fmtNum(chart.v15Stop?.[barIdx])}</span>
         ${sigOnBar.map(s => `<span class="px-1.5 py-0.5 rounded font-sans font-semibold" style="color:${sigColor(s.type)}; border:1px solid currentColor">${s.label}${s.note ? ' · ' + publicNote(s.note) : ''}</span>`).join("")}
@@ -2106,7 +2104,6 @@
         pMax = Math.max(pMax, bars[i][2]);
         vMax = Math.max(vMax, bars[i][5]);
         if (overlays.v15ch && chart.v15Stop?.[i] != null) pMin = Math.min(pMin, chart.v15Stop[i]);
-        if (overlays.v15ch && chart.v15Res3?.[i] != null) pMax = Math.max(pMax, chart.v15Res3[i]);
       }
       const pSpan = Math.max(pMax - pMin, pMax * 0.02, 0.5);
       pMin -= pSpan * 0.08;
@@ -2181,7 +2178,6 @@
           ctx.closePath(); ctx.fillStyle = colDn; ctx.globalAlpha = 0.10; ctx.fill();
         }
         ctx.restore();
-        drawLine(chart.v15Res3, colWarn, 1.5, [], true);
         drawLine(chart.v15Sup16, colC2, 1.8, [], true);
         drawLine(chart.v15Stop, colDn, 1.2, [4, 3], true);
       }
@@ -2270,9 +2266,45 @@
           }
           ctx.restore();
         }
+
+        // Draw dashed stop-loss line (-8%) for V15_SCOUT ("初步30%") signals
+        if (engine === "v15") {
+          const buyBars = sigs.filter(x => x.type === "V15_BUY").map(x => x.i);
+          for (const s of sigs) {
+            if (s.type !== "V15_SCOUT" || s.stop == null) continue;
+            let segEnd = n - 1;
+            const nextBuy = buyBars.find(bi => bi >= s.i);
+            if (nextBuy != null) segEnd = Math.min(segEnd, nextBuy);
+            for (let j = s.i + 1; j <= segEnd; j++) {
+              if (bars[j][4] <= s.stop) { segEnd = j; break; }
+            }
+            if (segEnd < start || s.i >= end) continue;
+            const sy = yOf(s.stop);
+            if (sy < pad.top + 4 || sy > pad.top + priceH - 4) continue;
+            const x1 = xOf(Math.max(s.i, start));
+            const x2 = Math.min(pad.left + plotW - 4, xOf(Math.min(segEnd, end - 1)) + (segEnd >= end - 1 ? 10 : 0));
+            ctx.save();
+            ctx.strokeStyle = "#2563eb";
+            ctx.lineWidth = 1.4;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(x1, sy);
+            ctx.lineTo(Math.max(x1 + 16, x2), sy);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#2563eb";
+            ctx.font = "bold 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "bottom";
+            const lbl = `初步止蝕 ${fmtNum(s.stop)}`;
+            const tx = Math.min(Math.max(x1 + 2, x2 - 86), pad.left + plotW - 88);
+            ctx.fillText(lbl, tx, sy - 2);
+            ctx.restore();
+          }
+        }
       }
 
-      // Resonance Strategy Markers + TP1/TP2/TP3/SL + RP! (ONLY when overlays.res is ON!)
+      // Resonance Strategy Markers + TP1/TP2/TP3/SL (ONLY when overlays.res is ON!)
       if (overlays.res || showV15Res) {
         const resTxtMap = {
           RES_BUY:          { txt: "抄底",       top: false, off: 8  },
@@ -2337,22 +2369,6 @@
             ctx.beginPath(); ctx.moveTo(bx, ly); ctx.lineTo(xEnd, ly); ctx.stroke();
             ctx.fillStyle = lv.col;
             ctx.fillText(lv.lbl, Math.min(xEnd + 3, pad.left + plotW - 72), ly);
-          }
-          ctx.restore();
-        }
-
-        // RP! overbought warning (shown when zoomed in <= 320 bars to keep 8-year view clean)
-        if (count <= 320 && chart.resRpIdx) {
-          ctx.save();
-          ctx.fillStyle = "#c026d3";
-          ctx.font = 'bold 10px -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif';
-          ctx.textAlign = "center";
-          ctx.textBaseline = "bottom";
-          for (const idx of chart.resRpIdx) {
-            if (idx < start || idx >= end) continue;
-            const px = xOf(idx);
-            const py = Math.max(pad.top + 12, yOf(bars[idx][2]) - 3);
-            ctx.fillText("超買", px, py);
           }
           ctx.restore();
         }
