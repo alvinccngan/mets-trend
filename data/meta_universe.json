@@ -188,7 +188,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 767.31
+  "mcap_b": 763.98
  },
  {
   "symbol": "AMD",
@@ -267,16 +267,6 @@
   "mcap_b": 460.04
  },
  {
-  "symbol": "QQQ",
-  "name": "Invesco 納斯達克100 ETF",
-  "sector": "美股大盤ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 456.45
- },
- {
   "symbol": "1398.HK",
   "name": "工商銀行 (Industrial and Commercial Bank of China)",
   "sector": "港股金融",
@@ -286,6 +276,16 @@
    "HSCI"
   ],
   "mcap_b": 446.72
+ },
+ {
+  "symbol": "QQQ",
+  "name": "Invesco 納斯達克100 ETF",
+  "sector": "美股大盤ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 441.75
  },
  {
   "symbol": "PLTR",
@@ -471,17 +471,6 @@
   "mcap_b": 283.64
  },
  {
-  "symbol": "0005.HK",
-  "name": "滙豐控股 (HSBC Holdings plc)",
-  "sector": "港股金融",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI"
-  ],
-  "mcap_b": 276.98
- },
- {
   "symbol": "RTX",
   "name": "RTX Corporation",
   "sector": "Industrials",
@@ -502,6 +491,17 @@
    "SOX"
   ],
   "mcap_b": 275.64
+ },
+ {
+  "symbol": "0005.HK",
+  "name": "滙豐控股 (HSBC Holdings plc)",
+  "sector": "港股金融",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI"
+  ],
+  "mcap_b": 275.55
  },
  {
   "symbol": "AMGN",
@@ -1181,7 +1181,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 126.04
+  "mcap_b": 124.37
  },
  {
   "symbol": "FTNT",
@@ -1369,7 +1369,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 109.65
+  "mcap_b": 110.45
  },
  {
   "symbol": "SO",
@@ -2277,16 +2277,6 @@
   "mcap_b": 67.3
  },
  {
-  "symbol": "0945.HK",
-  "name": "Manulife Financial Corporation",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 66.93
- },
- {
   "symbol": "AEP",
   "name": "American Electric Power",
   "sector": "Utilities",
@@ -2307,6 +2297,16 @@
    "HSCI"
   ],
   "mcap_b": 66.8
+ },
+ {
+  "symbol": "0945.HK",
+  "name": "Manulife Financial Corporation",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 66.76
  },
  {
   "symbol": "GWW",
@@ -2669,16 +2669,6 @@
   "mcap_b": 55.08
  },
  {
-  "symbol": "2888.HK",
-  "name": "Standard Chartered PLC",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 54.59
- },
- {
   "symbol": "IDXX",
   "name": "Idexx Laboratories",
   "sector": "Health Care",
@@ -2698,6 +2688,16 @@
    "SP500"
   ],
   "mcap_b": 54.55
+ },
+ {
+  "symbol": "2888.HK",
+  "name": "Standard Chartered PLC",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 54.3
  },
  {
   "symbol": "3690.HK",
@@ -2780,7 +2780,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 51.87
+  "mcap_b": 51.7
  },
  {
   "symbol": "KEYS",
@@ -2845,6 +2845,16 @@
   "mcap_b": 51.02
  },
  {
+  "symbol": "TLT",
+  "name": "iShares 20年+美國國債 ETF",
+  "sector": "債券/黃金ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 50.82
+ },
+ {
   "symbol": "6160.HK",
   "name": "BeOne Medicines Ltd.",
   "sector": "醫療保健",
@@ -2895,16 +2905,6 @@
    "SP500"
   ],
   "mcap_b": 49.92
- },
- {
-  "symbol": "TLT",
-  "name": "iShares 20年+美國國債 ETF",
-  "sector": "債券/黃金ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 49.85
  },
  {
   "symbol": "COHR",
@@ -3019,16 +3019,6 @@
   "mcap_b": 47.68
  },
  {
-  "symbol": "XLV",
-  "name": "標普醫療保健 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 47.53
- },
- {
   "symbol": "2328.HK",
   "name": "PICC Property & Casualty Co., Ltd. Class H",
   "sector": "金融",
@@ -3037,6 +3027,16 @@
    "HSCI"
   ],
   "mcap_b": 47.43
+ },
+ {
+  "symbol": "XLV",
+  "name": "標普醫療保健 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 47.19
  },
  {
   "symbol": "WAB",
@@ -3418,6 +3418,16 @@
   "mcap_b": 40.27
  },
  {
+  "symbol": "XLE",
+  "name": "標普能源行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 40.02
+ },
+ {
   "symbol": "TSM",
   "name": "Taiwan Semiconductor (TSMC)",
   "sector": "半導體 (SOX)",
@@ -3446,16 +3456,6 @@
    "SP500"
   ],
   "mcap_b": 39.83
- },
- {
-  "symbol": "XLE",
-  "name": "標普能源行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 39.66
  },
  {
   "symbol": "TTWO",
@@ -3611,16 +3611,6 @@
   "mcap_b": 37.82
  },
  {
-  "symbol": "SOXX",
-  "name": "iShares 費城半導體 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 37.51
- },
- {
   "symbol": "2611.HK",
   "name": "Guotai Haitong Securities Co., Ltd. Class H",
   "sector": "金融",
@@ -3679,6 +3669,16 @@
    "SP500"
   ],
   "mcap_b": 36.21
+ },
+ {
+  "symbol": "SOXX",
+  "name": "iShares 費城半導體 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 36.05
  },
  {
   "symbol": "RKLB",
@@ -3993,6 +3993,16 @@
   "mcap_b": 30.84
  },
  {
+  "symbol": "XLI",
+  "name": "標普工業行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 30.5
+ },
+ {
   "symbol": "LH",
   "name": "Labcorp",
   "sector": "Health Care",
@@ -4011,16 +4021,6 @@
    "SP500"
   ],
   "mcap_b": 30.42
- },
- {
-  "symbol": "XLI",
-  "name": "標普工業行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 30.4
  },
  {
   "symbol": "DG",
@@ -4072,7 +4072,7 @@
   "indices": [
    "HSCI"
   ],
-  "mcap_b": 30.25
+  "mcap_b": 30.09
  },
  {
   "symbol": "TDY",
@@ -4364,16 +4364,6 @@
   "mcap_b": 27.27
  },
  {
-  "symbol": "VRSK",
-  "name": "Verisk Analytics",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 27.18
- },
- {
   "symbol": "DLTR",
   "name": "Dollar Tree",
   "sector": "Consumer Staples",
@@ -4382,6 +4372,16 @@
    "SP500"
   ],
   "mcap_b": 27.13
+ },
+ {
+  "symbol": "VRSK",
+  "name": "Verisk Analytics",
+  "sector": "Industrials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 27.11
  },
  {
   "symbol": "CTSH",
@@ -4847,7 +4847,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 23.54
+  "mcap_b": 23.39
  },
  {
   "symbol": "6936.HK",
@@ -4860,16 +4860,6 @@
   "mcap_b": 23.27
  },
  {
-  "symbol": "XLC",
-  "name": "標普通訊服務 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 22.96
- },
- {
   "symbol": "6066.HK",
   "name": "CSC Financial Co., Ltd. Class H",
   "sector": "金融",
@@ -4878,6 +4868,16 @@
    "HSCI"
   ],
   "mcap_b": 22.93
+ },
+ {
+  "symbol": "XLC",
+  "name": "標普通訊服務 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 22.92
  },
  {
   "symbol": "GPN",
@@ -4898,16 +4898,6 @@
    "SP500"
   ],
   "mcap_b": 22.77
- },
- {
-  "symbol": "XLY",
-  "name": "標普非必需消費 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 22.63
  },
  {
   "symbol": "9992.HK",
@@ -4957,6 +4947,16 @@
   "mkt": "US",
   "indices": [
    "SP500"
+  ],
+  "mcap_b": 22.48
+ },
+ {
+  "symbol": "XLY",
+  "name": "標普非必需消費 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
   ],
   "mcap_b": 22.48
  },
@@ -5758,7 +5758,7 @@
   "indices": [
    "HSCI"
   ],
-  "mcap_b": 17.54
+  "mcap_b": 17.55
  },
  {
   "symbol": "0175.HK",
@@ -5823,16 +5823,6 @@
   "mcap_b": 17.09
  },
  {
-  "symbol": "2800.HK",
-  "name": "盈富基金 (Tracker Fund)",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 16.84
- },
- {
   "symbol": "GIS",
   "name": "General Mills",
   "sector": "Consumer Staples",
@@ -5841,6 +5831,16 @@
    "SP500"
   ],
   "mcap_b": 16.8
+ },
+ {
+  "symbol": "2800.HK",
+  "name": "盈富基金 (Tracker Fund)",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 16.79
  },
  {
   "symbol": "BALL",
@@ -5973,16 +5973,6 @@
   "mcap_b": 16.18
  },
  {
-  "symbol": "XLP",
-  "name": "標普必需消費 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 16.17
- },
- {
   "symbol": "0902.HK",
   "name": "Huaneng Power International, Inc. Class H",
   "sector": "公用事業",
@@ -5991,6 +5981,16 @@
    "HSCI"
   ],
   "mcap_b": 16.11
+ },
+ {
+  "symbol": "XLP",
+  "name": "標普必需消費 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 16.04
  },
  {
   "symbol": "1787.HK",
@@ -6755,16 +6755,6 @@
   "mcap_b": 12.23
  },
  {
-  "symbol": "IGV",
-  "name": "iShares 北美軟件 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 12.22
- },
- {
   "symbol": "TRMB",
   "name": "Trimble Inc.",
   "sector": "Information Technology",
@@ -6813,6 +6803,16 @@
    "SP500"
   ],
   "mcap_b": 11.98
+ },
+ {
+  "symbol": "IGV",
+  "name": "iShares 北美軟件 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 11.88
  },
  {
   "symbol": "1913.HK",
@@ -7811,6 +7811,16 @@
   "mcap_b": 8.15
  },
  {
+  "symbol": "XLB",
+  "name": "標普原材料 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 8.14
+ },
+ {
   "symbol": "NAVN",
   "name": "Navan, Inc. Class A",
   "sector": "科技",
@@ -7839,16 +7849,6 @@
    "HSCI"
   ],
   "mcap_b": 8.1
- },
- {
-  "symbol": "XLB",
-  "name": "標普原材料 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 8.05
  },
  {
   "symbol": "3698.HK",
@@ -8476,6 +8476,16 @@
   "mcap_b": 6.67
  },
  {
+  "symbol": "3033.HK",
+  "name": "南方恒生科技 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 6.63
+ },
+ {
   "symbol": "MOS",
   "name": "Mosaic Company (The)",
   "sector": "Materials",
@@ -8504,16 +8514,6 @@
    "HSCI"
   ],
   "mcap_b": 6.57
- },
- {
-  "symbol": "3033.HK",
-  "name": "南方恒生科技 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 6.53
  },
  {
   "symbol": "TXNM",
@@ -8977,16 +8977,6 @@
   "mcap_b": 5.68
  },
  {
-  "symbol": "PECO",
-  "name": "Phillips Edison & Company, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 5.66
- },
- {
   "symbol": "MMED",
   "name": "MiniMed Group, Inc.",
   "sector": "醫療保健",
@@ -9014,6 +9004,16 @@
   "indices": [
    "HSTECH",
    "HSCI"
+  ],
+  "mcap_b": 5.64
+ },
+ {
+  "symbol": "PECO",
+  "name": "Phillips Edison & Company, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 5.64
  },
@@ -9289,16 +9289,6 @@
   "mcap_b": 5.35
  },
  {
-  "symbol": "3668.HK",
-  "name": "Yancoal Australia Ltd.",
-  "sector": "能源",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 5.32
- },
- {
   "symbol": "RDNT",
   "name": "RadNet, Inc.",
   "sector": "醫療保健",
@@ -9349,6 +9339,16 @@
    "RUT"
   ],
   "mcap_b": 5.29
+ },
+ {
+  "symbol": "3668.HK",
+  "name": "Yancoal Australia Ltd.",
+  "sector": "能源",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 5.27
  },
  {
   "symbol": "BCPC",
@@ -11068,6 +11068,16 @@
   "mcap_b": 3.86
  },
  {
+  "symbol": "0486.HK",
+  "name": "United Company RUSAL international PJSC",
+  "sector": "原物料",
+  "mkt": "HK",
+  "indices": [
+   "HSCI"
+  ],
+  "mcap_b": 3.85
+ },
+ {
   "symbol": "MTH",
   "name": "Meritage Homes Corporation",
   "sector": "非必需消費",
@@ -11186,16 +11196,6 @@
    "RUT"
   ],
   "mcap_b": 3.75
- },
- {
-  "symbol": "0486.HK",
-  "name": "United Company RUSAL international PJSC",
-  "sector": "原物料",
-  "mkt": "HK",
-  "indices": [
-   "HSCI"
-  ],
-  "mcap_b": 3.74
  },
  {
   "symbol": "LGN",
@@ -11578,16 +11578,6 @@
   "mcap_b": 3.58
  },
  {
-  "symbol": "FXI",
-  "name": "iShares 中國大型股 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 3.58
- },
- {
   "symbol": "BANF",
   "name": "BancFirst Corporation",
   "sector": "金融",
@@ -11694,6 +11684,16 @@
   "mkt": "US",
   "indices": [
    "RUT"
+  ],
+  "mcap_b": 3.53
+ },
+ {
+  "symbol": "FXI",
+  "name": "iShares 中國大型股 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
   ],
   "mcap_b": 3.53
  },
@@ -13800,16 +13800,6 @@
   "mcap_b": 2.6
  },
  {
-  "symbol": "SFNC",
-  "name": "Simmons First National Corporation Class A",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.6
- },
- {
   "symbol": "0772.HK",
   "name": "China Literature Ltd.",
   "sector": "非必需消費",
@@ -13828,6 +13818,16 @@
    "HSCI"
   ],
   "mcap_b": 2.59
+ },
+ {
+  "symbol": "SFNC",
+  "name": "Simmons First National Corporation Class A",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.57
  },
  {
   "symbol": "SXI",
