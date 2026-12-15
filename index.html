@@ -1608,9 +1608,15 @@
         if (q && !w.symbol.toUpperCase().includes(q) && !w.name.toUpperCase().includes(q) && !w.sector.includes(q)) return false;
         return true;
       });
-      // Always rank watchlist by composite score descending!
-      rows.sort((a, b) => (b.score_total ?? -1) - (a.score_total ?? -1) || (b.rs60 - a.rs60));
-      document.getElementById("wl-count").textContent = `${rows.length} 檔 · 按評分排名`;
+      // Rank watchlist by composite score descending (with ✨MACD金叉 prioritized for 🟦初步建倉)
+      if (activeCat === "V15_SCOUT") {
+        rows.sort((a, b) => ((b.macd_gc ? 1 : 0) - (a.macd_gc ? 1 : 0)) || ((b.score_total ?? -1) - (a.score_total ?? -1)) || (b.rs60 - a.rs60));
+      } else {
+        rows.sort((a, b) => (b.score_total ?? -1) - (a.score_total ?? -1) || (b.rs60 - a.rs60));
+      }
+      document.getElementById("wl-count").textContent = activeCat === "V15_SCOUT"
+        ? `${rows.length} 檔 · ✨金叉優先＋評分排名`
+        : `${rows.length} 檔 · 按評分排名`;
       const show = rows.slice(0, 200);
       document.getElementById("wl-list").innerHTML = show.length ? show.map((w, idx) => {
         const sel = w.symbol === selectedSym;
@@ -1622,7 +1628,7 @@
         const statusTxt = plainStatus(w);
         const statusCol = w.v15_dist_alert ? "--chart-3" : v15CatColor(w.v15_cat);
         const scoutTag = w.v15_scout_active
-          ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(37,99,235,0.14);color:#1d4ed8" title="初步建倉 30% · 參考價 ${fmtNum(w.v15_scout_px)} · 止蝕 ${fmtNum(w.v15_scout_stop)} (-8%)">🟦初步30% ${(w.v15_scout_d || "").slice(5)}</span>`
+          ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(37,99,235,0.14);color:#1d4ed8" title="初步建倉 30% · 參考價 ${fmtNum(w.v15_scout_px)} · 止蝕 ${fmtNum(w.v15_scout_stop)} (-8%)">🟦初步30% ${(w.v15_scout_d || "").slice(5)}</span>${w.macd_gc ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(37,99,235,0.12);color:var(--primary)" title="近5日觸發 MACD(12,26,9) 金叉">✨金叉</span>` : ""}`
           : "";
         const resTag = (w.res_recent && (w.res_last_type === "RES_BUY" || w.res_last_type === "RES_BUYDIV"))
           ? ` <span class="px-1 py-0.2 rounded text-[10px] font-bold" style="background:rgba(217,119,6,0.14);color:#b45309">🟡${w.res_last_type === "RES_BUYDIV" ? "抄底背離" : "抄底"} ${(w.res_last_d || "").slice(5)}</span>`
@@ -2463,19 +2469,29 @@
         : cat === "RES_CLEAR" ? Boolean(r.res_recent && r.res_last_type === "RES_SELL_CONFIRM")
         : (cat === "ALL" || r.v15_cat === cat)
       );
-      if (srt === "score") rows.sort((a, b) => (b.score_total ?? -1) - (a.score_total ?? -1) || (b.rs60 - a.rs60));
-      else if (srt === "mom") rows.sort((a, b) => (b.score_mom ?? -1) - (a.score_mom ?? -1) || (b.rs60 - a.rs60));
-      else if (srt === "flow") rows.sort((a, b) => (b.score_flow ?? -1) - (a.score_flow ?? -1) || (b.dv_chg_pct ?? -999) - (a.dv_chg_pct ?? -999));
-      else if (srt === "fund") rows.sort((a, b) => (b.score_fund ?? -1) - (a.score_fund ?? -1) || (b.rev_yoy ?? -999) - (a.rev_yoy ?? -999));
-      else if (srt === "mcap") rows.sort((a, b) => (b.mcap_b ?? 0) - (a.mcap_b ?? 0));
-      else if (srt === "user13") rows.sort((a, b) => (b.is_user13 - a.is_user13) || ((b.score_total ?? -1) - (a.score_total ?? -1)));
-      else if (srt === "rs60") rows.sort((a, b) => b.rs60 - a.rs60);
-      else if (srt === "wr5") rows.sort((a, b) => b.v15_5y_wr - a.v15_5y_wr || b.v15_5y_n - a.v15_5y_n);
-      else if (srt === "dist_res") rows.sort((a, b) => Math.abs(a.v15_dist_res ?? 999) - Math.abs(b.v15_dist_res ?? 999));
+      const cmpBase =
+        srt === "score" ? (a, b) => (b.score_total ?? -1) - (a.score_total ?? -1) || (b.rs60 - a.rs60)
+        : srt === "mom" ? (a, b) => (b.score_mom ?? -1) - (a.score_mom ?? -1) || (b.rs60 - a.rs60)
+        : srt === "flow" ? (a, b) => (b.score_flow ?? -1) - (a.score_flow ?? -1) || (b.dv_chg_pct ?? -999) - (a.dv_chg_pct ?? -999)
+        : srt === "fund" ? (a, b) => (b.score_fund ?? -1) - (a.score_fund ?? -1) || (b.rev_yoy ?? -999) - (a.rev_yoy ?? -999)
+        : srt === "mcap" ? (a, b) => (b.mcap_b ?? 0) - (a.mcap_b ?? 0)
+        : srt === "user13" ? (a, b) => (b.is_user13 - a.is_user13) || ((b.score_total ?? -1) - (a.score_total ?? -1))
+        : srt === "rs60" ? (a, b) => b.rs60 - a.rs60
+        : srt === "wr5" ? (a, b) => b.v15_5y_wr - a.v15_5y_wr || b.v15_5y_n - a.v15_5y_n
+        : srt === "dist_res" ? (a, b) => Math.abs(a.v15_dist_res ?? 999) - Math.abs(b.v15_dist_res ?? 999)
+        : (a, b) => (b.score_total ?? -1) - (a.score_total ?? -1);
+      if (cat === "V15_SCOUT") {
+        rows.sort((a, b) => ((b.macd_gc ? 1 : 0) - (a.macd_gc ? 1 : 0)) || cmpBase(a, b));
+      } else {
+        rows.sort(cmpBase);
+      }
 
       const show = rows.slice(0, 150);
+      const gcCnt = cat === "V15_SCOUT" ? rows.filter(r => Boolean(r.macd_gc)).length : 0;
       document.getElementById("all-trig-sub").textContent =
-        `當前篩選共符合 ${rows.length} 檔（顯示前 ${show.length} 檔）；按三維量化評分（動能 ＋ 資金流 ＋ 基本面）實時排序，全場共 ${SUMMARY.meta.counts.total} 檔。`;
+        cat === "V15_SCOUT"
+          ? `當前符合 🟦 初步建倉(30%) 共 ${rows.length} 檔（其中 ✨近5日MACD金叉 ${gcCnt} 檔已優先置頂，顯示前 ${show.length} 檔）。`
+          : `當前篩選共符合 ${rows.length} 檔（顯示前 ${show.length} 檔）；按三維量化評分（動能 ＋ 資金流 ＋ 基本面）實時排序，全場共 ${SUMMARY.meta.counts.total} 檔。`;
 
       document.getElementById("all-trig-tbody").innerHTML = show.length ? show.map((r, idx) => {
         const star = r.is_user13 ? `<span class="text-[var(--warning)]">★</span> ` : "";
@@ -5319,7 +5335,7 @@
         const buys = arr.filter(s => s.v15_cat === "V15_NEW_BUY" && (s.v15_buy_d || "") >= md)
           .sort((a, b) => mineFirst(a, b) || (b.score_total ?? -1) - (a.score_total ?? -1));
         const scouts = arr.filter(s => Boolean(s.v15_scout_active))
-          .sort((a, b) => mineFirst(a, b) || (b.score_total ?? -1) - (a.score_total ?? -1));
+          .sort((a, b) => mineFirst(a, b) || ((b.macd_gc ? 1 : 0) - (a.macd_gc ? 1 : 0)) || ((b.score_total ?? -1) - (a.score_total ?? -1)));
         const sells = arr.filter(s => s.v15_cat === "V15_NEW_EXIT" && (s.v15_exit_d || "") >= md)
           .sort((a, b) => mineFirst(a, b) || (b.mcap_b ?? 0) - (a.mcap_b ?? 0));
         const waits = arr.filter(s => s.v15_cat === "V15_WAIT")
@@ -5372,7 +5388,7 @@
 
       const notes = {
         buy: activeBuyN ? "最新確認嘅買入訊號（100% 全倉），每行有執行日（開盤買入）、買入位同止蝕位。按評分排，⭐ 係你自選／持有。" : "暫時冇要執行嘅新買入。新一批要等星期五收市確認（星期六早更新）。",
-        scout: "🟦 獨立「初步建倉 (30%)」訊號（限個股、排除 ETF）：空倉股剛轉入短線多頭啟動結構，嚴設 30% 止蝕參考 −8%；形成完整三部曲：🟡 抄底 → 🟦 初步建倉(30%) → 🚀 BUY(100%)。原版 BUY 與 16W+ATR 護盾不變。",
+        scout: "🟦 獨立「初步建倉 (30%)」訊號（限個股、排除 ETF）：嚴設 30% 止蝕參考 −8%（圖上藍色虛線）；✨ 已優先置頂同時具備「近 5 日 MACD 金叉」之高勝率標的。",
         sell: "最新出咗離場訊號嘅股，按市值大細排；⭐ 你自選／持有嘅排最前。持有嘅話就要處理。",
         watch: `🟡 就快突破 ${activeWaitN} 隻：要星期五收市企穩 3 週高位先會變買入；🚨 今日新派貨警號 ${activeDistN} 隻：放量跌穿 20 日線，持有可考慮減半。`,
         top: "而家持有／新買入訊號之中，港股與美股各自綜合評分最高 10 隻（排名每日變，唔係持倉建議）。",
@@ -5397,7 +5413,7 @@
           `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]">${score(s)}</div>`,
           `${mktLbl(s)} · 買入位 ${fmtNum(s.v15_buy_px)} · 止蝕 ${fmtNum(s.v15_stop)} · 執行 ${escHtml(s.v15_buy_d || "--")}`));
         if (TA_TAB === "scout") return d.scouts.map(s => row(s,
-          `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]">${score(s)}</div>`,
+          `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px]">${s.macd_gc ? `<span class="px-1 py-0.2 rounded font-bold mr-1" style="background:rgba(37,99,235,0.14);color:#1d4ed8">✨金叉</span>` : ""}${score(s)}</div>`,
           `🟦 初步建倉 30% · ${mktLbl(s)} · 參考價 ${fmtNum(s.v15_scout_px)} · 止蝕 ${fmtNum(s.v15_scout_stop)} (-8%) · ${escHtml(s.v15_scout_d || "--")}`));
         if (TA_TAB === "sell") return d.sells.map(s => row(s,
           `<div class="font-bold">${fmtNum(s.close)}</div><div class="text-[11px] font-bold" style="${dsPctColor(s.v15_exit_pct)}">呢轉 ${dsPct(s.v15_exit_pct)}</div>`,
