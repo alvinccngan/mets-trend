@@ -742,7 +742,7 @@
    "SP500",
    "NDX"
   ],
-  "mcap_b": 197.98
+  "mcap_b": 196.97
  },
  {
   "symbol": "PEP",
@@ -6795,16 +6795,6 @@
   "mcap_b": 12.06
  },
  {
-  "symbol": "DPZ",
-  "name": "Domino's",
-  "sector": "Consumer Discretionary",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 12.04
- },
- {
   "symbol": "GNRC",
   "name": "Generac",
   "sector": "Industrials",
@@ -6813,6 +6803,16 @@
    "SP500"
   ],
   "mcap_b": 12.04
+ },
+ {
+  "symbol": "DPZ",
+  "name": "Domino's",
+  "sector": "Consumer Discretionary",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 11.98
  },
  {
   "symbol": "1913.HK",
@@ -9591,16 +9591,6 @@
   "mcap_b": 5.08
  },
  {
-  "symbol": "RRR",
-  "name": "Red Rock Resorts, Inc. Class A",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 5.06
- },
- {
   "symbol": "1258.HK",
   "name": "China Nonferrous Mining Corp. Ltd.",
   "sector": "原物料",
@@ -9617,6 +9607,16 @@
   "mkt": "HK",
   "indices": [
    "HSCI"
+  ],
+  "mcap_b": 5.03
+ },
+ {
+  "symbol": "RRR",
+  "name": "Red Rock Resorts, Inc. Class A",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 5.03
  },
