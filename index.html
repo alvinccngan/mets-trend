@@ -1614,8 +1614,8 @@
     }
 
     function etfBarChartHtml(rows) {
-      const key = ["flow_1w_m", "flow_1m_m", "flow_3m_m", "flow_ytd_m"].includes(etfFlowSort) ? etfFlowSort : "flow_1m_m";
-      const lblMap = { flow_1w_m: "近 1 週", flow_1m_m: "近 1 個月", flow_3m_m: "近 3 個月", flow_ytd_m: "年初以來" };
+      const key = ["flow_1d_m", "flow_1w_m", "flow_1m_m", "flow_3m_m", "flow_ytd_m"].includes(etfFlowSort) ? etfFlowSort : "flow_1m_m";
+      const lblMap = { flow_1d_m: "近 1 日", flow_1w_m: "近 1 週", flow_1m_m: "近 1 個月", flow_3m_m: "近 3 個月", flow_ytd_m: "年初以來" };
       const data = rows.filter(e => e[key] != null).sort((a, b) => b[key] - a[key]);
       if (!data.length) return "";
       const mx = Math.max(...data.map(e => Math.abs(e[key])), 1);
@@ -1659,6 +1659,7 @@
       rows = rows.slice().sort((a, b) => (b[etfFlowSort] ?? -1e12) - (a[etfFlowSort] ?? -1e12));
 
       const sortOpts = [
+        ["flow_1d_m", "近1日流入"],
         ["flow_1w_m", "近1週流入"],
         ["flow_1m_m", "近1月流入"],
         ["flow_3m_m", "近3月流入"],
@@ -1670,9 +1671,9 @@
       panel.innerHTML = `
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
           <div>
-            <h2 class="text-sm sm:text-base font-bold tracking-tight">💧 ETF 專區實時資金流向追蹤（1週 / 1個月 / 3個月 / 年初以來 · USD）</h2>
+            <h2 class="text-sm sm:text-base font-bold tracking-tight">💧 ETF 專區實時資金流向追蹤（1日 / 1週 / 1個月 / 3個月 / 年初以來 · USD）</h2>
             <div class="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">
-              來源：TradingView Global ETF Flows (1M/3M/YTD/AUM) ＋ State Street SPDR 官方每日份額申贖 (${ETF_FLOWS.exact_1w_count || 13} 隻精確 1W，其餘標註近月週均推算) · 更新 ${ETF_FLOWS.updated_utc || ''}
+              來源：TradingView Global ETF Flows (1M/3M/YTD/AUM) ＋ State Street SPDR 官方每日份額申贖 (${ETF_FLOWS.exact_1d_count || 13} 隻精確 1D · ${ETF_FLOWS.exact_1w_count || 13} 隻精確 1W) · 更新 ${ETF_FLOWS.updated_utc || ''}
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1694,12 +1695,13 @@
         ${etfBarChartHtml(rows)}
 
         <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[920px]">
+          <table class="w-full text-xs text-left border-collapse min-w-[980px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-1.5 pr-2">ETF 標的</th>
                 <th class="py-1.5 px-2">板塊 / 市場</th>
                 <th class="py-1.5 px-2 text-right">規模 (AUM)</th>
+                <th class="py-1.5 px-2 text-right">近 1 日 (1D)</th>
                 <th class="py-1.5 px-2 text-right">近 1 週 (1W)</th>
                 <th class="py-1.5 px-2 text-right">近 1 月 (1M)</th>
                 <th class="py-1.5 px-2 text-right">近 3 月 (3M)</th>
@@ -1713,6 +1715,7 @@
               ${rows.map(e => {
                 const st = getInfo(e.symbol);
                 const fc = v => v == null ? '--muted-foreground' : v > 0 ? '--success' : v < 0 ? '--error' : '--muted-foreground';
+                const est1d = e.flow_1d_est ? `<span class="text-[10px] font-sans text-[var(--muted-foreground)]" title="近週日均推算"> 推算</span>` : `<span class="text-[10px] font-sans" style="color:var(--primary)" title="${escHtml(e.flow_1d_src || '單日精算')}${e.flow_1d_asof ? ' · ' + e.flow_1d_asof : ''}"> ★</span>`;
                 const estTag = e.flow_1w_est ? `<span class="text-[10px] font-sans text-[var(--muted-foreground)]" title="近月週均推算，待累積5個交易日AUM淨值差自動轉精確"> 推算</span>` : `<span class="text-[10px] font-sans" style="color:var(--primary)" title="State Street 官方每日份額申贖精算"> ★</span>`;
                 return `
                   <tr class="hover:bg-[var(--background)]/75">
@@ -1722,6 +1725,7 @@
                     </td>
                     <td class="py-2 px-2 font-sans text-[var(--muted-foreground)] whitespace-nowrap">${e.group}</td>
                     <td class="py-2 px-2 text-right">${e.aum_b != null ? '$' + e.aum_b.toFixed(1) + 'B' : '--'}</td>
+                    <td class="py-2 px-2 text-right font-semibold whitespace-nowrap" style="color:var(${fc(e.flow_1d_m)})">${fmtFlowM(e.flow_1d_m)}${e.flow_1d_m != null ? est1d : ''}</td>
                     <td class="py-2 px-2 text-right font-semibold whitespace-nowrap" style="color:var(${fc(e.flow_1w_m)})">${fmtFlowM(e.flow_1w_m)}${estTag}</td>
                     <td class="py-2 px-2 text-right font-semibold whitespace-nowrap" style="color:var(${fc(e.flow_1m_m)})">${fmtFlowM(e.flow_1m_m)}</td>
                     <td class="py-2 px-2 text-right whitespace-nowrap" style="color:var(${fc(e.flow_3m_m)})">${fmtFlowM(e.flow_3m_m)}</td>
