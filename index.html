@@ -573,6 +573,10 @@
         <div class="space-y-2 pt-2 border-t border-[var(--border)]">
           <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">實戰濾網</div>
           <label class="flex items-start gap-2 cursor-pointer">
+            <input id="sc-only-dbl" type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+            <span><b class="text-[var(--foreground)]">⚡ 雙重確認</b> <span id="sc-dbl-cnt" class="px-1.5 py-0.5 rounded font-mono text-[10px] font-bold" style="background:rgba(245,158,11,0.16);color:#b45309">0</span><span class="block text-[10.5px] text-[var(--muted-foreground)]">BUY 後放量 ≥1.5×10日均量＋突破 BUY 日高</span></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
             <input id="sc-only-gc" type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
             <span><b class="text-[var(--foreground)]">✨ 近 5 日 MACD 金叉</b><span class="block text-[10.5px] text-[var(--muted-foreground)]">初步30% 接力 BUY 成功率 76.6%–83.8%</span></span>
           </label>
@@ -5733,6 +5737,7 @@
       idx: "ALL",        // ALL | SP500 | NDX | DJI | SOX | HSI | HSTECH | HSCI | ETF | USER13
       grade: "ALL",      // ALL | SA | S | BPLUS
       mcap: "ALL",       // ALL | MEGA | LARGE | MID | SMID
+      onlyDbl: false,
       onlyGc: false,
       antiChase: false,
       onlyMine: false,
@@ -5775,6 +5780,8 @@
       if (idxEl) idxEl.addEventListener("change", () => { SC.idx = idxEl.value; SC.limit = 80; renderScreener(); });
       const mcapEl = document.getElementById("sc-mcap");
       if (mcapEl) mcapEl.addEventListener("change", () => { SC.mcap = mcapEl.value; SC.limit = 80; renderScreener(); });
+      const dblEl = document.getElementById("sc-only-dbl");
+      if (dblEl) dblEl.addEventListener("change", () => { SC.onlyDbl = dblEl.checked; SC.limit = 80; renderScreener(); });
       const gcEl = document.getElementById("sc-only-gc");
       if (gcEl) gcEl.addEventListener("change", () => { SC.onlyGc = gcEl.checked; SC.limit = 80; renderScreener(); });
       const acEl = document.getElementById("sc-anti-chase");
@@ -5788,10 +5795,11 @@
       const resetEl = document.getElementById("sc-reset");
       if (resetEl) resetEl.addEventListener("click", () => {
         SC.q = ""; SC.mkt = "ALL"; SC.sig = "ALL"; SC.idx = "ALL"; SC.grade = "ALL"; SC.mcap = "ALL";
-        SC.onlyGc = false; SC.antiChase = false; SC.onlyMine = false; SC.sortKey = "score"; SC.sortDir = -1; SC.limit = 80;
+        SC.onlyDbl = false; SC.onlyGc = false; SC.antiChase = false; SC.onlyMine = false; SC.sortKey = "score"; SC.sortDir = -1; SC.limit = 80;
         if (qEl) qEl.value = "";
         if (idxEl) idxEl.value = "ALL";
         if (mcapEl) mcapEl.value = "ALL";
+        if (dblEl) dblEl.checked = false;
         if (gcEl) gcEl.checked = false;
         if (acEl) acEl.checked = false;
         if (mnEl) mnEl.checked = false;
@@ -5908,17 +5916,18 @@
       });
 
       // Render signal presets in left rail with live counts
+      const dblCntEl = document.getElementById("sc-dbl-cnt");
+      if (dblCntEl) dblCntEl.textContent = scoped.filter(s => Boolean(s.v15_dbl_confirm)).length;
       const presets = [
-        { k: "ALL",         lbl: "全部標的",         n: scoped.length,                                             dot: "var(--muted-foreground)" },
-        { k: "NEW_BUY",     lbl: "新買入 (100%)",    n: scoped.filter(s => matchSig(s, "NEW_BUY")).length,         dot: "var(--success)" },
-        { k: "DBL_CONFIRM", lbl: "⚡ 雙重確認",       n: scoped.filter(s => matchSig(s, "DBL_CONFIRM")).length,     dot: "#f59e0b" },
-        { k: "SCOUT",       lbl: "初步建倉 (30%)",   n: scoped.filter(s => matchSig(s, "SCOUT")).length,           dot: "#2563eb" },
-        { k: "WAIT",        lbl: "就快突破",         n: scoped.filter(s => matchSig(s, "WAIT")).length,            dot: "#d97706" },
-        { k: "RES_DIP",     lbl: "抄底訊號",         n: scoped.filter(s => matchSig(s, "RES_DIP")).length,         dot: "#d97706" },
-        { k: "RES_CLEAR",   lbl: "共振清倉",         n: scoped.filter(s => matchSig(s, "RES_CLEAR")).length,       dot: "#16a34a" },
-        { k: "DIST",        lbl: "派貨警號",         n: scoped.filter(s => matchSig(s, "DIST")).length,            dot: "#ea580c" },
-        { k: "HOLD",        lbl: "持有中",           n: scoped.filter(s => matchSig(s, "HOLD")).length,            dot: "#0d9488" },
-        { k: "EXIT",        lbl: "已離場",           n: scoped.filter(s => matchSig(s, "EXIT")).length,            dot: "var(--error)" },
+        { k: "ALL",       lbl: "全部標的",       n: scoped.length,                                           dot: "var(--muted-foreground)" },
+        { k: "NEW_BUY",   lbl: "新買入 (100%)",  n: scoped.filter(s => matchSig(s, "NEW_BUY")).length,       dot: "var(--success)" },
+        { k: "SCOUT",     lbl: "初步建倉 (30%)", n: scoped.filter(s => matchSig(s, "SCOUT")).length,         dot: "#2563eb" },
+        { k: "WAIT",      lbl: "就快突破",       n: scoped.filter(s => matchSig(s, "WAIT")).length,          dot: "#d97706" },
+        { k: "RES_DIP",   lbl: "抄底訊號",       n: scoped.filter(s => matchSig(s, "RES_DIP")).length,       dot: "#d97706" },
+        { k: "RES_CLEAR", lbl: "共振清倉",       n: scoped.filter(s => matchSig(s, "RES_CLEAR")).length,     dot: "#16a34a" },
+        { k: "DIST",      lbl: "派貨警號",       n: scoped.filter(s => matchSig(s, "DIST")).length,          dot: "#ea580c" },
+        { k: "HOLD",      lbl: "持有中",         n: scoped.filter(s => matchSig(s, "HOLD")).length,          dot: "#0d9488" },
+        { k: "EXIT",      lbl: "已離場",         n: scoped.filter(s => matchSig(s, "EXIT")).length,          dot: "var(--error)" },
       ];
       const presetBox = document.getElementById("sc-sig-presets");
       if (presetBox) {
@@ -5982,6 +5991,7 @@
           if (SC.mcap === "MID" && !(m >= 10 && m < 50)) return false;
           if (SC.mcap === "SMID" && !(m >= 2 && m < 10)) return false;
         }
+        if (SC.onlyDbl && !s.v15_dbl_confirm) return false;
         if (SC.onlyGc && !s.macd_gc) return false;
         if (SC.antiChase && (s.ma20_dev == null || s.ma20_dev > 8.0)) return false;
         if (SC.onlyMine && !mineSet.has(s.symbol.toUpperCase())) return false;
