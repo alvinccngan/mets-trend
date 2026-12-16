@@ -231,6 +231,20 @@
           </div>
         </div>
       </div>
+    <div id="us-bottom-radar-wrap" class="pt-2.5 mt-2 border-t border-[var(--border)] space-y-2 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-[var(--foreground)]">🧭 美股大市見底雷達</span>
+          <span id="br-score-pill" class="px-2 py-0.5 rounded-full font-mono text-[11px] font-bold"></span>
+          <span id="br-stage-txt" class="text-[11.5px] font-semibold"></span>
+        </div>
+        <button id="btn-bottom-radar" type="button" class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收合</button>
+      </div>
+      <div id="us-bottom-radar-body" class="space-y-1.5">
+        <div id="br-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
+        <div id="br-note" class="text-[10.5px] text-[var(--muted-foreground)]"></div>
+      </div>
+    </div>
     <div id="sector-momentum-wrap" class="pt-2.5 mt-2 border-t border-[var(--border)] space-y-2.5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-[var(--foreground)]">🔥 板塊動能（2 週 · 1 月 · 3 月）</div><button id="btn-sector-mom" type="button" class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收合</button></div><div id="sector-momentum-body" class="grid grid-cols-1 lg:grid-cols-2 gap-3"><div id="sec-mom-us" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇺🇸 美股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div><div id="sec-mom-hk" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇭🇰 港股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div></div><div id="sec-mom-commentary" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/70 p-2.5 text-[11.5px] leading-relaxed space-y-1 text-[var(--foreground)] hidden"></div></div></section>
 
     <!-- Header -->
@@ -6627,6 +6641,56 @@
     }
     window.addEventListener("resize", () => { if (LIVE_PORTFOLIO?.status === "live") drawNavChart(); });
 
+    function renderBottomRadar() {
+      const wrap = document.getElementById("us-bottom-radar-wrap");
+      const br = MACRO_MONITOR?.bottom_radar;
+      if (!wrap || !br || !Array.isArray(br.items)) return;
+      wrap.classList.remove("hidden");
+      const pill = document.getElementById("br-score-pill");
+      const stage = document.getElementById("br-stage-txt");
+      const grid = document.getElementById("br-items-grid");
+      const note = document.getElementById("br-note");
+      const toneStyle = br.tone === "on"
+        ? "background:rgba(22,163,74,0.14);color:var(--success)"
+        : br.tone === "warn"
+        ? "background:rgba(217,119,6,0.14);color:#d97706"
+        : "background:var(--background);color:var(--muted-foreground);border:1px solid var(--border)";
+      if (pill) {
+        pill.style.cssText = toneStyle;
+        pill.textContent = `${br.score} / ${br.total} 項達標`;
+      }
+      if (stage) stage.textContent = br.stage || "";
+      if (grid) {
+        grid.innerHTML = br.items.map(it => {
+          const hit = Boolean(it.hit);
+          const bdr = hit ? "border-amber-500/60 bg-amber-500/8" : "border-[var(--border)] bg-[var(--background)]/60";
+          const stBadge = hit
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background:rgba(217,119,6,0.16);color:#d97706">✅ 已觸發</span>`
+            : `<span class="px-1.5 py-0.5 rounded text-[10px] text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)]">⏳ 未達標</span>`;
+          return `<div class="rounded-lg border ${bdr} p-2 space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-[var(--foreground)] truncate">${escHtml(it.id)} ${escHtml(it.name)}</span>
+              ${stBadge}
+            </div>
+            <div class="font-mono text-xs font-bold tabular-nums text-[var(--foreground)]">${escHtml(it.value || "—")}</div>
+            <div class="text-[10px] text-[var(--muted-foreground)] leading-snug">${escHtml(it.sub || "")}</div>
+            <div class="text-[9.5px] font-mono text-[var(--muted-foreground)]/80">10年參考：${escHtml(it.hist || "")}</div>
+          </div>`;
+        }).join("");
+      }
+      if (note) note.textContent = br.note || "";
+      const btn = document.getElementById("btn-bottom-radar");
+      const body = document.getElementById("us-bottom-radar-body");
+      if (btn && body && !btn.dataset.wired) {
+        btn.dataset.wired = "1";
+        btn.addEventListener("click", () => {
+          const hide = !body.classList.contains("hidden");
+          body.classList.toggle("hidden", hide);
+          btn.textContent = hide ? "展開" : "收合";
+        });
+      }
+    }
+
     async function renderRegimeFactors() {
       const usBox = document.getElementById("reg-us-factors");
       const hkBox = document.getElementById("reg-hk-factors");
@@ -6934,7 +6998,7 @@
         }
         if (macRes && macRes.ok) {
           MACRO_MONITOR = await macRes.json();
-          renderRiskRegimeBanner(); renderRegimeFactors();
+          renderRiskRegimeBanner(); renderRegimeFactors(); renderBottomRadar();
         }
         if (btRes && btRes.ok) {
           BACKTEST = await btRes.json();
