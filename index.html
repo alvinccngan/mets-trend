@@ -6600,9 +6600,13 @@
       const hkNetEl = document.getElementById("reg-hk-net-sig");
       if (usNetEl) usNetEl.textContent = `本週新買 ${usNet.buys} − 新賣 ${usNet.sells} = ${usNet.net >= 0 ? "+" : ""}${usNet.net}`;
       if (hkNetEl) hkNetEl.textContent = `本週新買 ${hkNet.buys} − 新賣 ${hkNet.sells} = ${hkNet.net >= 0 ? "+" : ""}${hkNet.net}`;
+      const verdictOf = fs => { const on = fs.filter(f => f.tone === "on").length, off = fs.filter(f => f.tone === "off").length, net = on - off;
+        return { on, off, n: fs.length, net, tone: net >= 3 ? "on" : net <= -3 ? "off" : "warn", factors: fs }; };
       if (Array.isArray(reg.us_factors) && reg.us_factors.length >= 8 && Array.isArray(reg.hk_factors) && reg.hk_factors.length >= 6) {
         renderPills(usBox, reg.us_factors);
         renderPills(hkBox, reg.hk_factors);
+        FACTOR_REGIME = { us: verdictOf(reg.us_factors), hk: verdictOf(reg.hk_factors) };
+        applyFactorRegime();
         return;
       }
       const fetchMaTrend = async sym => {
@@ -6669,8 +6673,6 @@
       ];
       renderPills(usBox, usFactors);
       renderPills(hkBox, hkFactors);
-      const verdictOf = fs => { const on = fs.filter(f => f.tone === "on").length, off = fs.filter(f => f.tone === "off").length, net = on - off;
-        return { on, off, n: fs.length, net, tone: net >= 3 ? "on" : net <= -3 ? "off" : "warn", factors: fs }; };
       FACTOR_REGIME = { us: verdictOf(usFactors), hk: verdictOf(hkFactors) };
       applyFactorRegime();
     }
