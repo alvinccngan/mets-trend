@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>多重優勢量化選股｜美港股訊號雷達 M.E.T.S.</title>
-  <meta name="description" content="涵蓋美股（標普500、納指100、道指30、費半、羅素2000）、港股（恒指、恒生科指、恒生綜合）及 ETF 資金流專區近 3,000 檔標的，提供 5-8 年互動 K 線、三維量化評分與 M.E.T.S. 主動風控訊號。" />
+  <meta name="description" content="涵蓋美股（標普500、納指100、道指30、費半、羅素2000）、港股主板（市值 ≥100 億港元，含恒指／恒生科指）及 ETF 資金流專區近 3,000 檔標的，提供 5-8 年互動 K 線、三維量化評分與 M.E.T.S. 主動風控訊號。" />
   <meta property="og:title" content="多重優勢量化選股｜美港股訊號雷達 M.E.T.S." />
   <meta property="og:description" content="捉住強勢股與ETF主升浪、主動避開熊市主跌浪｜近 3,000 檔美港股＋ETF 資金流＋八期財報診斷＋市場情緒廣度監察（每日自動更新）" />
   <meta property="og:type" content="website" />
@@ -494,7 +494,7 @@
             <option value="DJI">道瓊工業 30 (DJI)</option>
             <option value="HSI">恒生指數 (HSI)</option>
             <option value="HSTECH">恒生科指 (HSTECH)</option>
-            <option value="HSCI">恒生綜合 (HSCI)</option>
+            <option value="HSCI">港股主板 ≥100億 (含HSCI)</option>
             <option value="ETF">ETF 專區</option>
             <option value="USER13">⭐ 13 強核心自選</option>
           </select>
@@ -1504,7 +1504,7 @@
           { k: "ALL",    lbl: `🇭🇰 全部港股 (${c.hk || 0})` },
           { k: "HSI",    lbl: `🏛️ 恒生指數 (${ic.HSI || 0})` },
           { k: "HSTECH", lbl: `⚡ 恒生科指 (${ic.HSTECH || 0})` },
-          { k: "HSCI",   lbl: `🌐 恒生綜合 (${ic.HSCI || 0})` },
+          { k: "HSCI",   lbl: `🏢 港股主板 ≥100億 (${ic.HSCI || 0})` },
           { k: "ETF",    lbl: `📦 港股ETF (${hkEtfCnt})` },
         ];
       } else if (activeMkt === "ETF") {
@@ -1525,7 +1525,7 @@
           { k: "RUT",    lbl: `🧩 羅素2000 (${ic.RUT || 0})` },
           { k: "HSI",    lbl: `🇭🇰 恒指 (${ic.HSI || 0})` },
           { k: "HSTECH", lbl: `⚡ 恒生科指 (${ic.HSTECH || 0})` },
-          { k: "HSCI",   lbl: `🌐 恒生綜合 (${ic.HSCI || 0})` },
+          { k: "HSCI",   lbl: `🏢 港股主板 ≥100億 (${ic.HSCI || 0})` },
         ];
       }
       const bar = document.getElementById("index-bar");
