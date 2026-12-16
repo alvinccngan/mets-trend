@@ -649,11 +649,11 @@
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[var(--muted-foreground)]">
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-v15ch" type="checkbox" checked class="accent-[var(--primary)]" /><span>止蝕通道</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-v15res" type="checkbox" checked class="accent-[#eab308]" /><span style="color:#d97706" class="font-semibold">抄底/共振清倉</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma10"  type="checkbox" class="accent-[#d97706]" /><span style="color:#d97706" class="font-semibold">10MA</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma20"  type="checkbox" class="accent-[#ea580c]" /><span style="color:#ea580c" class="font-semibold">20MA</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma50"  type="checkbox" checked class="accent-[#0284c7]" /><span style="color:#0284c7" class="font-semibold">50MA</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma100" type="checkbox" class="accent-[#9333ea]" /><span style="color:#9333ea" class="font-semibold">100MA</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma200" type="checkbox" checked class="accent-[#94a3b8]" /><span class="font-semibold">200MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma10"  type="checkbox" class="accent-[#ea580c]" /><span style="color:#ea580c" class="font-semibold">10MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma20"  type="checkbox" checked class="accent-[#d97706]" /><span style="color:#d97706" class="font-semibold">20MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma50"  type="checkbox" checked class="accent-[#0d9488]" /><span style="color:#0d9488" class="font-semibold">50MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma100" type="checkbox" checked class="accent-[#7c3aed]" /><span style="color:#7c3aed" class="font-semibold">100MA</span></label>
+              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-ma200" type="checkbox" checked class="accent-[#64748b]" /><span class="font-semibold">200MA</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-sig"   type="checkbox" checked class="accent-[var(--primary)]" /><span>訊號</span></label>
               <label class="inline-flex items-center gap-1 cursor-pointer"><input id="ov-vol"   type="checkbox" checked class="accent-[var(--primary)]" /><span>量</span></label>
             </div>
@@ -1211,7 +1211,7 @@
     let dragStartX = 0;
     let dragStartEnd = 0;
 
-    const overlays = { v15ch: true, v15res: true, ma10: false, ma20: false, ma50: true, ma100: false, ma200: true, sig: true, vol: true, res: false };
+    const overlays = { v15ch: true, v15res: true, ma10: false, ma20: true, ma50: true, ma100: true, ma200: true, sig: true, vol: true, res: false };
     let chartTF = "D";
 
     function updateResToggleBtn() {
@@ -1804,9 +1804,15 @@
         dayToWk[i] = bars.length - 1;
       }
       const mapSigs = (arr) => (arr || []).map(s => ({ ...s, i: dayToWk[s.i] ?? s.i }));
+      const wkCloses = bars.map(b => b[4]);
       daily._weekly = {
         ...daily,
-        bars, sma10, sma20, sma50, sma100, sma200,
+        bars,
+        sma10: _calcSMA(wkCloses, 10, 0),
+        sma20: _calcSMA(wkCloses, 20, 0),
+        sma50: _calcSMA(wkCloses, 50, 0),
+        sma100: _calcSMA(wkCloses, 100, 0),
+        sma200: _calcSMA(wkCloses, 200, 0),
         v15Res3, v15Sup16, v15Stop, scores,
         v15Signals: mapSigs(daily.v15Signals),
         v14Signals: mapSigs(daily.v14Signals),
@@ -2048,12 +2054,11 @@
         <span>▼ <strong style="color:var(--error)">EXIT</strong> 主動護盾離場</span>
         ${overlays.v15res && !overlays.res ? '<span>▲ <strong style="color:#d97706">抄底</strong> 超賣反轉</span><span><strong style="color:#16a34a">▼共振清倉</strong></span>' : ''}
         ${overlays.res ? resLegend : ''}
-        <span>━━ <strong style="color:#d97706">10MA</strong></span>
-        <span>━━ <strong style="color:#ea580c">20MA</strong></span>
-        <span>━━ <strong style="color:#0284c7">50MA</strong></span>
-        <span>━━ <strong style="color:#9333ea">100MA</strong></span>
-        ${overlays.ma120 ? '<span>━━ <strong style="color:#ff8800">120MA</strong></span>' : ''}
-        <span>╌╌ <strong style="color:var(--muted-foreground)">200MA</strong></span>
+        ${overlays.ma10 ? '<span>━━ <strong style="color:#ea580c">10MA</strong></span>' : ''}
+        ${overlays.ma20 ? '<span>━━ <strong style="color:#d97706">20MA</strong></span>' : ''}
+        ${overlays.ma50 ? '<span>━━ <strong style="color:#0d9488">50MA</strong></span>' : ''}
+        ${overlays.ma100 ? '<span>━━ <strong style="color:#7c3aed">100MA</strong></span>' : ''}
+        ${overlays.ma200 ? '<span>━━ <strong style="color:var(--muted-foreground)">200MA</strong></span>' : ''}
         <span>━━ <strong style="color:var(--chart-2)">支撐線</strong></span>
         <span>╌╌ <strong style="color:var(--error)">風險防線</strong></span>
       ` : `
@@ -2259,11 +2264,12 @@
       function drawLine(arr, color, width = 1.4, dash = [], step = false) {
         if (!arr) return;
         ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
+        ctx.lineJoin = "round"; ctx.lineCap = "round";
         ctx.beginPath();
         let started = false, prevY = null;
         for (let i = start; i < end; i++) {
           const val = arr[i];
-          if (val == null) { started = false; prevY = null; continue; }
+          if (val == null || Number.isNaN(val)) { started = false; prevY = null; continue; }
           const px = xOf(i), py = yOf(val);
           if (!started) { ctx.moveTo(px, py); started = true; }
           else { if (step && prevY !== null) ctx.lineTo(px, prevY); ctx.lineTo(px, py); }
@@ -2280,18 +2286,18 @@
           ctx.moveTo(xOf(pts[0]), yOf(chart.v15Sup16[pts[0]]));
           for (const i of pts) ctx.lineTo(xOf(i), yOf(chart.v15Sup16[i]));
           for (let k = pts.length - 1; k >= 0; k--) ctx.lineTo(xOf(pts[k]), yOf(chart.v15Stop[pts[k]]));
-          ctx.closePath(); ctx.fillStyle = colDn; ctx.globalAlpha = 0.10; ctx.fill();
+          ctx.closePath(); ctx.fillStyle = colDn; ctx.globalAlpha = 0.08; ctx.fill();
         }
         ctx.restore();
-        drawLine(chart.v15Sup16, colC2, 1.8, [], true);
+        drawLine(chart.v15Sup16, colC2, 1.5, [], true);
         drawLine(chart.v15Stop, colDn, 1.2, [4, 3], true);
       }
 
-      if (overlays.ma200) drawLine(chart.sma200, colMuted, 1.9, [6, 3]);
-      if (overlays.ma100) drawLine(chart.sma100, "#9333ea", 1.35);
-      if (overlays.ma50)  drawLine(chart.sma50,  "#0284c7", 1.35);
-      if (overlays.ma20)  drawLine(chart.sma20,  "#ea580c", 1.25);
-      if (overlays.ma10)  drawLine(chart.sma10,  "#d97706", 1.15);
+      if (overlays.ma200) drawLine(chart.sma200, colMuted, 1.6);
+      if (overlays.ma100) drawLine(chart.sma100, "#7c3aed", 1.35);
+      if (overlays.ma50)  drawLine(chart.sma50,  "#0d9488", 1.4);
+      if (overlays.ma20)  drawLine(chart.sma20,  "#d97706", 1.35);
+      if (overlays.ma10)  drawLine(chart.sma10,  "#ea580c", 1.15);
 
       // Build fast lookup for Resonance K-line gradient highlights ONLY when overlays.res is ON!
       const resBarMap = new Map();
