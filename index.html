@@ -202,27 +202,31 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[var(--muted-foreground)] font-medium">時間範圍：</span>
             <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" data-reg3y-range="us">
-              <button data-rng3y="6M" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">6個月</button>
-              <button data-rng3y="1Y" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">1年</button>
-              <button data-rng3y="3Y" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">3年</button>
+              <button data-rng3y="6M" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">6個月</button>
+              <button data-rng3y="1Y" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">1年</button>
+              <button data-rng3y="3Y" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">3年</button>
+              <button data-rng3y="5Y" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">5年</button>
+              <button data-rng3y="10Y" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">10年</button>
             </div>
           </div>
-          <div id="reg3y-us-hud" class="font-mono text-[10.5px] tabular-nums text-[var(--muted-foreground)] truncate">載入近 3 年美股風險狀態...</div>
+          <div id="reg3y-us-hud" class="font-mono text-[10.5px] tabular-nums text-[var(--muted-foreground)] truncate">載入美股風險狀態...</div>
           <div class="relative w-full h-[148px] rounded overflow-hidden border border-[var(--border)] bg-[var(--card)]">
             <canvas id="reg3yUsCanvas" class="w-full h-full block cursor-crosshair"></canvas>
           </div>
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <div class="font-bold text-[var(--foreground)]" id="reg3y-hk-title">🇭🇰 港股 2800.HK（盈富）近 3 年風險狀態</div>
+            <div class="font-bold text-[var(--foreground)]" id="reg3y-hk-title">🇭🇰 港股 2800.HK（盈富）風險狀態（3年）</div>
             <div id="reg3y-hk-meta" class="font-mono text-[10px] text-[var(--muted-foreground)]"></div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[var(--muted-foreground)] font-medium">時間範圍：</span>
             <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5" data-reg3y-range="hk">
-              <button data-rng3y="6M" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">6個月</button>
-              <button data-rng3y="1Y" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">1年</button>
-              <button data-rng3y="3Y" class="rng3y-btn px-2.5 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">3年</button>
+              <button data-rng3y="6M" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">6個月</button>
+              <button data-rng3y="1Y" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">1年</button>
+              <button data-rng3y="3Y" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">3年</button>
+              <button data-rng3y="5Y" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">5年</button>
+              <button data-rng3y="10Y" class="rng3y-btn px-2 py-1 rounded-md font-mono font-bold transition-colors cursor-pointer">10年</button>
             </div>
           </div>
           <div id="reg3y-hk-hud" class="font-mono text-[10.5px] tabular-nums text-[var(--muted-foreground)] truncate">載入近 3 年港股風險狀態...</div>
@@ -4664,10 +4668,10 @@
     }
 
     let regime3yOpen = true;
-    // 大市風險狀態圖：時間範圍（美股／港股獨立）。6M 約 126 點、1Y 約 252 點、3Y 全部。
+    // 大市風險狀態圖：時間範圍（美股／港股獨立）。6M=126d、1Y=252d、3Y=756d、5Y=1260d、10Y=全部。
     const reg3yRange = { us: "3Y", hk: "3Y" };
-    const REG3Y_N = { "6M": 126, "1Y": 252, "3Y": Infinity };
-    const REG3Y_LBL = { "6M": "6個月", "1Y": "1年", "3Y": "3年" };
+    const REG3Y_N = { "6M": 126, "1Y": 252, "3Y": 756, "5Y": 1260, "10Y": Infinity };
+    const REG3Y_LBL = { "6M": "6個月", "1Y": "1年", "3Y": "3年", "5Y": "5年", "10Y": "10年" };
     function reg3yRows(which) {
       const rows = MACRO_MONITOR?.regime_3y?.[which]?.series || [];
       const n = REG3Y_N[reg3yRange[which]] ?? Infinity;
