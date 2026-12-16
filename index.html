@@ -85,6 +85,9 @@
     .page-nav-btn .tab-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--secondary); color: var(--muted-foreground); }
     .page-nav-btn.is-active .tab-num { background: #141c2f; color: #ffffff; }
     html.dark .page-nav-btn.is-active .tab-num { background: var(--primary); color: #ffffff; }
+    .sc-bar { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .sc-bar i { display: block; height: 100%; border-radius: 99px; }
+    tr.sc-row-open { background: rgba(37, 99, 235, 0.08) !important; }
   </style>
 </head>
 <body class="antialiased">
@@ -118,9 +121,9 @@
   </div>
   <div class="bg-[var(--card)] border-b border-[var(--border)] overflow-x-auto">
     <div id="page-nav" class="max-w-[1480px] mx-auto px-3 sm:px-5 flex items-center gap-1">
-      <button type="button" data-page="daily" class="page-nav-btn is-active">✅ 今日</button>
-      <button type="button" data-page="radar" class="page-nav-btn">🔎 查股</button>
-      <button type="button" data-page="market" class="page-nav-btn">🌍 大市</button>
+      <button type="button" data-page="daily" class="page-nav-btn is-active">📊 選股與訊號</button>
+      <button type="button" data-page="radar" class="page-nav-btn">🔎 完整查股</button>
+      <button type="button" data-page="market" class="page-nav-btn">🌍 大市與宏觀</button>
       <button type="button" data-page="strategy" class="page-nav-btn ml-auto" style="font-size:12px">📖 策略與回測</button>
     </div>
   </div>
@@ -448,17 +451,145 @@
     <!-- ② 我嘅持倉警報（有持有先顯示） -->
     <div id="ds-hold-alerts" class="rounded-xl border p-3.5 space-y-2 text-xs" style="display:none;border-color:var(--error);background:rgba(220,38,38,0.06)"></div>
 
-    <!-- ③ 今日要做咩：要買／要賣／留意／最強 10 隻 -->
-    <section id="today-actions" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs scroll-mt-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold tracking-tight">✅ 今日要做咩</h2>
-        <span id="wl-phase" class="text-[11px] text-[var(--muted-foreground)]"></span>
+    <!-- ③ 機構級選股與訊號雷達（左篩選欄 ＋ 右大表 ＋ 點擊就地展開 8 年互動 K 線） -->
+    <section id="screener-shell" class="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)] gap-4 items-start">
+
+      <!-- LEFT STICKY FILTER RAIL -->
+      <aside id="sc-rail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3.5 text-xs lg:sticky lg:top-[108px] lg:max-h-[calc(100vh-124px)] lg:overflow-y-auto">
+        <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+          <span class="font-bold text-sm tracking-tight">篩選條件</span>
+          <button type="button" id="sc-reset" class="text-[11px] font-semibold px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">重設</button>
+        </div>
+
+        <!-- 搜尋 -->
+        <div class="space-y-1">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">搜尋標的</div>
+          <input id="sc-q" type="text" placeholder="代號 / 名稱 / 板塊 (如 NVDA、0700)" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" autocomplete="off" />
+        </div>
+
+        <!-- 市場 -->
+        <div class="space-y-1">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">市場</div>
+          <div class="flex rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden text-xs">
+            <button type="button" data-scmkt="ALL" class="flex-1 py-1.5 text-center font-semibold cursor-pointer bg-[var(--primary)] text-white">全部</button>
+            <button type="button" data-scmkt="HK"  class="flex-1 py-1.5 text-center font-semibold cursor-pointer">港股</button>
+            <button type="button" data-scmkt="US"  class="flex-1 py-1.5 text-center font-semibold cursor-pointer">美股</button>
+          </div>
+        </div>
+
+        <!-- 訊號一鍵篩選 -->
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">訊號狀態（點擊即時篩選）</div>
+          <div id="sc-sig-presets" class="space-y-1"></div>
+        </div>
+
+        <!-- 指數專區 -->
+        <div class="space-y-1">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">指數 / 專區</div>
+          <select id="sc-idx" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+            <option value="ALL">全部指數與 ETF</option>
+            <option value="SP500">標普 500 (SP500)</option>
+            <option value="NDX">納斯達克 100 (NDX)</option>
+            <option value="SOX">費城半導體 (SOX)</option>
+            <option value="DJI">道瓊工業 30 (DJI)</option>
+            <option value="HSI">恒生指數 (HSI)</option>
+            <option value="HSTECH">恒生科指 (HSTECH)</option>
+            <option value="HSCI">恒生綜合 (HSCI)</option>
+            <option value="ETF">ETF 專區</option>
+            <option value="USER13">⭐ 13 強核心自選</option>
+          </select>
+        </div>
+
+        <!-- 綜合評級 -->
+        <div class="space-y-1">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">綜合評級</div>
+          <div class="flex rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden text-[11px]">
+            <button type="button" data-scgrade="ALL"   class="flex-1 py-1.5 text-center font-semibold cursor-pointer bg-[var(--primary)] text-white">全部</button>
+            <button type="button" data-scgrade="SA"    class="flex-1 py-1.5 text-center font-semibold cursor-pointer">S+A</button>
+            <button type="button" data-scgrade="S"     class="flex-1 py-1.5 text-center font-semibold cursor-pointer">S級</button>
+            <button type="button" data-scgrade="BPLUS" class="flex-1 py-1.5 text-center font-semibold cursor-pointer">B以上</button>
+          </div>
+        </div>
+
+        <!-- 市值分層 -->
+        <div class="space-y-1">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">市值分層</div>
+          <select id="sc-mcap" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+            <option value="ALL">全部市值</option>
+            <option value="MEGA">Mega 超大盤 (≥ $200B)</option>
+            <option value="LARGE">Large 大盤 ($50B–$200B)</option>
+            <option value="MID">Mid 中盤 ($10B–$50B)</option>
+            <option value="SMID">SMID 中小盤 ($2B–$10B)</option>
+          </select>
+        </div>
+
+        <!-- 實戰過濾開關 -->
+        <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">實戰濾網</div>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input id="sc-only-gc" type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+            <span><b class="text-[var(--foreground)]">✨ 近 5 日 MACD 金叉</b><span class="block text-[10.5px] text-[var(--muted-foreground)]">初步30% 接力 BUY 成功率 76.6%–83.8%</span></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input id="sc-anti-chase" type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+            <span><b class="text-[var(--foreground)]">🛡️ 嚴格防追高</b><span class="block text-[10.5px] text-[var(--muted-foreground)]">剔除偏離 20MA &gt; +8% 過熱股</span></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input id="sc-only-mine" type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+            <span><b class="text-[var(--foreground)]">⭐ 只看我的自選／持倉</b><span class="block text-[10.5px] text-[var(--muted-foreground)]">聚焦下方自選組合標的</span></span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN PANEL: 4-Tile KPIs + Sortable Institutional Table -->
+      <div class="space-y-3 min-w-0">
+        <!-- 4 Clean KPI Tiles -->
+        <div id="sc-kpis" class="grid grid-cols-2 xl:grid-cols-4 gap-2.5"></div>
+
+        <!-- Main Screener Table Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="sc-count" class="font-medium text-[var(--muted-foreground)]">載入選股清單中…</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-[var(--muted-foreground)]">排序</span>
+              <select id="sc-sort" class="px-2 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)]">
+                <option value="score">綜合評分 高→低</option>
+                <option value="mom">動能評分 高→低</option>
+                <option value="flow">資金流評分 高→低</option>
+                <option value="fund">基本面評分 高→低</option>
+                <option value="chg">單日漲跌 高→低</option>
+                <option value="mcap">市值 大→小</option>
+                <option value="dev20">20MA 偏離度</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table id="sc-table" class="w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--background)]/70 text-[11px] text-[var(--muted-foreground)]">
+                  <th class="py-2 pl-2.5 pr-1 font-semibold">#</th>
+                  <th class="py-2 px-2 font-semibold">標的 / 市場 / 板塊</th>
+                  <th class="py-2 px-2 font-semibold cursor-pointer hover:text-[var(--foreground)]" data-scsort="score">綜合評分（動・流・基）▾</th>
+                  <th class="py-2 px-2 font-semibold text-right cursor-pointer hover:text-[var(--foreground)]" data-scsort="chg">現價 / 漲跌</th>
+                  <th class="py-2 px-2 font-semibold">訊號狀態</th>
+                  <th class="py-2 px-2 font-semibold text-right">買位 / 止蝕防線</th>
+                  <th class="py-2 pl-2 pr-2.5 font-semibold text-right cursor-pointer hover:text-[var(--foreground)]" data-scsort="dev20">20MA偏離 / 量能</th>
+                </tr>
+              </thead>
+              <tbody id="sc-tbody" class="divide-y divide-[var(--border)] text-xs"></tbody>
+            </table>
+          </div>
+          <div id="sc-more-wrap" class="px-3.5 py-2.5 border-t border-[var(--border)] text-center empty:hidden"></div>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="ta-tabs" class="inline-flex flex-wrap rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5" role="tablist"></div>
-        <div id="ta-mkt-tabs" class="inline-flex flex-wrap rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5" role="tablist"></div>
-      </div>
-      <p id="ta-note" class="text-[11px] leading-relaxed text-[var(--muted-foreground)]"></p>
+    </section>
+
+    <!-- 隱藏保留舊版今日要做咩容器以維持相容 -->
+    <section id="today-actions" class="hidden">
+      <span id="wl-phase"></span>
+      <div id="ta-tabs"></div>
+      <div id="ta-mkt-tabs"></div>
+      <p id="ta-note"></p>
       <div id="ta-body"></div>
     </section>
 
@@ -582,7 +713,7 @@
     <section id="etf-flow-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs"></section>
 
     <!-- Main Terminal Grid -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <section id="radar-main-host" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
       <!-- LEFT SIDEBAR: Stock List -->
       <aside class="lg:col-span-4 xl:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
@@ -598,7 +729,7 @@
       </aside>
 
       <!-- RIGHT MAIN: 8-Year K-Line Chart & Inspector -->
-      <main class="lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
+      <main id="radar-main-panel" class="lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
 
         <!-- K-Line Chart Card -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
@@ -1844,8 +1975,8 @@
       }
     }
 
-    async function selectStock(sym, jumpBarIdx = null) {
-     if (typeof activePage !== "undefined" && activePage !== "radar") setActivePage("radar");
+    async function selectStock(sym, jumpBarIdx = null, keepPage = false) {
+      if (!keepPage && typeof activePage !== "undefined" && activePage !== "radar") setActivePage("radar");
       selectedSym = sym;
       renderWatchlist(true);
       const chart = await loadChartData(sym);
@@ -3705,7 +3836,12 @@
         renderMarketMonitor(); renderMacroMonitor();
         requestAnimationFrame(() => { drawAllMonitorCharts(); drawAllMacroCharts(); if (typeof drawAllRegime3yCharts === "function") drawAllRegime3yCharts(); });
       } else if (isStrat) { requestAnimationFrame(() => drawBacktestCurve()); }
-      else if (isRad) { requestAnimationFrame(() => drawKLine()); }
+      else if (isRad) {
+        if (typeof returnChartToRadar === "function") returnChartToRadar();
+        requestAnimationFrame(() => drawKLine());
+      } else if (isDaily) {
+        if (typeof renderScreener === "function" && SUMMARY) renderScreener();
+      }
     }
 
     document.querySelectorAll(".page-nav-btn").forEach(b => b.addEventListener("click", () => {
@@ -5539,6 +5675,397 @@
         TA_EXPANDED[k] = !TA_EXPANDED[k];
         renderTodayActions();
       }));
+      renderScreener();
+    }
+
+    // ==================== 機構級選股雷達（左篩選欄 ＋ 右大表 ＋ 點擊就地展開 8 年互動 K 線） ====================
+    const SC = {
+      q: "",
+      mkt: "ALL",        // ALL | HK | US
+      sig: "ALL",        // ALL | NEW_BUY | SCOUT | WAIT | RES_DIP | RES_CLEAR | DIST | HOLD | EXIT
+      idx: "ALL",        // ALL | SP500 | NDX | DJI | SOX | HSI | HSTECH | HSCI | ETF | USER13
+      grade: "ALL",      // ALL | SA | S | BPLUS
+      mcap: "ALL",       // ALL | MEGA | LARGE | MID | SMID
+      onlyGc: false,
+      antiChase: false,
+      onlyMine: false,
+      sortKey: "score",  // score | mom | flow | fund | chg | mcap | dev20
+      sortDir: -1,
+      limit: 80,
+      openSym: null,
+      wired: false,
+    };
+
+    function returnChartToRadar() {
+      const panel = document.getElementById("radar-main-panel");
+      const host = document.getElementById("radar-main-host");
+      if (panel && host && panel.parentNode !== host) {
+        panel.className = "lg:col-span-8 xl:col-span-9 space-y-4 min-w-0";
+        host.appendChild(panel);
+      }
+      const oldRow = document.getElementById("sc-inline-row");
+      if (oldRow) oldRow.remove();
+      SC.openSym = null;
+    }
+
+    function wireScreenerControls() {
+      if (SC.wired) return;
+      const rail = document.getElementById("sc-rail");
+      if (!rail) return;
+      SC.wired = true;
+
+      const qEl = document.getElementById("sc-q");
+      if (qEl) qEl.addEventListener("input", () => { SC.q = qEl.value.trim().toUpperCase(); SC.limit = 80; renderScreener(); });
+
+      rail.querySelectorAll("[data-scmkt]").forEach(b => b.addEventListener("click", () => {
+        SC.mkt = b.dataset.scmkt; SC.limit = 80; renderScreener();
+      }));
+      rail.querySelectorAll("[data-scgrade]").forEach(b => b.addEventListener("click", () => {
+        SC.grade = b.dataset.scgrade; SC.limit = 80; renderScreener();
+      }));
+
+      const idxEl = document.getElementById("sc-idx");
+      if (idxEl) idxEl.addEventListener("change", () => { SC.idx = idxEl.value; SC.limit = 80; renderScreener(); });
+      const mcapEl = document.getElementById("sc-mcap");
+      if (mcapEl) mcapEl.addEventListener("change", () => { SC.mcap = mcapEl.value; SC.limit = 80; renderScreener(); });
+      const gcEl = document.getElementById("sc-only-gc");
+      if (gcEl) gcEl.addEventListener("change", () => { SC.onlyGc = gcEl.checked; SC.limit = 80; renderScreener(); });
+      const acEl = document.getElementById("sc-anti-chase");
+      if (acEl) acEl.addEventListener("change", () => { SC.antiChase = acEl.checked; SC.limit = 80; renderScreener(); });
+      const mnEl = document.getElementById("sc-only-mine");
+      if (mnEl) mnEl.addEventListener("change", () => { SC.onlyMine = mnEl.checked; SC.limit = 80; renderScreener(); });
+
+      const sortEl = document.getElementById("sc-sort");
+      if (sortEl) sortEl.addEventListener("change", () => { SC.sortKey = sortEl.value; SC.sortDir = -1; renderScreener(); });
+
+      const resetEl = document.getElementById("sc-reset");
+      if (resetEl) resetEl.addEventListener("click", () => {
+        SC.q = ""; SC.mkt = "ALL"; SC.sig = "ALL"; SC.idx = "ALL"; SC.grade = "ALL"; SC.mcap = "ALL";
+        SC.onlyGc = false; SC.antiChase = false; SC.onlyMine = false; SC.sortKey = "score"; SC.sortDir = -1; SC.limit = 80;
+        if (qEl) qEl.value = "";
+        if (idxEl) idxEl.value = "ALL";
+        if (mcapEl) mcapEl.value = "ALL";
+        if (gcEl) gcEl.checked = false;
+        if (acEl) acEl.checked = false;
+        if (mnEl) mnEl.checked = false;
+        if (sortEl) sortEl.value = "score";
+        renderScreener();
+      });
+
+      document.querySelectorAll("#sc-table th[data-scsort]").forEach(th => th.addEventListener("click", () => {
+        const k = th.dataset.scsort;
+        if (SC.sortKey === k) SC.sortDir *= -1;
+        else { SC.sortKey = k; SC.sortDir = -1; }
+        if (sortEl && [...sortEl.options].some(o => o.value === k)) sortEl.value = k;
+        renderScreener();
+      }));
+    }
+
+    function openInlineChartUnderRow(tr, sym) {
+      const panel = document.getElementById("radar-main-panel");
+      if (!panel || !tr) return;
+      if (SC.openSym === sym && document.getElementById("sc-inline-row")) {
+        returnChartToRadar();
+        document.querySelectorAll("#sc-tbody tr.sc-row-open").forEach(r => r.classList.remove("sc-row-open"));
+        return;
+      }
+      returnChartToRadar();
+      document.querySelectorAll("#sc-tbody tr.sc-row-open").forEach(r => r.classList.remove("sc-row-open"));
+      tr.classList.add("sc-row-open");
+      SC.openSym = sym;
+
+      const detailTr = document.createElement("tr");
+      detailTr.id = "sc-inline-row";
+      detailTr.innerHTML = `<td colspan="7" class="p-2.5 sm:p-3 bg-[var(--background)] border-b-2 border-[var(--primary)]/40">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--border)] text-xs">
+          <span class="font-bold text-[var(--foreground)]">📈 ${escHtml(sym)} · 8 年互動 K 線、三維評分走勢與訊號檢查（滾輪縮放 · 拖曳平移）</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="sc-inline-full" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-semibold cursor-pointer">🔍 全屏查股</button>
+            <button type="button" id="sc-inline-close" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] font-semibold cursor-pointer">✕ 收合</button>
+          </div>
+        </div>
+        <div id="sc-inline-slot"></div>
+      </td>`;
+      tr.parentNode.insertBefore(detailTr, tr.nextSibling);
+
+      const slot = document.getElementById("sc-inline-slot");
+      panel.className = "space-y-3 min-w-0";
+      slot.appendChild(panel);
+
+      document.getElementById("sc-inline-close").addEventListener("click", () => {
+        returnChartToRadar();
+        document.querySelectorAll("#sc-tbody tr.sc-row-open").forEach(r => r.classList.remove("sc-row-open"));
+      });
+      document.getElementById("sc-inline-full").addEventListener("click", () => {
+        const s = SC.openSym || sym;
+        returnChartToRadar();
+        setActivePage("radar");
+        selectStock(s);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      selectStock(sym, null, true);
+      requestAnimationFrame(() => {
+        drawKLine();
+        detailTr.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+
+    function renderScreener() {
+      const shell = document.getElementById("screener-shell");
+      if (!shell || !SUMMARY || !SUMMARY.stocks) return;
+      wireScreenerControls();
+
+      const prevOpen = SC.openSym;
+      returnChartToRadar();
+
+      const all = SUMMARY.stocks;
+      const mineSet = new Set(myPfLoad().map(x => x.sym.toUpperCase()));
+      const isDip = s => Boolean(s.res_recent && (s.res_last_type === "RES_BUY" || s.res_last_type === "RES_BUYDIV"));
+      const isClear = s => Boolean(s.res_recent && s.res_last_type === "RES_SELL_CONFIRM");
+
+      // Scope by market & index for accurate sidebar & KPI counts
+      const scoped = all.filter(s => {
+        if (SC.mkt === "HK" && s.mkt !== "HK") return false;
+        if (SC.mkt === "US" && s.mkt !== "US") return false;
+        if (SC.idx !== "ALL") {
+          if (SC.idx === "USER13" && !s.is_user13) return false;
+          else if (SC.idx === "ETF" && !(s.is_etf || (s.indices || []).includes("ETF"))) return false;
+          else if (SC.idx !== "USER13" && SC.idx !== "ETF" && !(s.indices || []).includes(SC.idx)) return false;
+        }
+        return true;
+      });
+
+      const matchSig = (s, sig) => {
+        if (sig === "ALL") return true;
+        if (sig === "NEW_BUY") return s.v15_cat === "V15_NEW_BUY";
+        if (sig === "SCOUT") return Boolean(s.v15_scout_active);
+        if (sig === "WAIT") return s.v15_cat === "V15_WAIT";
+        if (sig === "RES_DIP") return isDip(s);
+        if (sig === "RES_CLEAR") return isClear(s);
+        if (sig === "DIST") return Boolean(s.v15_dist_alert);
+        if (sig === "HOLD") return s.v15_cat === "V15_HOLD";
+        if (sig === "EXIT") return s.v15_cat === "V15_NEW_EXIT";
+        return true;
+      };
+
+      // Highlight market & grade segmented buttons
+      document.querySelectorAll("#sc-rail [data-scmkt]").forEach(b => {
+        const on = b.dataset.scmkt === SC.mkt;
+        b.className = `flex-1 py-1.5 text-center font-semibold cursor-pointer transition-colors ${on ? "bg-[var(--primary)] text-white" : "text-[var(--foreground)] hover:bg-[var(--background)]"}`;
+      });
+      document.querySelectorAll("#sc-rail [data-scgrade]").forEach(b => {
+        const on = b.dataset.scgrade === SC.grade;
+        b.className = `flex-1 py-1.5 text-center font-semibold cursor-pointer transition-colors ${on ? "bg-[var(--primary)] text-white" : "text-[var(--foreground)] hover:bg-[var(--background)]"}`;
+      });
+
+      // Render signal presets in left rail with live counts
+      const presets = [
+        { k: "ALL",       lbl: "全部標的",       n: scoped.length,                                           dot: "var(--muted-foreground)" },
+        { k: "NEW_BUY",   lbl: "新買入 (100%)",  n: scoped.filter(s => matchSig(s, "NEW_BUY")).length,       dot: "var(--success)" },
+        { k: "SCOUT",     lbl: "初步建倉 (30%)", n: scoped.filter(s => matchSig(s, "SCOUT")).length,         dot: "#2563eb" },
+        { k: "WAIT",      lbl: "就快突破",       n: scoped.filter(s => matchSig(s, "WAIT")).length,          dot: "#d97706" },
+        { k: "RES_DIP",   lbl: "抄底訊號",       n: scoped.filter(s => matchSig(s, "RES_DIP")).length,       dot: "#d97706" },
+        { k: "RES_CLEAR", lbl: "共振清倉",       n: scoped.filter(s => matchSig(s, "RES_CLEAR")).length,     dot: "#16a34a" },
+        { k: "DIST",      lbl: "派貨警號",       n: scoped.filter(s => matchSig(s, "DIST")).length,          dot: "#ea580c" },
+        { k: "HOLD",      lbl: "持有中",         n: scoped.filter(s => matchSig(s, "HOLD")).length,          dot: "#0d9488" },
+        { k: "EXIT",      lbl: "已離場",         n: scoped.filter(s => matchSig(s, "EXIT")).length,          dot: "var(--error)" },
+      ];
+      const presetBox = document.getElementById("sc-sig-presets");
+      if (presetBox) {
+        presetBox.innerHTML = presets.map(p => {
+          const on = SC.sig === p.k;
+          return `<button type="button" data-scsig="${p.k}" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition-colors ${on ? "border-[var(--primary)] bg-[var(--primary)] text-white font-bold" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--foreground)]"}">
+            <span class="flex items-center gap-1.5 truncate"><span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${on ? "#fff" : p.dot}"></span>${p.lbl}</span>
+            <span class="font-mono tabular-nums text-[11px] ${on ? "text-white/90" : "text-[var(--muted-foreground)]"}">${p.n}</span>
+          </button>`;
+        }).join("");
+        presetBox.querySelectorAll("[data-scsig]").forEach(b => b.addEventListener("click", () => {
+          SC.sig = b.dataset.scsig; SC.limit = 80; renderScreener();
+        }));
+      }
+
+      // Render 4 clean institutional KPI tiles
+      const kpiBuyHK = scoped.filter(s => s.v15_cat === "V15_NEW_BUY" && s.mkt === "HK").length;
+      const kpiBuyUS = scoped.filter(s => s.v15_cat === "V15_NEW_BUY" && s.mkt === "US").length;
+      const kpiScoutArr = scoped.filter(s => Boolean(s.v15_scout_active));
+      const kpiScoutHK = kpiScoutArr.filter(s => s.mkt === "HK").length;
+      const kpiScoutUS = kpiScoutArr.filter(s => s.mkt === "US").length;
+      const kpiScoutGC = kpiScoutArr.filter(s => Boolean(s.macd_gc)).length;
+      const kpiWaitN = scoped.filter(s => s.v15_cat === "V15_WAIT").length;
+      const kpiDistN = scoped.filter(s => Boolean(s.v15_dist_alert)).length;
+      const kpiExitN = scoped.filter(s => s.v15_cat === "V15_NEW_EXIT").length;
+      const kpiClearN = scoped.filter(s => isClear(s)).length;
+
+      const kpiEl = document.getElementById("sc-kpis");
+      if (kpiEl) {
+        const tiles = [
+          { sig: "NEW_BUY",   title: "新買入 (100%)", val: kpiBuyHK + kpiBuyUS, sub: `港 ${kpiBuyHK} · 美 ${kpiBuyUS}`, col: "var(--success)" },
+          { sig: "SCOUT",     title: "初步建倉 (30%)", val: kpiScoutArr.length, sub: `港 ${kpiScoutHK} · 美 ${kpiScoutUS} · ✨金叉 ${kpiScoutGC}`, col: "#2563eb" },
+          { sig: "WAIT",      title: "就快突破 / 派貨", val: kpiWaitN, sub: `待突破 ${kpiWaitN} · 派貨警號 ${kpiDistN}`, col: "#d97706" },
+          { sig: "EXIT",      title: "已離場 / 共振清倉", val: kpiExitN, sub: `V15離場 ${kpiExitN} · 共振清倉 ${kpiClearN}`, col: "var(--error)" },
+        ];
+        kpiEl.innerHTML = tiles.map(t => {
+          const on = SC.sig === t.sig;
+          return `<button type="button" data-sctile="${t.sig}" class="text-left rounded-xl bg-[var(--card)] border ${on ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)]"} hover:border-[var(--primary)] px-3.5 py-2.5 cursor-pointer transition-colors">
+            <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">${t.title}</div>
+            <div class="mt-0.5 text-2xl font-bold font-mono tabular-nums leading-tight" style="color:${t.col}">${t.val}</div>
+            <div class="mt-0.5 text-[11px] font-mono text-[var(--muted-foreground)] truncate">${t.sub}</div>
+          </button>`;
+        }).join("");
+        kpiEl.querySelectorAll("[data-sctile]").forEach(b => b.addEventListener("click", () => {
+          SC.sig = SC.sig === b.dataset.sctile ? "ALL" : b.dataset.sctile;
+          SC.limit = 80;
+          renderScreener();
+        }));
+      }
+
+      // Full filtering
+      let rows = scoped.filter(s => {
+        if (!matchSig(s, SC.sig)) return false;
+        if (SC.grade === "S" && s.score_grade !== "S") return false;
+        if (SC.grade === "SA" && !["S", "A"].includes(s.score_grade)) return false;
+        if (SC.grade === "BPLUS" && !["S", "A", "B"].includes(s.score_grade)) return false;
+        if (SC.mcap !== "ALL") {
+          const m = Number(s.mcap_b ?? 0);
+          if (SC.mcap === "MEGA" && m < 200) return false;
+          if (SC.mcap === "LARGE" && !(m >= 50 && m < 200)) return false;
+          if (SC.mcap === "MID" && !(m >= 10 && m < 50)) return false;
+          if (SC.mcap === "SMID" && !(m >= 2 && m < 10)) return false;
+        }
+        if (SC.onlyGc && !s.macd_gc) return false;
+        if (SC.antiChase && (s.ma20_dev == null || s.ma20_dev > 8.0)) return false;
+        if (SC.onlyMine && !mineSet.has(s.symbol.toUpperCase())) return false;
+        if (SC.q) {
+          const zh = (typeof dsZh === "function" ? dsZh(s.symbol) : "") || "";
+          const hay = `${s.symbol} ${s.name || ""} ${zh} ${s.sector || ""}`.toUpperCase();
+          if (!hay.includes(SC.q)) return false;
+        }
+        return true;
+      });
+
+      // Sort (with ✨金叉 prioritized when viewing SCOUT!)
+      const valOf = (s, k) => {
+        if (k === "score") return s.score_total ?? -1;
+        if (k === "mom") return s.score_mom ?? -1;
+        if (k === "flow") return s.score_flow ?? -1;
+        if (k === "fund") return s.score_fund ?? -1;
+        if (k === "chg") return s.chg_pct ?? -999;
+        if (k === "mcap") return s.mcap_b ?? -1;
+        if (k === "dev20") return s.ma20_dev ?? 999;
+        return s.score_total ?? -1;
+      };
+      rows.sort((a, b) => {
+        if (SC.sig === "SCOUT") {
+          const gcDiff = (b.macd_gc ? 1 : 0) - (a.macd_gc ? 1 : 0);
+          if (gcDiff) return gcDiff;
+        }
+        const va = valOf(a, SC.sortKey), vb = valOf(b, SC.sortKey);
+        if (va !== vb) return (va - vb) * SC.sortDir;
+        return (b.score_total ?? -1) - (a.score_total ?? -1);
+      });
+
+      const show = rows.slice(0, SC.limit);
+      const cntEl = document.getElementById("sc-count");
+      if (cntEl) {
+        const gcInfo = SC.sig === "SCOUT" ? ` · ✨金叉優先置頂` : "";
+        cntEl.textContent = `符合 ${rows.length} 檔（顯示前 ${show.length} 檔${gcInfo}）· 點擊任何一行就地展開 8 年互動 K 線`;
+      }
+
+      const tbody = document.getElementById("sc-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = show.length ? show.map((s, idx) => {
+        const gs = gradeStyle(s.score_grade);
+        const isEtf = Boolean(s.is_etf) || (s.indices || []).includes("ETF");
+        const nmZh = (typeof dsZh === "function" ? dsZh(s.symbol) : "") || (s.name || s.symbol).split(" (")[0];
+        const mktTag = s.mkt === "HK" ? "港股" : (isEtf ? "ETF" : "美股");
+        const mineStar = mineSet.has(s.symbol.toUpperCase()) ? `<span class="text-[var(--warning)] mr-0.5" title="我的自選">★</span>` : "";
+        const chgCol = (s.chg_pct ?? 0) >= 0 ? "var(--success)" : "var(--error)";
+        const momP = Math.max(0, Math.min(100, ((s.score_mom ?? 0) / 40) * 100));
+        const flowP = Math.max(0, Math.min(100, ((s.score_flow ?? 0) / 30) * 100));
+        const fundP = isEtf ? 0 : Math.max(0, Math.min(100, ((s.score_fund ?? 0) / 30) * 100));
+
+        // Clean concise signal badges
+        const badges = [];
+        if (s.v15_cat === "V15_NEW_BUY") badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(22,163,74,0.14);color:var(--success)">新買入 100%</span>`);
+        else if (s.v15_cat === "V15_HOLD") badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-semibold" style="background:rgba(13,148,136,0.12);color:#0d9488">持有中${s.v15_unreal != null ? " " + (s.v15_unreal >= 0 ? "+" : "") + s.v15_unreal.toFixed(1) + "%" : ""}</span>`);
+        else if (s.v15_cat === "V15_WAIT") badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-semibold" style="background:rgba(217,119,6,0.12);color:#b45309">就快突破</span>`);
+        else if (s.v15_cat === "V15_NEW_EXIT") badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(220,38,38,0.12);color:var(--error)">已離場</span>`);
+        else badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)]">空倉避險</span>`);
+
+        if (s.v15_scout_active) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(37,99,235,0.14);color:#1d4ed8">🟦 初步30%</span>`);
+        if (s.macd_gc) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(37,99,235,0.10);color:var(--primary)">✨金叉</span>`);
+        if (s.v15_dist_alert) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(234,88,12,0.14);color:#ea580c">派貨警號</span>`);
+        if (isDip(s)) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(217,119,6,0.14);color:#b45309">抄底</span>`);
+        if (isClear(s)) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(22,163,74,0.14);color:#15803d">共振清倉</span>`);
+
+        // Actionable reference level column
+        let lvlHtml = "";
+        if (s.v15_scout_active) {
+          lvlHtml = `<div class="text-[11px]">參考 <b>${fmtNum(s.v15_scout_px)}</b></div><div class="text-[10.5px]" style="color:#2563eb">30%止蝕 ${fmtNum(s.v15_scout_stop)} (-8%)</div>`;
+        } else if (s.v15_in_pos) {
+          lvlHtml = `<div class="text-[11px]">支撐 <b style="color:var(--chart-2)">${fmtNum(s.v15_sup16)}</b></div><div class="text-[10.5px]" style="color:var(--error)">風險 ${fmtNum(s.v15_stop)} (-${s.v15_stop_pct ?? "--"}%)</div>`;
+        } else {
+          lvlHtml = `<div class="text-[11px] text-[var(--muted-foreground)]">支撐 ${fmtNum(s.v15_sup16)}</div><div class="text-[10.5px] text-[var(--muted-foreground)]">風險 ${fmtNum(s.v15_stop)}</div>`;
+        }
+
+        const dev20 = s.ma20_dev;
+        const devCol = dev20 == null ? "var(--muted-foreground)" : dev20 > 8 ? "var(--error)" : dev20 >= 0 ? "var(--success)" : "var(--muted-foreground)";
+        const dvChg = s.dv_chg_pct;
+        const dvTxt = dvChg == null ? "--" : `量${dvChg >= 0 ? "+" : ""}${Math.round(dvChg)}%`;
+
+        return `<tr data-scsym="${escHtml(s.symbol)}" class="sc-row cursor-pointer hover:bg-[var(--primary)]/5 transition-colors">
+          <td class="py-2 pl-2.5 pr-1 font-mono text-[11px] text-[var(--muted-foreground)]">${idx + 1}</td>
+          <td class="py-2 px-2">
+            <div class="flex items-center gap-1.5">
+              ${mineStar}<span class="font-semibold text-[13px] text-[var(--foreground)]">${escHtml(nmZh)}</span>
+              <span class="font-mono text-[11px] font-bold" style="color:var(--primary)">${escHtml(s.symbol)}</span>
+              <span class="text-[10px] px-1 py-0.2 rounded border border-[var(--border)] text-[var(--muted-foreground)]">${mktTag}</span>
+            </div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5">${escHtml(s.sector || "")} · ${fmtMcapB(s.mcap_b)}</div>
+          </td>
+          <td class="py-2 px-2 whitespace-nowrap">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold px-1.5 py-0.5 rounded border" style="color:${gs.fg};background:${gs.bg};border-color:${gs.bd}">${s.score_grade || "-"} ${(s.score_total ?? 0).toFixed(0)}</span>
+              <div class="w-16 space-y-0.5" title="動能 ${Math.round(s.score_mom ?? 0)}/40 · 資金 ${Math.round(s.score_flow ?? 0)}/30 · 基本 ${isEtf ? 'ETF' : Math.round(s.score_fund ?? 0) + '/30'}">
+                <div class="sc-bar"><i style="width:${momP.toFixed(0)}%;background:#0d9488"></i></div>
+                <div class="sc-bar"><i style="width:${flowP.toFixed(0)}%;background:#7c3aed"></i></div>
+                <div class="sc-bar"><i style="width:${fundP.toFixed(0)}%;background:#d97706"></i></div>
+              </div>
+            </div>
+          </td>
+          <td class="py-2 px-2 text-right font-mono tabular-nums whitespace-nowrap">
+            <div class="font-bold text-[13px]">${fmtNum(s.close)}</div>
+            <div class="text-[11px] font-semibold" style="color:${chgCol}">${(s.chg_pct ?? 0) >= 0 ? "+" : ""}${(s.chg_pct ?? 0).toFixed(2)}%</div>
+          </td>
+          <td class="py-2 px-2">
+            <div class="flex flex-wrap gap-1">${badges.join("")}</div>
+          </td>
+          <td class="py-2 px-2 text-right font-mono tabular-nums whitespace-nowrap">${lvlHtml}</td>
+          <td class="py-2 pl-2 pr-2.5 text-right font-mono tabular-nums whitespace-nowrap">
+            <div class="text-[11px] font-semibold" style="color:${devCol}">${dev20 == null ? "--" : (dev20 >= 0 ? "+" : "") + dev20.toFixed(1) + "%"}</div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)]">${dvTxt}</div>
+          </td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="7" class="py-8 text-center text-xs text-[var(--muted-foreground)]">無符合篩選條件的標的，可按左側「重設條件」放寬篩選。</td></tr>`;
+
+      tbody.querySelectorAll("tr.sc-row").forEach(tr => tr.addEventListener("click", () => {
+        openInlineChartUnderRow(tr, tr.dataset.scsym);
+      }));
+
+      const moreWrap = document.getElementById("sc-more-wrap");
+      if (moreWrap) {
+        moreWrap.innerHTML = rows.length > SC.limit
+          ? `<button type="button" id="sc-load-more" class="px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">▾ 顯示更多（尚有 ${rows.length - SC.limit} 檔）</button>`
+          : "";
+        const btnMore = document.getElementById("sc-load-more");
+        if (btnMore) btnMore.addEventListener("click", () => { SC.limit += 100; renderScreener(); });
+      }
+
+      if (prevOpen) {
+        const matchTr = tbody.querySelector(`tr.sc-row[data-scsym="${CSS.escape(prevOpen)}"]`);
+        if (matchTr) openInlineChartUnderRow(matchTr, prevOpen);
+      }
     }
 
     // ==================== 大市狀態一覽（Feature 3：全池狀態＋闊度＋風險狀態＋人話結論） ====================
