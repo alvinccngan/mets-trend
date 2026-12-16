@@ -508,7 +508,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 268.9
+  "mcap_b": 268.86
  },
  {
   "symbol": "IBM",
@@ -2379,7 +2379,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 65.12
+  "mcap_b": 65.14
  },
  {
   "symbol": "VRT",
@@ -2767,7 +2767,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 52.95
+  "mcap_b": 52.94
  },
  {
   "symbol": "DAL",
@@ -3060,16 +3060,6 @@
   "mcap_b": 47.45
  },
  {
-  "symbol": "XLV",
-  "name": "標普醫療保健 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 47.19
- },
- {
   "symbol": "AZO",
   "name": "AutoZone",
   "sector": "Consumer Discretionary",
@@ -3110,6 +3100,16 @@
    "SP500"
   ],
   "mcap_b": 46.35
+ },
+ {
+  "symbol": "XLV",
+  "name": "標普醫療保健 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 46.01
  },
  {
   "symbol": "FERG",
@@ -5503,16 +5503,6 @@
   "mcap_b": 19.71
  },
  {
-  "symbol": "TROW",
-  "name": "T. Rowe Price",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 19.69
- },
- {
   "symbol": "JBHT",
   "name": "J.B. Hunt",
   "sector": "Industrials",
@@ -5563,6 +5553,16 @@
    "HKMB"
   ],
   "mcap_b": 19.43
+ },
+ {
+  "symbol": "TROW",
+  "name": "T. Rowe Price",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 19.41
  },
  {
   "symbol": "1972.HK",
@@ -5782,7 +5782,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 17.81
+  "mcap_b": 17.82
  },
  {
   "symbol": "TSCO",
@@ -8040,16 +8040,6 @@
   "mcap_b": 8.15
  },
  {
-  "symbol": "XLB",
-  "name": "標普原材料 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 8.14
- },
- {
   "symbol": "QLYS",
   "name": "Qualys, Inc.",
   "sector": "科技",
@@ -8143,6 +8133,16 @@
    "RUT"
   ],
   "mcap_b": 7.86
+ },
+ {
+  "symbol": "XLB",
+  "name": "標普原材料 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 7.82
  },
  {
   "symbol": "2076.HK",
@@ -9534,17 +9534,6 @@
   "mcap_b": 5.26
  },
  {
-  "symbol": "3668.HK",
-  "name": "Yancoal Australia Ltd.",
-  "sector": "能源",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 5.26
- },
- {
   "symbol": "PSMT",
   "name": "PriceSmart, Inc.",
   "sector": "非必需消費",
@@ -9563,6 +9552,17 @@
    "RUT"
   ],
   "mcap_b": 5.26
+ },
+ {
+  "symbol": "3668.HK",
+  "name": "Yancoal Australia Ltd.",
+  "sector": "能源",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 5.25
  },
  {
   "symbol": "NJR",
@@ -11280,16 +11280,6 @@
   "mcap_b": 3.87
  },
  {
-  "symbol": "PIPR",
-  "name": "Piper Sandler Companies",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.86
- },
- {
   "symbol": "0486.HK",
   "name": "United Company RUSAL international PJSC",
   "sector": "原物料",
@@ -11298,7 +11288,17 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 3.85
+  "mcap_b": 3.86
+ },
+ {
+  "symbol": "PIPR",
+  "name": "Piper Sandler Companies",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.86
  },
  {
   "symbol": "MUR",
