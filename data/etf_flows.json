@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16 01:47 UTC",
+  "updated_utc": "2026-12-16 02:11 UTC",
   "unit": "USD Millions (M)",
   "sources": "TradingView Global ETF Flows (1M/3M/YTD/AUM) + State Street SPDR Official Daily Shares (1W)",
   "exact_1w_count": 13,
@@ -99,10 +99,10 @@
       "flow_ytd_m": 1452.5,
       "flow_1y_m": 1094.5,
       "flow_1m_pct_aum": 5.02,
-      "perf_w": -2.66,
-      "perf_1m": -7.8,
-      "perf_3m": -12.29,
-      "perf_ytd": -15.2,
+      "perf_w": -2.83,
+      "perf_1m": -7.97,
+      "perf_3m": -12.45,
+      "perf_ytd": -15.35,
       "trend": "🚀 加速吸金"
     },
     {
@@ -139,10 +139,10 @@
       "flow_ytd_m": 1158.0,
       "flow_1y_m": 558.7,
       "flow_1m_pct_aum": 3.68,
-      "perf_w": 0.64,
-      "perf_1m": -7.74,
-      "perf_3m": -17.9,
-      "perf_ytd": -36.38,
+      "perf_w": -0.12,
+      "perf_1m": -8.43,
+      "perf_3m": -18.52,
+      "perf_ytd": -36.85,
       "trend": "🚀 加速吸金"
     },
     {
