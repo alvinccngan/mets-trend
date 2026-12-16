@@ -1463,6 +1463,7 @@
     function sigColor(type) {
       if (type === "V15_BUY" || type === "BUY_BRK55") return cssVar("--success", "#22c55e");
       if (type === "V15_SCOUT") return "#2563eb";
+      if (type === "V15_DBL_CONFIRM") return "#f59e0b";
       if (type === "V15_EXIT") return cssVar("--error", "#ef4444");
       if (type === "V15_DIST") return "#ea580c";
       if (type === "V15_WATCH" || type === "V15_WARN" || type === "EARLY_TURN") return cssVar("--warning", "#f59e0b");
@@ -2549,7 +2550,7 @@
             const py = Math.min(pad.top + priceH - 20, yOf(b[3]) + 12);
             ctx.beginPath(); ctx.moveTo(px, py - 7); ctx.lineTo(px - 6, py + 5); ctx.lineTo(px + 6, py + 5); ctx.closePath(); ctx.fill();
             ctx.textBaseline = "top";
-            const txt = s.type === "V15_BUY" ? "BUY" : s.type === "V15_SCOUT" ? "初步30%" : s.type === "V15_WATCH" ? "待確認" : s.type === "EARLY_TURN" ? "50MA" : "BRK";
+            const txt = s.type === "V15_BUY" ? "BUY" : s.type === "V15_DBL_CONFIRM" ? "⚡雙確認" : s.type === "V15_SCOUT" ? "初步30%" : s.type === "V15_WATCH" ? "待確認" : s.type === "EARLY_TURN" ? "50MA" : "BRK";
             ctx.fillText(txt, lblX, py + 7);
           }
           ctx.restore();
@@ -5885,6 +5886,7 @@
       const matchSig = (s, sig) => {
         if (sig === "ALL") return true;
         if (sig === "NEW_BUY") return s.v15_cat === "V15_NEW_BUY";
+        if (sig === "DBL_CONFIRM") return Boolean(s.v15_dbl_confirm);
         if (sig === "SCOUT") return Boolean(s.v15_scout_active);
         if (sig === "WAIT") return s.v15_cat === "V15_WAIT";
         if (sig === "RES_DIP") return isDip(s);
@@ -5907,15 +5909,16 @@
 
       // Render signal presets in left rail with live counts
       const presets = [
-        { k: "ALL",       lbl: "全部標的",       n: scoped.length,                                           dot: "var(--muted-foreground)" },
-        { k: "NEW_BUY",   lbl: "新買入 (100%)",  n: scoped.filter(s => matchSig(s, "NEW_BUY")).length,       dot: "var(--success)" },
-        { k: "SCOUT",     lbl: "初步建倉 (30%)", n: scoped.filter(s => matchSig(s, "SCOUT")).length,         dot: "#2563eb" },
-        { k: "WAIT",      lbl: "就快突破",       n: scoped.filter(s => matchSig(s, "WAIT")).length,          dot: "#d97706" },
-        { k: "RES_DIP",   lbl: "抄底訊號",       n: scoped.filter(s => matchSig(s, "RES_DIP")).length,       dot: "#d97706" },
-        { k: "RES_CLEAR", lbl: "共振清倉",       n: scoped.filter(s => matchSig(s, "RES_CLEAR")).length,     dot: "#16a34a" },
-        { k: "DIST",      lbl: "派貨警號",       n: scoped.filter(s => matchSig(s, "DIST")).length,          dot: "#ea580c" },
-        { k: "HOLD",      lbl: "持有中",         n: scoped.filter(s => matchSig(s, "HOLD")).length,          dot: "#0d9488" },
-        { k: "EXIT",      lbl: "已離場",         n: scoped.filter(s => matchSig(s, "EXIT")).length,          dot: "var(--error)" },
+        { k: "ALL",         lbl: "全部標的",         n: scoped.length,                                             dot: "var(--muted-foreground)" },
+        { k: "NEW_BUY",     lbl: "新買入 (100%)",    n: scoped.filter(s => matchSig(s, "NEW_BUY")).length,         dot: "var(--success)" },
+        { k: "DBL_CONFIRM", lbl: "⚡ 雙重確認",       n: scoped.filter(s => matchSig(s, "DBL_CONFIRM")).length,     dot: "#f59e0b" },
+        { k: "SCOUT",       lbl: "初步建倉 (30%)",   n: scoped.filter(s => matchSig(s, "SCOUT")).length,           dot: "#2563eb" },
+        { k: "WAIT",        lbl: "就快突破",         n: scoped.filter(s => matchSig(s, "WAIT")).length,            dot: "#d97706" },
+        { k: "RES_DIP",     lbl: "抄底訊號",         n: scoped.filter(s => matchSig(s, "RES_DIP")).length,         dot: "#d97706" },
+        { k: "RES_CLEAR",   lbl: "共振清倉",         n: scoped.filter(s => matchSig(s, "RES_CLEAR")).length,       dot: "#16a34a" },
+        { k: "DIST",        lbl: "派貨警號",         n: scoped.filter(s => matchSig(s, "DIST")).length,            dot: "#ea580c" },
+        { k: "HOLD",        lbl: "持有中",           n: scoped.filter(s => matchSig(s, "HOLD")).length,            dot: "#0d9488" },
+        { k: "EXIT",        lbl: "已離場",           n: scoped.filter(s => matchSig(s, "EXIT")).length,            dot: "var(--error)" },
       ];
       const presetBox = document.getElementById("sc-sig-presets");
       if (presetBox) {
@@ -6039,6 +6042,7 @@
         else if (s.v15_cat === "V15_NEW_EXIT") badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(220,38,38,0.12);color:var(--error)">已離場</span>`);
         else badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)]">空倉避險</span>`);
 
+        if (s.v15_dbl_confirm) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(245,158,11,0.16);color:#b45309" title="BUY 後放量突破確認 · ${escHtml(s.v15_dbl_d || "")} · 成交 ${s.v15_dbl_volx || "--"}x 10日均量">⚡ 雙重確認${s.v15_dbl_volx ? " " + s.v15_dbl_volx + "x" : ""}</span>`);
         if (s.v15_scout_active) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(37,99,235,0.14);color:#1d4ed8">🟦 初步30%</span>`);
         if (s.macd_gc) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(37,99,235,0.10);color:var(--primary)">✨金叉</span>`);
         if (s.v15_dist_alert) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(234,88,12,0.14);color:#ea580c">派貨警號</span>`);
