@@ -591,6 +591,10 @@
         <div class="space-y-2 pt-2 border-t border-[var(--border)]">
           <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">實戰濾網</div>
           <label class="flex items-start gap-2 cursor-pointer">
+            <input id="sc-only-xref" type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+            <span><b class="text-[var(--foreground)]">🌟 雙網共振</b> <span id="sc-xref-cnt" class="px-1.5 py-0.5 rounded font-mono text-[10px] font-bold" style="background:rgba(245,158,11,0.18);color:#92400e">0</span><span class="block text-[10.5px] text-[var(--muted-foreground)]">同時命中 hk-us-screener 買入／三維／多重優勢</span></span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
             <input id="sc-only-dbl" type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
             <span><b class="text-[var(--foreground)]">⚡ 雙重確認</b> <span id="sc-dbl-cnt" class="px-1.5 py-0.5 rounded font-mono text-[10px] font-bold" style="background:rgba(245,158,11,0.16);color:#b45309">0</span><span class="block text-[10.5px] text-[var(--muted-foreground)]">BUY 後放量 ≥1.5×10日均量＋突破 BUY 日高</span></span>
           </label>
@@ -5810,6 +5814,7 @@
       idx: "ALL",        // ALL | SP500 | NDX | DJI | SOX | HSI | HSTECH | HSCI | ETF | USER13
       grade: "ALL",      // ALL | SA | S | BPLUS
       mcap: "ALL",       // ALL | MEGA | LARGE | MID | SMID
+      onlyXref: false,
       onlyDbl: false,
       onlyGc: false,
       antiChase: false,
@@ -5820,6 +5825,84 @@
       openSym: null,
       wired: false,
     };
+
+    let XREF_MAP = {};
+    async function loadXrefScreener() {
+      try {
+        const r = await fetch("https://alvinccngan.github.io/hk-us-screener/data.json?t=" + Date.now());
+        if (!r.ok) return;
+        const rows = await r.json();
+        if (!Array.isArray(rows) || !rows.length) return;
+        const pKeys = ["r5","r20","r60","r120","r250","vr","pe","pb","dy","rg","pg","roe","db"];
+        const pr = {};
+        for (const k of pKeys) {
+          const vals = rows.map(x => x[k]).filter(v => v != null && !Number.isNaN(Number(v))).map(Number).sort((a,b) => a - b);
+          const n = vals.length;
+          pr[k] = rows.map(x => {
+            if (x[k] == null || Number.isNaN(Number(x[k])) || !n) return null;
+            const v = Number(x[k]);
+            let lo = 0, hi = n;
+            while (lo < hi) { const mid = (lo + hi) >> 1; if (vals[mid] < v) lo = mid + 1; else hi = mid; }
+            return lo / Math.max(n - 1, 1) * 100;
+          });
+        }
+        const nz = v => v == null ? 50 : v;
+        const nzl = v => v == null ? 50 : (100 - v);
+        const mp = {};
+        rows.forEach((o, i) => {
+          const p = {}; pKeys.forEach(k => p[k] = pr[k][i]);
+          const mom = .25*nz(p.r20) + .30*nz(p.r60) + .25*nz(p.r120) + .20*nz(p.r250);
+          const px = o.lp != null ? o.lp : o.px;
+          let c = 0, nn = 0;
+          [[px,o.m20],[px,o.m60],[o.m20,o.m60],[o.m60,o.m250],[o.m5,o.m20]].forEach(a => { if (a[0]!=null && a[1]!=null) { nn++; if (a[0]>a[1]) c++; } });
+          const maS = nn ? c/nn*100 : 50;
+          const macdS = o.dif == null ? 50 : ((o.dif>0?30:0) + (o.dea!=null && o.dif>o.dea?40:0) + (o.hist!=null && o.hist>0?30:0));
+          const rv = o.rsi;
+          const rsiS = rv == null ? 50 : (rv<30?20:(rv<50?20+(rv-30)*2:(rv<70?60+(rv-50)*2:(rv<80?100-(rv-70)*3:Math.max(20,70-(rv-80)*3)))));
+          const dm60 = (o.m60 && px != null) ? (px/o.m60 - 1)*100 : null;
+          const up60 = (o.m60 && px != null) ? (px > o.m60 ? 1 : 0) : ((o.r60 || 0) > 0 ? 1 : 0);
+          let rsS = 0;
+          [["x20",.25,10],["x60",.30,20],["x120",.25,30],["x250",.20,50]].forEach(a => {
+            let v = o[a[0]]; v = (v == null || Number.isNaN(v)) ? 0 : Math.max(-a[2], Math.min(a[2], Number(v)));
+            rsS += a[1] * (50 + v / a[2] * 50);
+          });
+          const e1 = .30*mom + .15*maS + .15*macdS + .15*rsiS + .25*rsS;
+          let e2 = .5*nz(p.vr) + .5*nz(p.r5);
+          if (o.r5 != null && o.r5 < 0 && o.vr != null && o.vr > 1.3) e2 *= .7;
+          const V = .35*nzl(p.pe) + .25*nzl(p.pb) + .40*nz(p.dy);
+          const G = .5*nz(p.rg) + .5*nz(p.pg);
+          const Q = .6*nz(p.roe) + .4*(p.db == null ? 50 : 100 - p.db);
+          const e3 = (V + G + Q) / 3;
+          const sc = (e1 + e2 + e3) / 3;
+          const cog = (((o.pg != null && o.pg >= 20) || (o.rg != null && o.rg >= 15)) && o.roe != null && o.roe > 0) ? 1 : 0;
+          const tac = (nz(p.r60) >= 70 && o.vr != null && o.vr >= 1.2) ? 1 : 0;
+          const strong = nz(p.r120) >= 65 && up60 === 1;
+          const near20 = Boolean(o.m20 && px != null && Math.abs(px/o.m20 - 1) <= 0.03);
+          const pull = Boolean(strong && ((o.r5 != null && o.r5 <= 0) || near20));
+          const tec = (strong && (pull || o.mx || o.ma || (o.dif != null && o.dea != null && o.dif > o.dea))) ? 1 : 0;
+          const edges = cog + tac + tec;
+          const triple = (e1 >= 60 && e2 >= 60 && e3 >= 60) ? 1 : 0;
+          const risk = (e1 < 30 && !up60) ? 1 : 0;
+          const hot = (rv != null && rv >= 80 && dm60 != null && dm60 > 25) ? 1 : 0;
+          const brk = (o.m60 && px != null && px < o.m60*0.97 && o.dif != null && o.dea != null && o.dif < o.dea && (o.r20||0)<0 && (o.r60||0)<0 && e1<35) ? 1 : 0;
+          const sell = (risk || brk || hot) ? 1 : 0;
+          const buy = ((!sell && up60 && triple) || (o.hb && !sell && up60)) ? 1 : 0;
+          const code = String(o.c || "").trim();
+          if (!code) return;
+          const sym = (o.m === "HK" && /^\d+$/.test(code)) ? (String(Number(code)).padStart(4, "0") + ".HK") : code.toUpperCase().replace(/\./g, "-");
+          const tags = [];
+          if (buy) tags.push("買入信號");
+          if (triple) tags.push("三維共振");
+          if (edges >= 2) tags.push(edges + "重優勢");
+          if (o.ma) tags.push("均線多頭");
+          if (o.mx) tags.push("MACD金叉");
+          if (pull) tags.push("強勢回調");
+          mp[sym] = { score: Math.round(sc * 10) / 10, buy: Boolean(buy), triple: Boolean(triple), edges, tags, strong: Boolean(!sell && (buy || triple || edges >= 2 || sc >= 65)) };
+        });
+        XREF_MAP = mp;
+        renderScreener();
+      } catch (_) {}
+    }
 
     function returnChartToRadar() {
       const panel = document.getElementById("radar-main-panel");
@@ -5853,6 +5936,8 @@
       if (idxEl) idxEl.addEventListener("change", () => { SC.idx = idxEl.value; SC.limit = 80; renderScreener(); });
       const mcapEl = document.getElementById("sc-mcap");
       if (mcapEl) mcapEl.addEventListener("change", () => { SC.mcap = mcapEl.value; SC.limit = 80; renderScreener(); });
+      const xrefEl = document.getElementById("sc-only-xref");
+      if (xrefEl) xrefEl.addEventListener("change", () => { SC.onlyXref = xrefEl.checked; SC.limit = 80; renderScreener(); });
       const dblEl = document.getElementById("sc-only-dbl");
       if (dblEl) dblEl.addEventListener("change", () => { SC.onlyDbl = dblEl.checked; SC.limit = 80; renderScreener(); });
       const gcEl = document.getElementById("sc-only-gc");
@@ -5868,10 +5953,11 @@
       const resetEl = document.getElementById("sc-reset");
       if (resetEl) resetEl.addEventListener("click", () => {
         SC.q = ""; SC.mkt = "ALL"; SC.sig = "ALL"; SC.idx = "ALL"; SC.grade = "ALL"; SC.mcap = "ALL";
-        SC.onlyDbl = false; SC.onlyGc = false; SC.antiChase = false; SC.onlyMine = false; SC.sortKey = "score"; SC.sortDir = -1; SC.limit = 80;
+        SC.onlyXref = false; SC.onlyDbl = false; SC.onlyGc = false; SC.antiChase = false; SC.onlyMine = false; SC.sortKey = "score"; SC.sortDir = -1; SC.limit = 80;
         if (qEl) qEl.value = "";
         if (idxEl) idxEl.value = "ALL";
         if (mcapEl) mcapEl.value = "ALL";
+        if (xrefEl) xrefEl.checked = false;
         if (dblEl) dblEl.checked = false;
         if (gcEl) gcEl.checked = false;
         if (acEl) acEl.checked = false;
@@ -5989,6 +6075,13 @@
       });
 
       // Render signal presets in left rail with live counts
+      const isXrefHit = s => {
+        const xr = XREF_MAP[s.symbol];
+        if (!xr || !xr.strong) return false;
+        return s.v15_cat === "V15_NEW_BUY" || Boolean(s.v15_dbl_confirm) || Boolean(s.v15_scout_active) || (s.v15_cat === "V15_WAIT" && ["S","A"].includes(s.score_grade));
+      };
+      const xrefCntEl = document.getElementById("sc-xref-cnt");
+      if (xrefCntEl) xrefCntEl.textContent = scoped.filter(isXrefHit).length;
       const dblCntEl = document.getElementById("sc-dbl-cnt");
       if (dblCntEl) dblCntEl.textContent = scoped.filter(s => Boolean(s.v15_dbl_confirm)).length;
       const presets = [
@@ -6064,6 +6157,7 @@
           if (SC.mcap === "MID" && !(m >= 10 && m < 50)) return false;
           if (SC.mcap === "SMID" && !(m >= 2 && m < 10)) return false;
         }
+        if (SC.onlyXref && !isXrefHit(s)) return false;
         if (SC.onlyDbl && !s.v15_dbl_confirm) return false;
         if (SC.onlyGc && !s.macd_gc) return false;
         if (SC.antiChase && (s.ma20_dev == null || s.ma20_dev > 8.0)) return false;
@@ -6125,6 +6219,10 @@
         else if (s.v15_cat === "V15_NEW_EXIT") badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(220,38,38,0.12);color:var(--error)">已離場</span>`);
         else badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)]">空倉避險</span>`);
 
+        if (isXrefHit(s)) {
+          const xr = XREF_MAP[s.symbol];
+          badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(245,158,11,0.22);color:#92400e;border:1px solid rgba(245,158,11,0.5)" title="hk-us-screener ${xr.score}分 · ${escHtml((xr.tags || []).join(' / ') || '強勢高分')}">🌟 雙網共振</span>`);
+        }
         if (s.v15_dbl_confirm) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(245,158,11,0.16);color:#b45309" title="BUY 後放量突破確認 · ${escHtml(s.v15_dbl_d || "")} · 成交 ${s.v15_dbl_volx || "--"}x 10日均量">⚡ 雙重確認${s.v15_dbl_volx ? " " + s.v15_dbl_volx + "x" : ""}</span>`);
         if (s.v15_scout_active) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(37,99,235,0.14);color:#1d4ed8">🟦 初步30%</span>`);
         if (s.macd_gc) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(37,99,235,0.10);color:var(--primary)">✨金叉</span>`);
@@ -7058,6 +7156,7 @@
         if (macRes && macRes.ok) {
           MACRO_MONITOR = await macRes.json();
           renderRiskRegimeBanner(); renderRegimeFactors(); renderBottomRadar();
+          loadXrefScreener();
         }
         if (btRes && btRes.ok) {
           BACKTEST = await btRes.json();
