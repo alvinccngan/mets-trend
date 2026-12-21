@@ -250,7 +250,7 @@
         <div class="border-t border-[var(--border)] p-5 sm:p-6 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-baseline gap-2.5">
-              <span id="dep-idx-name" class="text-base font-bold text-[var(--foreground)]">標普 500 (SPY)</span>
+              <span id="dep-idx-name" class="text-base font-bold text-[var(--foreground)]">標普 500 指數</span>
               <span id="dep-idx-px" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">--</span>
               <span id="dep-idx-chg" class="text-xs font-mono font-bold tabular-nums">--</span>
             </div>
@@ -4802,8 +4802,10 @@
       activePage = ["deploy", "daily", "market", "strategy", "radar"].includes(page) ? page : "deploy";
       const isDep = activePage === "deploy", isDaily = activePage === "daily", isMkt = activePage === "market", isStrat = activePage === "strategy", isRad = activePage === "radar";
       const show = (id, on) => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !on); };
+      const cmdEl = document.getElementById("cmd-center-30s"), depEl = document.getElementById("view-deploy");
+      if (cmdEl && depEl && depEl.parentNode && cmdEl.nextElementSibling !== depEl) depEl.parentNode.insertBefore(cmdEl, depEl);
       show("view-deploy", isDep);
-      show("cmd-center-30s", isDaily);
+      show("cmd-center-30s", isDep || isDaily);
       show("view-daily", isDaily); show("view-radar", isRad); show("view-strategy", isStrat);
       show("view-monitor", isMkt); show("view-macro", isMkt); show("regime-banner", isMkt);
       document.querySelectorAll(".page-nav-btn").forEach(btn => btn.classList.toggle("is-active", btn.dataset.page === activePage));
@@ -5600,7 +5602,7 @@
       const rows = reg3yRows(which);
       const rng = REG3Y_LBL[reg3yRange[which]] || "3年";
       const titleEl = document.getElementById(which === "us" ? "reg3y-us-title" : "reg3y-hk-title");
-      if (titleEl) titleEl.textContent = which === "us" ? `🇺🇸 美股 SPY 風險狀態（${rng}）` : `🇭🇰 港股 2800.HK（盈富）風險狀態（${rng}）`;
+      if (titleEl) titleEl.textContent = which === "us" ? `🇺🇸 標普 500 指數風險狀態（${rng}）` : `🇭🇰 恒生指數風險狀態（${rng}）`;
       const metaEl = document.getElementById(which === "us" ? "reg3y-us-meta" : "reg3y-hk-meta");
       if (metaEl && rows.length) {
         const p = reg3yPct(rows);
@@ -8339,7 +8341,7 @@
       const nmEl = document.getElementById("dep-idx-name");
       const pxEl = document.getElementById("dep-idx-px");
       const chEl = document.getElementById("dep-idx-chg");
-      if (nmEl) nmEl.textContent = key === "hk" ? "恒生盈富 (2800.HK)" : "標普 500 (SPY)";
+      if (nmEl) nmEl.textContent = key === "hk" ? "恒生指數" : "標普 500 指數";
       if (pxEl) pxEl.textContent = Number(last[1]).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (chEl) {
         chEl.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
