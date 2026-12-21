@@ -828,8 +828,17 @@
           <!-- 3-Pillar Institutional Score & Ranking Strip (Momentum 40 + Money Flow 30 + Fundamentals 30) -->
           <div id="score-breakdown-strip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-xs"></div>
 
-          <!-- Toolbar: 8-Year Timeframes + Overlays + One-Click Resonance On/Off Switch -->
+          <!-- Chart Engine Switcher: Default Native TradingView Real-Time Chart vs M.E.T.S. Signal K-Line -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+              <button type="button" data-cmode="tv" class="cmode-btn px-3 py-1 rounded-md font-semibold transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">📈 TradingView 即時圖表</button>
+              <button type="button" data-cmode="mets" class="cmode-btn px-3 py-1 rounded-md font-semibold transition-colors cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">🎯 M.E.T.S. 訊號 K 線</button>
+            </div>
+            <div id="cmode-hint" class="text-[11px] text-[var(--muted-foreground)]">原生 TradingView 即時報價與畫線 · 如需查看 M.E.T.S. 買賣箭咀與止蝕防線，切換「🎯 M.E.T.S. 訊號 K 線」或點擊下方訊號行</div>
+          </div>
+
+          <!-- Toolbar: 8-Year Timeframes + Overlays + One-Click Resonance On/Off Switch (M.E.T.S. Mode) -->
+          <div id="mets-chart-controls" class="hidden flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-1">
               <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 mr-1">
                 <button data-tf="D" class="tf-btn px-2 py-0.5 rounded font-mono font-bold transition-colors cursor-pointer">日線</button>
@@ -862,18 +871,23 @@
             </div>
           </div>
 
-          <!-- Live HUD -->
-          <div id="chart-hud" class="flex flex-wrap items-center gap-x-3 gap-y-1 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono tabular-nums min-h-[30px]"></div>
+          <!-- Live HUD (M.E.T.S. Mode) -->
+          <div id="chart-hud" class="hidden flex flex-wrap items-center gap-x-3 gap-y-1 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono tabular-nums min-h-[30px]"></div>
 
-          <!-- Stacked Synchronized Dual-Pane Chart: Top = K-Line Candlesticks, Bottom = Composite Score (Exact Same X-Axis!) -->
+          <!-- Stacked Chart Container -->
           <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--background)]">
-            <!-- Top Pane: 8-Year High-DPI Candlestick Canvas -->
-            <div class="relative w-full h-[380px] sm:h-[455px] select-none">
+            <!-- Native TradingView Real-Time Advanced Chart (Default) -->
+            <div id="tv-chart-wrap" class="relative w-full h-[480px] sm:h-[540px]">
+              <div id="tv-widget-container" class="tradingview-widget-container w-full h-full"></div>
+            </div>
+
+            <!-- Top Pane: 8-Year High-DPI Candlestick Canvas (M.E.T.S. Signal Mode) -->
+            <div id="mets-canvas-wrap" class="hidden relative w-full h-[380px] sm:h-[455px] select-none">
               <canvas id="klineCanvas" class="w-full h-full block cursor-crosshair"></canvas>
               <div id="chart-loading" class="hidden absolute inset-0 flex items-center justify-center bg-[var(--background)]/70 text-xs font-mono">載入 8 年 K 線資料中...</div>
             </div>
 
-            <!-- Bottom Synchronized Pane: Composite Score Trend (100% Time-Aligned with K-Line Above!) -->
+            <!-- Bottom Synchronized Pane: Composite Score Trend -->
             <div id="score-trend-card" class="border-t border-[var(--border)] bg-[var(--background)]">
               <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 bg-[var(--card)]/70 border-b border-[var(--border)] text-xs">
                 <div class="flex flex-wrap items-center gap-2">
@@ -888,8 +902,8 @@
             </div>
           </div>
 
-          <!-- Legend -->
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <!-- Legend (M.E.T.S. Mode) -->
+          <div id="mets-chart-legend" class="hidden flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
             <div id="chart-legend" class="flex flex-wrap items-center gap-x-3 gap-y-1"></div>
             <span class="font-mono">滾輪縮放 · 拖曳平移</span>
           </div>
@@ -2052,10 +2066,104 @@
       }
     }
 
+    // ==================== Native TradingView Real-Time Chart (Default) ====================
+    let chartMode = "tv"; // "tv" (default) | "mets"
+    let lastTvRenderKey = "";
+
+    function toTvSymbol(sym) {
+      if (!sym) return "NASDAQ:NVDA";
+      if (sym.endsWith(".HK")) {
+        const num = String(parseInt(sym.replace(".HK", ""), 10));
+        return `HKEX:${num}`;
+      }
+      return sym.replace("-", ".");
+    }
+
+    function renderTvChart(sym, force = false) {
+      const container = document.getElementById("tv-widget-container");
+      if (!container || !sym) return;
+      const tvSym = toTvSymbol(sym);
+      const isDark = document.documentElement.classList.contains("dark");
+      const interval = (typeof chartTF !== "undefined" && chartTF === "W") ? "W" : "D";
+      const key = `${tvSym}|${isDark ? "dark" : "light"}|${interval}`;
+      if (!force && lastTvRenderKey === key && container.childElementCount > 0) return;
+      lastTvRenderKey = key;
+
+      container.innerHTML = "";
+      const widgetEl = document.createElement("div");
+      widgetEl.className = "tradingview-widget-container__widget";
+      widgetEl.style.height = "100%";
+      widgetEl.style.width = "100%";
+      container.appendChild(widgetEl);
+
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+      script.async = true;
+      script.textContent = JSON.stringify({
+        autosize: true,
+        symbol: tvSym,
+        interval: interval,
+        timezone: "Asia/Hong_Kong",
+        theme: isDark ? "dark" : "light",
+        style: "1",
+        locale: "zh_TW",
+        allow_symbol_change: true,
+        hide_side_toolbar: false,
+        hide_top_toolbar: false,
+        withdateranges: true,
+        save_image: true,
+        calendar: false,
+        details: false,
+        support_host: "https://www.tradingview.com"
+      });
+      container.appendChild(script);
+    }
+
+    function setChartMode(mode) {
+      chartMode = mode === "mets" ? "mets" : "tv";
+      const isTv = chartMode === "tv";
+      document.getElementById("tv-chart-wrap")?.classList.toggle("hidden", !isTv);
+      document.getElementById("mets-chart-controls")?.classList.toggle("hidden", isTv);
+      document.getElementById("chart-hud")?.classList.toggle("hidden", isTv);
+      document.getElementById("mets-canvas-wrap")?.classList.toggle("hidden", isTv);
+      document.getElementById("mets-chart-legend")?.classList.toggle("hidden", isTv);
+      const hint = document.getElementById("cmode-hint");
+      if (hint) {
+        hint.textContent = isTv
+          ? "原生 TradingView 即時報價與畫線 · 如需查看 M.E.T.S. 買賣箭咀與止蝕防線，切換「🎯 M.E.T.S. 訊號 K 線」或點擊下方訊號行"
+          : "M.E.T.S. 8 年歷史 K 線：顯示 🟡抄底 · 🟦初步30%(−8%止蝕虛線) · 🚀BUY · ⚡雙重確認 · 🔴共振清倉 · 🛡️護盾";
+      }
+      document.querySelectorAll(".cmode-btn").forEach(btn => {
+        const active = btn.dataset.cmode === chartMode;
+        btn.classList.toggle("bg-[var(--primary)]", active);
+        btn.classList.toggle("text-[var(--primary-foreground)]", active);
+        btn.classList.toggle("text-[var(--muted-foreground)]", !active);
+      });
+      if (isTv) {
+        if (selectedSym) renderTvChart(selectedSym);
+      } else {
+        const c = getActiveChart();
+        if (c) {
+          drawKLine(c);
+          drawScoreHistChart(c);
+        }
+      }
+    }
+
+    document.querySelectorAll(".cmode-btn").forEach(btn => {
+      btn.addEventListener("click", () => setChartMode(btn.dataset.cmode));
+    });
+
     async function selectStock(sym, jumpBarIdx = null, keepPage = false) {
       if (!keepPage && typeof activePage !== "undefined" && activePage !== "radar") setActivePage("radar");
       selectedSym = sym;
       renderWatchlist(true);
+      if (jumpBarIdx !== null && chartMode !== "mets") {
+        setChartMode("mets");
+      } else if (chartMode === "tv") {
+        renderTvChart(sym);
+      }
       const chart = await loadChartData(sym);
       if (!chart) return;
       const n = chart.bars.length;
@@ -2074,7 +2182,7 @@
       drawScoreHistChart(chart);
       updateRangeBtns();
       updateHUD(chart, n - 1);
-      drawKLine(chart);
+      if (chartMode === "mets") drawKLine(chart);
     }
 
     function getInfo(sym) {
@@ -5429,7 +5537,8 @@
       themeBtn.textContent = dark ? "☀️ 淺色" : "🌙 深色";
       localStorage.setItem("mets_theme_v2", dark ? "dark" : "light");
       drawAllRegime3yCharts();
-      drawKLine();
+      if (chartMode === "tv" && selectedSym) renderTvChart(selectedSym, true);
+      else drawKLine();
       drawBacktestCurve();
       drawAllMonitorCharts();
       drawAllMacroCharts();
