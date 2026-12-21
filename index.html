@@ -168,7 +168,8 @@
   </div>
   <div class="bg-[var(--card)] border-b border-[var(--border)] overflow-x-auto">
     <div id="page-nav" class="max-w-[1480px] mx-auto px-3 sm:px-5 flex items-center gap-1">
-      <button type="button" data-page="daily" class="page-nav-btn is-active">📊 選股與訊號</button>
+      <button type="button" data-page="deploy" class="page-nav-btn is-active">今日部署</button>
+      <button type="button" data-page="daily" class="page-nav-btn">📊 選股與訊號</button>
       <button type="button" data-page="radar" class="page-nav-btn">🔎 完整查股</button>
       <button type="button" data-page="market" class="page-nav-btn">🌍 大市與宏觀</button>
       <button type="button" data-page="strategy" class="page-nav-btn ml-auto" style="font-size:12px">📖 策略與回測</button>
@@ -177,8 +178,159 @@
 </nav>
 <div class="max-w-[1480px] mx-auto px-3 sm:px-5 py-4 space-y-4 min-w-0">
 
-    <!-- ⚡ 30-Second Daily Decision Command Center (Answers 5 Core Questions at a Glance) -->
-    <section id="cmd-center-30s" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-3.5 shadow-sm space-y-2.5">
+    <!-- ==================== PAGE 0: 今日部署 (Clean 30-Second Institutional Command Page) ==================== -->
+    <section id="view-deploy" class="space-y-4">
+      <!-- Top Market Switcher + Date -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs">
+          <button type="button" data-depmkt="us" class="dep-mkt-btn px-3.5 py-1 rounded-md font-bold cursor-pointer transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">🇺🇸 美股部署</button>
+          <button type="button" data-depmkt="hk" class="dep-mkt-btn px-3.5 py-1 rounded-md font-bold cursor-pointer transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">🇭🇰 港股部署</button>
+        </div>
+        <div id="dep-meta-date" class="text-xs font-mono text-[var(--muted-foreground)]">載入中...</div>
+      </div>
+
+      <!-- Hero Card: Left Regime + Weighted Scale | Right Position Cap Donut + FTD Scenario -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
+          <!-- Left: Regime Verdict + -100..+100 Gauge -->
+          <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <span id="dep-regime-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-bold">⏳ 評估中</span>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">加權分 <span id="dep-wscore" class="text-sm font-bold text-[var(--foreground)] ml-1">--</span></div>
+            </div>
+            <div class="space-y-1.5">
+              <h1 id="dep-headline" class="text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--foreground)]">正在計算今日部署建議...</h1>
+              <p id="dep-subline" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">整合 4 維加權市場因子、市寬、波幅、信用利差與 Follow-Through Day 訊號。</p>
+            </div>
+            <!-- -100 .. -30 .. +30 .. +100 Gauge Bar -->
+            <div class="pt-1 space-y-1.5">
+              <div class="relative h-2.5 w-full rounded-full overflow-visible flex">
+                <div class="h-full rounded-l-full" style="width:35%;background:#ef4444"></div>
+                <div class="h-full" style="width:30%;background:#eab308"></div>
+                <div class="h-full rounded-r-full" style="width:35%;background:#10b981"></div>
+                <div id="dep-gauge-needle" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-5 rounded-full bg-[var(--foreground)] ring-2 ring-[var(--card)] shadow transition-all duration-300" style="left:50%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-[var(--muted-foreground)]">
+                <span>−100</span>
+                <span style="margin-left:14%">−30</span>
+                <span style="margin-right:14%">+30</span>
+                <span>+100</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Position Cap Donut Ring + Cash Reserve + FTD Scenario -->
+          <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-[var(--foreground)]">倉位上限</span>
+              <button type="button" id="dep-goto-factors" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">因子明細 ›</button>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="relative w-24 h-24 shrink-0">
+                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="var(--border)" stroke-width="10"></circle>
+                  <circle id="dep-donut-arc" cx="50" cy="50" r="40" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="201"></circle>
+                </svg>
+                <div id="dep-pos-pct" class="absolute inset-0 flex items-center justify-center text-xl font-bold font-mono text-[var(--foreground)]">--%</div>
+              </div>
+              <div class="space-y-1">
+                <div class="text-xs text-[var(--muted-foreground)]">現金保留</div>
+                <div id="dep-cash-pct" class="text-2xl font-bold font-mono text-[var(--foreground)]">--%</div>
+                <div id="dep-pos-note" class="text-xs text-[var(--muted-foreground)]">按市場預算</div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)]">FTD 確認情景 <strong id="dep-ftd-cap" class="font-mono text-[var(--foreground)] ml-1">55%</strong></span>
+              <span id="dep-ftd-badge" class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)]">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Index Price + Risk Regime Shaded Chart -->
+        <div class="border-t border-[var(--border)] p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-2.5">
+              <span id="dep-idx-name" class="text-base font-bold text-[var(--foreground)]">標普 500 (SPY)</span>
+              <span id="dep-idx-px" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">--</span>
+              <span id="dep-idx-chg" class="text-xs font-mono font-bold tabular-nums">--</span>
+            </div>
+            <button type="button" id="dep-goto-market" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">大市詳情 ›</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1 text-xs font-mono" id="dep-rng-btns">
+              <button type="button" data-deprng="1M" class="dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors">1M</button>
+              <button type="button" data-deprng="3M" class="dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors">3M</button>
+              <button type="button" data-deprng="6M" class="dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors font-bold bg-[var(--secondary)] text-[var(--foreground)]">6M</button>
+              <button type="button" data-deprng="1Y" class="dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors">1Y</button>
+              <button type="button" data-deprng="3Y" class="dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors">3Y</button>
+              <button type="button" data-deprng="5Y" class="dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors">5Y</button>
+              <button type="button" data-deprng="10Y" class="dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors">10Y</button>
+            </div>
+            <div id="dep-idx-hud" class="text-[11px] font-mono text-[var(--muted-foreground)] tabular-nums"></div>
+          </div>
+          <div class="relative w-full h-[210px] rounded-lg overflow-hidden bg-[var(--background)]/50">
+            <canvas id="depIdxCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+          <div id="dep-idx-foot" class="text-[11px] text-[var(--muted-foreground)]">全期使用最新 4 維加權模型。</div>
+        </div>
+      </div>
+
+      <!-- Bottom 2-Column Action Grid: Left Sector Flows | Right Stock Trade Deployment -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Sector / Industry ETF Fund Flows -->
+        <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-[var(--foreground)] flex items-center gap-2"><span class="inline-block w-1 h-4 rounded-full bg-[var(--primary)]"></span>行業 資金流</h2>
+            <button type="button" id="dep-goto-etf" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">全部 ETF ›</button>
+          </div>
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2 text-xs">
+            <div class="flex items-center gap-3 font-semibold" id="dep-flow-tabs">
+              <button type="button" data-depflow="1d" class="dep-flow-tab pb-1 cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">1 日</button>
+              <button type="button" data-depflow="1w" class="dep-flow-tab pb-1 cursor-pointer text-[var(--foreground)] border-b-2 border-[var(--primary)]">1 週</button>
+              <button type="button" data-depflow="1m" class="dep-flow-tab pb-1 cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">1 個月</button>
+            </div>
+            <span class="text-[11px] font-mono text-[var(--muted-foreground)]">百萬美元</span>
+          </div>
+          <div id="dep-flow-bars" class="divide-y divide-[var(--border)]/60 text-xs"></div>
+          <div id="dep-flow-foot" class="text-[11px] text-[var(--muted-foreground)] pt-1">來源：SPDR 官方份額申贖 + TradingView 同步 NAV/Shares</div>
+        </div>
+
+        <!-- Right: Individual Stock Trade Deployment -->
+        <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-[var(--foreground)] flex items-center gap-2"><span class="inline-block w-1 h-4 rounded-full bg-[var(--primary)]"></span>個股交易部署</h2>
+            <button type="button" id="dep-goto-screener" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">全部策略訊號 ›</button>
+          </div>
+          <!-- Primary Group Tabs -->
+          <div class="flex flex-wrap items-center gap-4 border-b border-[var(--border)] text-xs font-bold" id="dep-grp-tabs">
+            <button type="button" data-depgrp="v15" class="dep-grp-btn pb-2 cursor-pointer text-[var(--foreground)] border-b-2 border-[var(--primary)]">V15 策略訊號</button>
+            <button type="button" data-depgrp="short" class="dep-grp-btn pb-2 cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">短線入場部署</button>
+            <button type="button" data-depgrp="risk" class="dep-grp-btn pb-2 cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">破位風險</button>
+          </div>
+          <!-- Sub Tabs -->
+          <div id="dep-sub-tabs" class="flex flex-wrap items-center gap-3 text-xs font-semibold"></div>
+          <div id="dep-tbl-desc" class="text-[11px] text-[var(--muted-foreground)]"></div>
+          <!-- Clean 5-Column Deployment Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-2 font-semibold">股票</th>
+                  <th class="py-2 px-2 text-right font-semibold">收市</th>
+                  <th class="py-2 px-2 text-right font-semibold">評分</th>
+                  <th class="py-2 px-2 text-right font-semibold">短線支持</th>
+                  <th class="py-2 pl-2 text-right font-semibold">V15 防線</th>
+                </tr>
+              </thead>
+              <tbody id="dep-tbl-body" class="divide-y divide-[var(--border)]/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⚡ 30-Second Daily Decision Command Center (Shown on Screener tab) -->
+    <section id="cmd-center-30s" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-3.5 shadow-sm space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold tracking-wide">⚡ 30 秒每日決策</span>
@@ -4647,17 +4799,22 @@
     })();
     function setActivePage(page, updateHash = true) {
       if (page === "monitor" || page === "macro") page = "market";
-      activePage = ["daily", "market", "strategy"].includes(page) ? page : "radar";
-      const isDaily = activePage === "daily", isMkt = activePage === "market", isStrat = activePage === "strategy", isRad = activePage === "radar";
+      activePage = ["deploy", "daily", "market", "strategy", "radar"].includes(page) ? page : "deploy";
+      const isDep = activePage === "deploy", isDaily = activePage === "daily", isMkt = activePage === "market", isStrat = activePage === "strategy", isRad = activePage === "radar";
       const show = (id, on) => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !on); };
+      show("view-deploy", isDep);
+      show("cmd-center-30s", isDaily);
       show("view-daily", isDaily); show("view-radar", isRad); show("view-strategy", isStrat);
       show("view-monitor", isMkt); show("view-macro", isMkt); show("regime-banner", isMkt);
       document.querySelectorAll(".page-nav-btn").forEach(btn => btn.classList.toggle("is-active", btn.dataset.page === activePage));
       if (updateHash) {
-        const h = isDaily ? "#today" : isMkt ? "#market" : isStrat ? "#strategy" : null;
+        const h = isDep ? "#deploy" : isDaily ? "#today" : isMkt ? "#market" : isStrat ? "#strategy" : null;
         if (h) history.replaceState(null, "", h); else history.replaceState(null, "", window.location.pathname + window.location.search);
       }
-      if (isMkt) {
+      if (isDep) {
+        if (typeof renderDeployPage === "function") renderDeployPage();
+        requestAnimationFrame(() => { if (typeof drawDeployIdxChart === "function") drawDeployIdxChart(); });
+      } else if (isMkt) {
         renderMarketMonitor(); renderMacroMonitor();
         requestAnimationFrame(() => { drawAllMonitorCharts(); drawAllMacroCharts(); if (typeof drawAllRegime3yCharts === "function") drawAllRegime3yCharts(); });
       } else if (isStrat) { requestAnimationFrame(() => drawBacktestCurve()); }
@@ -8015,6 +8172,328 @@
       }
     }
 
+    // ==================== PAGE 0: 今日部署 (Institutional First-Page Controller) ====================
+    const DEP = { mkt: "us", rng: "6M", flow: "1w", grp: "v15", sub: "new_buy", wired: false };
+
+    function wireDeployControls() {
+      if (DEP.wired) return;
+      DEP.wired = true;
+      document.querySelectorAll(".dep-mkt-btn").forEach(b => b.addEventListener("click", () => {
+        DEP.mkt = b.dataset.depmkt;
+        renderDeployPage();
+        drawDeployIdxChart();
+      }));
+      document.querySelectorAll(".dep-rng-btn").forEach(b => b.addEventListener("click", () => {
+        DEP.rng = b.dataset.deprng;
+        renderDeployPage();
+        drawDeployIdxChart();
+      }));
+      document.querySelectorAll(".dep-flow-tab").forEach(b => b.addEventListener("click", () => {
+        DEP.flow = b.dataset.depflow;
+        renderDeployFlows();
+      }));
+      document.querySelectorAll(".dep-grp-btn").forEach(b => b.addEventListener("click", () => {
+        DEP.grp = b.dataset.depgrp;
+        DEP.sub = DEP.grp === "v15" ? "new_buy" : DEP.grp === "short" ? "pre_brk" : "dist";
+        renderDeployTable();
+      }));
+      document.getElementById("dep-goto-factors")?.addEventListener("click", () => setActivePage("market"));
+      document.getElementById("dep-goto-market")?.addEventListener("click", () => setActivePage("market"));
+      document.getElementById("dep-goto-etf")?.addEventListener("click", () => {
+        setActivePage("daily");
+        if (typeof SC !== "undefined") { SC.idx = "ETF"; SC.mkt = "ALL"; SC.sig = "ALL"; renderScreener(); }
+      });
+      document.getElementById("dep-goto-screener")?.addEventListener("click", () => {
+        setActivePage("daily");
+        if (typeof SC !== "undefined") { SC.mkt = DEP.mkt === "hk" ? "HK" : "US"; SC.idx = "ALL"; renderScreener(); }
+      });
+      window.addEventListener("resize", () => { if (activePage === "deploy") drawDeployIdxChart(); });
+    }
+
+    function renderDeployFlows() {
+      document.querySelectorAll(".dep-flow-tab").forEach(b => {
+        const on = b.dataset.depflow === DEP.flow;
+        b.className = `dep-flow-tab pb-1 cursor-pointer ${on ? "text-[var(--foreground)] border-b-2 border-[var(--primary)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+      });
+      const box = document.getElementById("dep-flow-bars");
+      if (!box) return;
+      const broad = new Set(["SPY","VOO","IVV","QQQ","QQQM","IWM","DIA","VTI","2800.HK","3033.HK","2828.HK","AGG","BND","TLT","SHY","IEF","LQD","HYG"]);
+      const key = DEP.flow === "1d" ? "flow_1d_m" : DEP.flow === "1m" ? "flow_1m_m" : "flow_1w_m";
+      const list = (ETF_FLOWS?.etfs || [])
+        .filter(e => !broad.has((e.symbol || "").toUpperCase()) && Number.isFinite(e[key]) && Math.abs(e[key]) > 0.05)
+        .sort((a, b) => b[key] - a[key]);
+      if (!list.length) {
+        box.innerHTML = `<div class="py-6 text-center text-[var(--muted-foreground)]">暫無此週期行業資金流數據</div>`;
+        return;
+      }
+      const pos = list.filter(x => x[key] > 0).slice(0, 3);
+      const neg = list.filter(x => x[key] < 0).slice(-3).reverse();
+      const rows = [...pos, ...neg];
+      const maxAbs = Math.max(1, ...rows.map(x => Math.abs(x[key])));
+      box.innerHTML = rows.map(e => {
+        const v = e[key];
+        const isPos = v >= 0;
+        const pct = Math.max(4, Math.min(100, Math.round(Math.abs(v) / maxAbs * 100)));
+        const vTxt = `${isPos ? "+" : "-"}${Math.abs(v) >= 100 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1)}`;
+        const zh = (e.name_zh || e.theme || "").replace(/ETF/gi, "").trim().slice(0, 10);
+        return `<div data-depsym="${escHtml(e.symbol)}" class="dep-sym-row py-2.5 flex items-center gap-2.5 cursor-pointer hover:bg-[var(--background)]/70 rounded px-1 -mx-1 transition-colors">
+          <div class="w-32 sm:w-36 shrink-0 truncate"><span class="font-semibold text-[var(--foreground)]">${escHtml(zh || e.symbol)}</span> <span class="font-mono text-[11px] text-[var(--muted-foreground)]">${escHtml(e.symbol)}</span></div>
+          <div class="flex-1 h-2.5 rounded-full bg-[var(--background)] overflow-hidden flex items-center">
+            <div class="h-full rounded-full" style="width:${pct}%;background:${isPos ? "#16a34a" : "#dc2626"}"></div>
+          </div>
+          <div class="w-14 text-right font-mono font-bold tabular-nums shrink-0" style="color:${isPos ? "#16a34a" : "#dc2626"}">${vTxt}</div>
+        </div>`;
+      }).join("");
+      box.querySelectorAll(".dep-sym-row").forEach(el => el.addEventListener("click", () => selectStock(el.dataset.depsym)));
+      const ft = document.getElementById("dep-flow-foot");
+      if (ft && ETF_FLOWS?.updated_utc) ft.textContent = `資料截至 ${ETF_FLOWS.updated_utc.slice(0, 10)} · SPDR 官方份額申贖 + TradingView 同步`;
+    }
+
+    function renderDeployTable() {
+      document.querySelectorAll(".dep-grp-btn").forEach(b => {
+        const on = b.dataset.depgrp === DEP.grp;
+        b.className = `dep-grp-btn pb-2 cursor-pointer ${on ? "text-[var(--foreground)] border-b-2 border-[var(--primary)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+      });
+      const subDefs = DEP.grp === "v15"
+        ? [{ k: "new_buy", lbl: "今日新買入", desc: "最新觸發 V15 買入訊號。開倉前先核對大市倉位上限及個股防線。" },
+           { k: "pre_brk", lbl: "🎯 待突破", desc: "站上 200MA、評分 ≥60、RS > 0 且逼近阻力 ≤3%（含 VCP/EP/均線發散）。" },
+           { k: "scout",   lbl: "🟦 初步30%", desc: "左側 5/10/20MA 齊升放量建倉點，嚴守 −8% 初步止蝕。" }]
+        : DEP.grp === "short"
+          ? [{ k: "pre_brk",  lbl: "🎯 待突破 (Pre-Breakout)", desc: "突破前夕提早部署名單：含 VCP 縮波、EP 跳空、9/21/50 EMA 發散。" },
+             { k: "pullback", lbl: "🧲 等回踩 (Pullback)",     desc: "V15 持倉中縮量回踩 ≥2 重共振支持區上沿 2% 內，提供二次上車機會。" },
+             { k: "dbl",      lbl: "⚡ 雙重確認",               desc: "BUY 後放量 ≥1.5x 突破買入日高位，確認主升浪啟動。" }]
+          : [{ k: "dist",  lbl: "🚨 派貨警號", desc: "持倉期間異常放量轉弱，宜提防高位派貨並考慮減倉。" },
+             { k: "exit",  lbl: "📤 今日離場", desc: "跌破 V15 主動護盾防線，紀律離場避開主跌浪。" },
+             { k: "clear", lbl: "🟢 共振清倉", desc: "多指標共振轉空清倉訊號，高勝率止盈保護利潤。" }];
+
+      if (!subDefs.some(x => x.k === DEP.sub)) DEP.sub = subDefs[0].k;
+      const subBox = document.getElementById("dep-sub-tabs");
+      if (subBox) {
+        subBox.innerHTML = subDefs.map(s => {
+          const on = s.k === DEP.sub;
+          return `<button type="button" data-depsub="${s.k}" class="pb-1 cursor-pointer transition-colors ${on ? "text-[var(--foreground)] border-b-2 border-[var(--primary)] font-bold" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${s.lbl}</button>`;
+        }).join("");
+        subBox.querySelectorAll("[data-depsub]").forEach(b => b.addEventListener("click", () => {
+          DEP.sub = b.dataset.depsub;
+          renderDeployTable();
+        }));
+      }
+      const curDef = subDefs.find(x => x.k === DEP.sub) || subDefs[0];
+      const descEl = document.getElementById("dep-tbl-desc");
+      if (descEl) descEl.textContent = curDef.desc;
+
+      const mktCode = DEP.mkt === "hk" ? "HK" : "US";
+      const all = (SUMMARY?.stocks || []).filter(s => !s.is_etf && s.mkt === mktCode);
+      let rows = [];
+      if (DEP.sub === "new_buy") rows = all.filter(s => s.v15_cat === "V15_NEW_BUY");
+      else if (DEP.sub === "pre_brk") rows = all.filter(s => typeof s.is_pre_breakout === "boolean" ? s.is_pre_breakout : s.v15_cat === "V15_WAIT");
+      else if (DEP.sub === "scout") rows = all.filter(s => Boolean(s.v15_scout_active));
+      else if (DEP.sub === "pullback") rows = all.filter(s => Boolean(s.is_pullback));
+      else if (DEP.sub === "dbl") rows = all.filter(s => Boolean(s.v15_dbl_confirm));
+      else if (DEP.sub === "dist") rows = all.filter(s => Boolean(s.v15_dist_alert));
+      else if (DEP.sub === "exit") rows = all.filter(s => s.v15_cat === "V15_NEW_EXIT");
+      else if (DEP.sub === "clear") rows = all.filter(s => s.res_recent && s.res_last_type === "RES_SELL_CONFIRM");
+
+      rows.sort((a, b) => (b.score_total ?? 0) - (a.score_total ?? 0));
+      const topRows = rows.slice(0, 7);
+      const tbody = document.getElementById("dep-tbl-body");
+      if (!tbody) return;
+      if (!topRows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-[var(--muted-foreground)]">目前${mktCode === "HK" ? "港股" : "美股"}暫無符合此條件之個股</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = topRows.map(s => {
+        const supTxt = (s.sr_sup1_lo != null && s.sr_sup1_hi != null && s.sr_sup1_lo !== s.sr_sup1_hi)
+          ? `${fmtNum(s.sr_sup1_lo)}–${fmtNum(s.sr_sup1_hi)}`
+          : (s.sr_sup1 != null ? fmtNum(s.sr_sup1) : fmtNum(s.v15_sup16));
+        const traits = (DEP.sub === "pre_brk" && s.pb_traits?.length) ? `<span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300">${escHtml(s.pb_traits.slice(0, 2).join("+"))}</span>` : "";
+        return `<tr data-depsym="${escHtml(s.symbol)}" class="dep-sym-row cursor-pointer hover:bg-[var(--background)]/70 transition-colors">
+          <td class="py-2.5 pr-2">
+            <div class="font-bold font-mono text-[var(--foreground)]">${escHtml(s.symbol)}${traits}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate max-w-[180px]">${escHtml((typeof dsZh === "function" && dsZh(s.symbol)) || s.name || "")}</div>
+          </td>
+          <td class="py-2.5 px-2 text-right font-mono tabular-nums">${fmtNum(s.close)}</td>
+          <td class="py-2.5 px-2 text-right font-mono font-bold tabular-nums">${s.score_total != null ? s.score_total.toFixed(1) : "--"}</td>
+          <td class="py-2.5 px-2 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${supTxt}</td>
+          <td class="py-2.5 pl-2 text-right font-mono tabular-nums text-[var(--foreground)]">${fmtNum(s.v15_stop)}</td>
+        </tr>`;
+      }).join("");
+      tbody.querySelectorAll(".dep-sym-row").forEach(tr => tr.addEventListener("click", () => selectStock(tr.dataset.depsym)));
+    }
+
+    function drawDeployIdxChart() {
+      const cvs = document.getElementById("depIdxCanvas");
+      if (!cvs || !MACRO_MONITOR?.regime_3y) return;
+      const key = DEP.mkt === "hk" ? "hk" : "us";
+      const obj = MACRO_MONITOR.regime_3y[key];
+      const raw = obj?.series || [];
+      if (raw.length < 5) return;
+
+      const daysMap = { "1M": 22, "3M": 65, "6M": 130, "1Y": 252, "3Y": 756, "5Y": 1260, "10Y": 2520 };
+      const take = daysMap[DEP.rng] || 130;
+      const ser = raw.slice(-take);
+      const n = ser.length;
+
+      const last = ser[n - 1], prev = ser[Math.max(0, n - 2)];
+      const chg = prev[1] > 0 ? ((last[1] / prev[1] - 1) * 100) : 0;
+      const nmEl = document.getElementById("dep-idx-name");
+      const pxEl = document.getElementById("dep-idx-px");
+      const chEl = document.getElementById("dep-idx-chg");
+      if (nmEl) nmEl.textContent = key === "hk" ? "恒生盈富 (2800.HK)" : "標普 500 (SPY)";
+      if (pxEl) pxEl.textContent = Number(last[1]).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (chEl) {
+        chEl.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
+        chEl.style.color = chg >= 0 ? "#16a34a" : "#dc2626";
+      }
+
+      const rect = cvs.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = window.devicePixelRatio || 1;
+      cvs.width = Math.floor(rect.width * dpr);
+      cvs.height = Math.floor(rect.height * dpr);
+      const ctx = cvs.getContext("2d");
+      ctx.scale(dpr, dpr);
+      const W = rect.width, H = rect.height;
+      const pad = { top: 14, right: 56, bottom: 26, left: 10 };
+      const pw = W - pad.left - pad.right;
+      const ph = H - pad.top - pad.bottom - 8;
+
+      const isDark = document.documentElement.classList.contains("dark");
+      const vals = ser.map(r => r[1]);
+      let lo = Math.min(...vals), hi = Math.max(...vals);
+      const sp = Math.max(hi - lo, hi * 0.02, 0.5);
+      lo -= sp * 0.08; hi += sp * 0.08;
+      const xOf = i => pad.left + (i / Math.max(1, n - 1)) * pw;
+      const yOf = v => pad.top + (1 - (v - lo) / (hi - lo)) * ph;
+
+      ctx.clearRect(0, 0, W, H);
+      const stCol = st => st === 1 ? "#10b981" : st === -1 ? "#ef4444" : "#eab308";
+      const stBg = st => st === 1 ? "rgba(16,185,129,0.08)" : st === -1 ? "rgba(239,68,68,0.10)" : "rgba(234,179,8,0.08)";
+
+      // Regime background shading + bottom color strip
+      const stepW = pw / Math.max(1, n - 1);
+      for (let i = 0; i < n; i++) {
+        const st = ser[i][2];
+        const x = xOf(i);
+        ctx.fillStyle = stBg(st);
+        ctx.fillRect(x, pad.top, Math.ceil(stepW) + 0.5, ph);
+        ctx.fillStyle = stCol(st);
+        ctx.fillRect(x, pad.top + ph + 2, Math.ceil(stepW) + 0.5, 5);
+      }
+
+      // Price curve
+      ctx.strokeStyle = isDark ? "#e2e8f0" : "#1e293b";
+      ctx.lineWidth = 1.8;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const x = xOf(i), y = yOf(ser[i][1]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Latest colored regime dot
+      const lastX = xOf(n - 1), lastY = yOf(last[1]);
+      ctx.fillStyle = stCol(last[2]);
+      ctx.beginPath(); ctx.arc(lastX, lastY, 4.5, 0, Math.PI * 2); ctx.fill();
+
+      // Right price labels (3 clean levels)
+      ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      [hi, (hi + lo) / 2, lo].forEach(v => {
+        ctx.fillText(v >= 1000 ? v.toFixed(0) : v.toFixed(2), W - pad.right + 8, yOf(v));
+      });
+
+      // Bottom date labels (4 ticks)
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      [0, Math.floor(n / 3), Math.floor(2 * n / 3), n - 1].forEach(i => {
+        const d = ser[i][0];
+        ctx.fillText(n > 300 ? d.slice(0, 7) : d.slice(5, 10), xOf(i), H - 15);
+      });
+    }
+
+    function renderDeployPage() {
+      wireDeployControls();
+      document.querySelectorAll(".dep-mkt-btn").forEach(b => {
+        const on = b.dataset.depmkt === DEP.mkt;
+        b.className = `dep-mkt-btn px-3.5 py-1 rounded-md font-bold cursor-pointer transition-colors ${on ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+      });
+      document.querySelectorAll(".dep-rng-btn").forEach(b => {
+        const on = b.dataset.deprng === DEP.rng;
+        b.className = `dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors ${on ? "font-bold bg-[var(--secondary)] text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+      });
+
+      const dtEl = document.getElementById("dep-meta-date");
+      if (dtEl && SUMMARY?.meta?.market_date) dtEl.textContent = `數據截至 ${SUMMARY.meta.market_date}`;
+
+      const reg = MACRO_MONITOR?.regime || {};
+      const isHk = DEP.mkt === "hk";
+      const tone = isHk ? (reg.hk_tone || "warn") : (reg.us_tone || "warn");
+      const score100 = isHk ? (reg.hk_score_100 ?? 50) : (reg.us_score_100 ?? 50);
+      const wScore = Math.round((score100 - 50) * 2); // [-100, +100]
+      const ftd = isHk ? (reg.ftd?.hk || {}) : (reg.ftd?.us || {});
+
+      // Position cap % (exact numeric cap for donut ring)
+      const capPct = tone === "on" ? 90 : tone === "off" ? 20 : (ftd.active ? 60 : (score100 >= 52 ? 55 : 35));
+      const cashPct = 100 - capPct;
+
+      const pill = document.getElementById("dep-regime-pill");
+      if (pill) {
+        const cfg = tone === "on"
+          ? { txt: "🟢 Risk-On", fg: "#15803d", bd: "rgba(22,163,74,0.45)", bg: "rgba(22,163,74,0.08)" }
+          : tone === "off"
+            ? { txt: "🔴 Risk-Off", fg: "#b91c1c", bd: "rgba(220,38,38,0.45)", bg: "rgba(220,38,38,0.08)" }
+            : { txt: "🟡 Neutral", fg: "#a16207", bd: "rgba(217,119,6,0.45)", bg: "rgba(217,119,6,0.08)" };
+        pill.textContent = cfg.txt;
+        pill.style.color = cfg.fg; pill.style.borderColor = cfg.bd; pill.style.background = cfg.bg;
+      }
+      const wsEl = document.getElementById("dep-wscore");
+      if (wsEl) wsEl.textContent = `${wScore >= 0 ? "+" : ""}${wScore}`;
+      const needle = document.getElementById("dep-gauge-needle");
+      if (needle) needle.style.left = `${Math.max(2, Math.min(98, (wScore + 100) / 2))}%`;
+
+      const hl = document.getElementById("dep-headline");
+      if (hl) {
+        hl.textContent = tone === "on"
+          ? "順風進攻，擁抱主升"
+          : tone === "off"
+            ? "全面防守，嚴控倉位"
+            : (ftd.active ? "FTD 轉強試探，精選部署" : "觀望選股，控制倉位");
+      }
+      const sub = document.getElementById("dep-subline");
+      if (sub) {
+        const factors = isHk ? (reg.hk_factors || []) : (reg.us_factors || []);
+        const brF = factors[0];
+        const maF = factors[3];
+        sub.textContent = `${brF ? brF.name + "：" + brF.value + "。" : ""}${maF ? maF.name + " " + maF.value + "。" : ""}${ftd.detail ? ftd.detail + "。" : ""}`;
+      }
+
+      // Donut Ring
+      const arc = document.getElementById("dep-donut-arc");
+      if (arc) {
+        const C = 251.3;
+        arc.setAttribute("stroke-dashoffset", (C * (1 - capPct / 100)).toFixed(1));
+        arc.setAttribute("stroke", tone === "on" ? "#16a34a" : tone === "off" ? "#dc2626" : "var(--primary)");
+      }
+      const pp = document.getElementById("dep-pos-pct");
+      const cp = document.getElementById("dep-cash-pct");
+      if (pp) pp.textContent = `${capPct}%`;
+      if (cp) cp.textContent = `${cashPct}%`;
+      const ftdCap = document.getElementById("dep-ftd-cap");
+      if (ftdCap) ftdCap.textContent = tone === "on" ? "90%" : "55%";
+      const ftdBadge = document.getElementById("dep-ftd-badge");
+      if (ftdBadge) {
+        ftdBadge.textContent = ftd.badge || "監察中";
+        ftdBadge.title = ftd.detail || "";
+      }
+      const foot = document.getElementById("dep-idx-foot");
+      if (foot) foot.textContent = `全期使用最新 4 維加權模型（${score100}/100 分）。最新燈號 ${tone === "on" ? "🟢 Risk-On" : tone === "off" ? "🔴 Risk-Off" : "🟡 Neutral"}。`;
+
+      renderDeployFlows();
+      renderDeployTable();
+    }
+
     // Boot
     (async function boot() {
       try {
@@ -8053,6 +8532,7 @@
         renderHeader();
         renderDailySummary();
         renderCmdCenter30s();
+        renderDeployPage();
         refreshUniverseViews();
         renderLivePortfolio();
         const urlSym = new URLSearchParams(window.location.search).get("sym");
@@ -8063,7 +8543,8 @@
         const hsh = window.location.hash;
         const initPage = (["#strategy", "#strategy-backtest", "#backtest-highlights", "#live-portfolio", "#strategy-guide"].includes(hsh)) ? "strategy"
           : (["#market", "#market-monitor", "#macro-monitor"].includes(hsh)) ? "market"
-          : (hsh === "#radar" || new URLSearchParams(window.location.search).get("sym")) ? "radar" : "daily";
+          : (hsh === "#today") ? "daily"
+          : (hsh === "#radar" || new URLSearchParams(window.location.search).get("sym")) ? "radar" : "deploy";
         setActivePage(initPage, false);
       } catch (e) {
         document.getElementById("hdr-meta").textContent = "載入失敗：請透過網頁伺服器或 GitHub Pages 開啟 (./data/summary.json)";
