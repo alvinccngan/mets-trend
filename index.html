@@ -12,6 +12,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://alvinccngan.github.io/mets-trend/assets/og-cover.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
   <style>
     :root {
       --background: #f8f7f4;
@@ -828,17 +829,17 @@
           <!-- 3-Pillar Institutional Score & Ranking Strip (Momentum 40 + Money Flow 30 + Fundamentals 30) -->
           <div id="score-breakdown-strip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-xs"></div>
 
-          <!-- Chart Engine Switcher: Default Native TradingView Real-Time Chart vs M.E.T.S. Signal K-Line -->
+          <!-- Chart Engine Switcher: Default TradingView Lightweight Charts + M.E.T.S. Signals vs Native TradingView (Drawing/Live) -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
-              <button type="button" data-cmode="tv" class="cmode-btn px-3 py-1 rounded-md font-semibold transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">📈 TradingView 即時圖表</button>
-              <button type="button" data-cmode="mets" class="cmode-btn px-3 py-1 rounded-md font-semibold transition-colors cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">🎯 M.E.T.S. 訊號 K 線</button>
+              <button type="button" data-cmode="lwc" class="cmode-btn px-3 py-1 rounded-md font-semibold transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">🎯 TradingView K 線 ＋ M.E.T.S. 訊號</button>
+              <button type="button" data-cmode="tv" class="cmode-btn px-3 py-1 rounded-md font-semibold transition-colors cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">📈 原生 TradingView（即時/畫線）</button>
             </div>
-            <div id="cmode-hint" class="text-[11px] text-[var(--muted-foreground)]">原生 TradingView 即時報價與畫線 · 如需查看 M.E.T.S. 買賣箭咀與止蝕防線，切換「🎯 M.E.T.S. 訊號 K 線」或點擊下方訊號行</div>
+            <div id="cmode-hint" class="text-[11px] text-[var(--muted-foreground)]">TradingView 官方 Lightweight Charts 引擎 · 完整顯示 🟡抄底 · 🟦初步30%(−8%止蝕虛線) · 🚀BUY · ⚡雙重確認 · 🔴共振清倉 · 🛡️護盾</div>
           </div>
 
           <!-- Toolbar: 8-Year Timeframes + Overlays + One-Click Resonance On/Off Switch (M.E.T.S. Mode) -->
-          <div id="mets-chart-controls" class="hidden flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="mets-chart-controls" class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-1">
               <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 mr-1">
                 <button data-tf="D" class="tf-btn px-2 py-0.5 rounded font-mono font-bold transition-colors cursor-pointer">日線</button>
@@ -872,19 +873,20 @@
           </div>
 
           <!-- Live HUD (M.E.T.S. Mode) -->
-          <div id="chart-hud" class="hidden flex flex-wrap items-center gap-x-3 gap-y-1 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono tabular-nums min-h-[30px]"></div>
+          <div id="chart-hud" class="flex flex-wrap items-center gap-x-3 gap-y-1 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono tabular-nums min-h-[30px]"></div>
 
           <!-- Stacked Chart Container -->
           <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--background)]">
-            <!-- Native TradingView Real-Time Advanced Chart (Default) -->
-            <div id="tv-chart-wrap" class="relative w-full h-[480px] sm:h-[540px]">
+            <!-- Native TradingView Real-Time Advanced Chart (Secondary Tab for Drawing/Live) -->
+            <div id="tv-chart-wrap" class="hidden relative w-full h-[480px] sm:h-[540px]">
               <div id="tv-widget-container" class="tradingview-widget-container w-full h-full"></div>
             </div>
 
-            <!-- Top Pane: 8-Year High-DPI Candlestick Canvas (M.E.T.S. Signal Mode) -->
-            <div id="mets-canvas-wrap" class="hidden relative w-full h-[380px] sm:h-[455px] select-none">
-              <canvas id="klineCanvas" class="w-full h-full block cursor-crosshair"></canvas>
-              <div id="chart-loading" class="hidden absolute inset-0 flex items-center justify-center bg-[var(--background)]/70 text-xs font-mono">載入 8 年 K 線資料中...</div>
+            <!-- Top Pane: TradingView Lightweight Charts + M.E.T.S. Signals (Default) -->
+            <div id="mets-canvas-wrap" class="relative w-full h-[420px] sm:h-[500px] select-none">
+              <div id="lwc-container" class="w-full h-full"></div>
+              <canvas id="klineCanvas" class="hidden w-full h-full block cursor-crosshair"></canvas>
+              <div id="chart-loading" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-[var(--background)]/70 text-xs font-mono">載入 8 年 K 線資料中...</div>
             </div>
 
             <!-- Bottom Synchronized Pane: Composite Score Trend -->
@@ -903,9 +905,9 @@
           </div>
 
           <!-- Legend (M.E.T.S. Mode) -->
-          <div id="mets-chart-legend" class="hidden flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <div id="mets-chart-legend" class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
             <div id="chart-legend" class="flex flex-wrap items-center gap-x-3 gap-y-1"></div>
-            <span class="font-mono">滾輪縮放 · 拖曳平移</span>
+            <span class="font-mono">滾輪縮放 · 拖曳平移 · 雙擊右軸自動縮放</span>
           </div>
         </div>
 
@@ -2066,9 +2068,16 @@
       }
     }
 
-    // ==================== Native TradingView Real-Time Chart (Default) ====================
-    let chartMode = "tv"; // "tv" (default) | "mets"
+    // ==================== TradingView Lightweight Charts (Default) + Native TradingView (Secondary) ====================
+    let chartMode = "lwc"; // "lwc" (default: TradingView Lightweight Charts + M.E.T.S. Signals) | "tv" (Native TradingView Widget)
     let lastTvRenderKey = "";
+    let lwcChart = null;
+    let lwcResizeObs = null;
+    let lwcRenderKey = "";
+    let lwcSyncingRange = false;
+    let lwcTimeToBarIdx = new Map();
+    let lwcBarIdxToLwcIdx = new Map();
+    let lwcTotalBars = 0;
 
     function toTvSymbol(sym) {
       if (!sym) return "NASDAQ:NVDA";
@@ -2120,8 +2129,339 @@
       container.appendChild(script);
     }
 
+    function applyLwcVisibleRange(chart) {
+      if (!lwcChart || !chart || !lwcTotalBars) return;
+      const n = chart.bars.length;
+      const count = Math.max(25, Math.min(viewBars, n));
+      const end = Math.max(count, Math.min(viewEnd, n));
+      const start = end - count;
+      const fromIdx = lwcBarIdxToLwcIdx.get(start) ?? Math.max(0, lwcTotalBars - count);
+      const toIdx = lwcBarIdxToLwcIdx.get(end - 1) ?? (lwcTotalBars - 1);
+      lwcSyncingRange = true;
+      try {
+        lwcChart.timeScale().setVisibleLogicalRange({
+          from: Math.max(-2, fromIdx - 1),
+          to: toIdx + Math.max(4, Math.round(count * 0.04)),
+        });
+      } catch (e) {}
+      setTimeout(() => { lwcSyncingRange = false; }, 30);
+    }
+
+    function renderLwcChart(chart, forceRebuild = false) {
+      const container = document.getElementById("lwc-container");
+      if (!container || !chart || !window.LightweightCharts) return false;
+      const bars = chart.bars || [];
+      if (!bars.length) return false;
+
+      const isDark = document.documentElement.classList.contains("dark");
+      const key = [
+        selectedSym, chartTF, engine, isDark ? "dark" : "light",
+        overlays.v15ch ? 1 : 0, overlays.v15res ? 1 : 0, overlays.res ? 1 : 0,
+        overlays.ma10 ? 1 : 0, overlays.ma20 ? 1 : 0, overlays.ma50 ? 1 : 0,
+        overlays.ma100 ? 1 : 0, overlays.ma200 ? 1 : 0,
+        overlays.sig ? 1 : 0, overlays.vol ? 1 : 0,
+        bars.length, bars[bars.length - 1]?.[0] || ""
+      ].join("|");
+
+      if (!forceRebuild && lwcChart && lwcRenderKey === key) {
+        const w = container.clientWidth, h = container.clientHeight;
+        if (w > 20 && h > 20) lwcChart.applyOptions({ width: w, height: h });
+        applyLwcVisibleRange(chart);
+        return true;
+      }
+      lwcRenderKey = key;
+
+      if (lwcChart) {
+        try { lwcChart.remove(); } catch (e) {}
+        lwcChart = null;
+      }
+      container.innerHTML = "";
+
+      const colBg = isDark ? "#0d1322" : "#ffffff";
+      const colText = isDark ? "#94a3b8" : "#475569";
+      const colGrid = isDark ? "rgba(148,163,184,0.10)" : "rgba(15,23,42,0.06)";
+      const colBorder = isDark ? "rgba(148,163,184,0.18)" : "rgba(15,23,42,0.12)";
+      const colUp = isDark ? "#22c55e" : "#16a34a";
+      const colDn = isDark ? "#ef4444" : "#dc2626";
+      const colWarn = "#f59e0b";
+      const colC2 = cssVar("--chart-2", "#0891b2");
+
+      const rect = container.getBoundingClientRect();
+      lwcChart = LightweightCharts.createChart(container, {
+        width: Math.max(300, Math.floor(rect.width || 800)),
+        height: Math.max(320, Math.floor(rect.height || 480)),
+        layout: {
+          background: { type: LightweightCharts.ColorType.Solid, color: colBg },
+          textColor: colText,
+          fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+          fontSize: 11,
+        },
+        grid: {
+          vertLines: { color: colGrid },
+          horzLines: { color: colGrid },
+        },
+        crosshair: {
+          mode: LightweightCharts.CrosshairMode.Normal,
+          vertLine: { labelBackgroundColor: isDark ? "#334155" : "#1e293b" },
+          horzLine: { labelBackgroundColor: isDark ? "#334155" : "#1e293b" },
+        },
+        rightPriceScale: {
+          borderColor: colBorder,
+          scaleMargins: { top: 0.08, bottom: overlays.vol ? 0.24 : 0.08 },
+        },
+        timeScale: {
+          borderColor: colBorder,
+          rightOffset: 6,
+          timeVisible: false,
+          secondsVisible: false,
+        },
+        handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+        handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
+        localization: { locale: "zh-HK" },
+      });
+
+      // Deduplicate bars in strictly ascending date order
+      lwcTimeToBarIdx = new Map();
+      lwcBarIdxToLwcIdx = new Map();
+      const showV15Res = !overlays.res && engine === "v15" && overlays.v15res;
+      const resBarColor = new Map();
+      if ((overlays.res || showV15Res) && chart.resSignals) {
+        for (const s of chart.resSignals) {
+          if (showV15Res && s.type !== "RES_BUY" && s.type !== "RES_BUYDIV" && s.type !== "RES_SELL_CONFIRM") continue;
+          if (s.type === "RES_BUY" || s.type === "RES_BUYDIV") resBarColor.set(s.i, "#eab308");
+          else if (s.type === "RES_SELL_CONFIRM") resBarColor.set(s.i, "#16a34a");
+          else if (s.type === "RES_SELL" || s.type === "RES_SELLDIV") resBarColor.set(s.i, "#2563eb");
+          else if (s.type === "RES_TREND_ADD") resBarColor.set(s.i, "#06b6d4");
+          else if (s.type === "RES_TREND_SHORT") resBarColor.set(s.i, "#db2777");
+        }
+      }
+
+      const candleData = [];
+      const volData = [];
+      const lwcEntries = [];
+      let prevTime = "";
+      for (let i = 0; i < bars.length; i++) {
+        const b = bars[i];
+        const t = b[0];
+        if (!t || t <= prevTime || b[1] == null || b[2] == null || b[3] == null || b[4] == null) continue;
+        prevTime = t;
+        const lwcIdx = lwcEntries.length;
+        lwcTimeToBarIdx.set(t, i);
+        lwcBarIdxToLwcIdx.set(i, lwcIdx);
+        lwcEntries.push({ i, t });
+        const hl = resBarColor.get(i);
+        const item = { time: t, open: b[1], high: b[2], low: b[3], close: b[4] };
+        if (hl) {
+          item.color = hl;
+          item.wickColor = hl;
+          item.borderColor = hl;
+        }
+        candleData.push(item);
+        if (overlays.vol) {
+          volData.push({
+            time: t,
+            value: b[5] || 0,
+            color: b[4] >= b[1] ? "rgba(22,163,74,0.38)" : "rgba(220,38,38,0.38)",
+          });
+        }
+      }
+      lwcTotalBars = lwcEntries.length;
+
+      const candleSeries = lwcChart.addCandlestickSeries({
+        upColor: colUp,
+        downColor: colDn,
+        borderVisible: false,
+        wickUpColor: colUp,
+        wickDownColor: colDn,
+      });
+      candleSeries.setData(candleData);
+
+      // Volume histogram at bottom 20%
+      if (overlays.vol) {
+        const volSeries = lwcChart.addHistogramSeries({
+          priceFormat: { type: "volume" },
+          priceScaleId: "",
+          lastValueVisible: false,
+          priceLineVisible: false,
+        });
+        volSeries.priceScale().applyOptions({ scaleMargins: { top: 0.81, bottom: 0 } });
+        volSeries.setData(volData);
+      }
+
+      const addOverlayLine = (arr, color, opts = {}) => {
+        if (!arr) return;
+        const pts = [];
+        for (const e of lwcEntries) {
+          const v = arr[e.i];
+          if (v != null && !Number.isNaN(v)) pts.push({ time: e.t, value: v });
+        }
+        if (!pts.length) return;
+        const s = lwcChart.addLineSeries({
+          color,
+          lineWidth: opts.width || 1.5,
+          lineStyle: opts.style ?? LightweightCharts.LineStyle.Solid,
+          lineType: opts.step ? LightweightCharts.LineType.WithSteps : LightweightCharts.LineType.Simple,
+          priceLineVisible: false,
+          lastValueVisible: Boolean(opts.lastVal),
+          crosshairMarkerVisible: false,
+          title: opts.title || "",
+        });
+        s.setData(pts);
+      };
+
+      // M.E.T.S. Stop-Loss Channel (16W Support + Shield Stop)
+      if (overlays.v15ch) {
+        addOverlayLine(chart.v15Sup16, colC2, { width: 1.5, step: true });
+        addOverlayLine(chart.v15Stop, colDn, { width: 1.5, style: LightweightCharts.LineStyle.Dashed, step: true, lastVal: true, title: "風險防線" });
+      }
+
+      // Moving Averages
+      if (overlays.ma200) addOverlayLine(chart.sma200, "#64748b", { width: 1.6 });
+      if (overlays.ma100) addOverlayLine(chart.sma100, "#7c3aed", { width: 1.3 });
+      if (overlays.ma50)  addOverlayLine(chart.sma50,  "#0d9488", { width: 1.5 });
+      if (overlays.ma20)  addOverlayLine(chart.sma20,  "#d97706", { width: 1.4 });
+      if (overlays.ma10)  addOverlayLine(chart.sma10,  "#ea580c", { width: 1.2 });
+
+      // V15_SCOUT ("初步30%") -8% Dashed Stop-Loss Line segments
+      if (overlays.sig && engine === "v15" && chart.v15Signals) {
+        const v15s = chart.v15Signals;
+        const buyBars = v15s.filter(x => x.type === "V15_BUY").map(x => x.i);
+        const scouts = v15s.filter(x => x.type === "V15_SCOUT" && x.stop != null);
+        scouts.forEach((s, idx) => {
+          let segEnd = bars.length - 1;
+          const nextBuy = buyBars.find(bi => bi >= s.i);
+          if (nextBuy != null) segEnd = Math.min(segEnd, nextBuy);
+          for (let j = s.i + 1; j <= segEnd; j++) {
+            if (bars[j][4] <= s.stop) { segEnd = j; break; }
+          }
+          const pts = [];
+          for (const e of lwcEntries) {
+            if (e.i >= s.i && e.i <= segEnd) pts.push({ time: e.t, value: s.stop });
+          }
+          if (pts.length >= 2) {
+            const isLatest = idx === scouts.length - 1 && segEnd >= bars.length - 2;
+            const slLine = lwcChart.addLineSeries({
+              color: "#2563eb",
+              lineWidth: 1.5,
+              lineStyle: LightweightCharts.LineStyle.Dashed,
+              priceLineVisible: false,
+              lastValueVisible: isLatest,
+              crosshairMarkerVisible: false,
+              title: isLatest ? "初步止蝕" : "",
+            });
+            slLine.setData(pts);
+          }
+        });
+      }
+
+      // Build Signal Markers (sorted strictly by time ascending)
+      const markers = [];
+      if (overlays.sig && engine !== "res") {
+        const sigs = engine === "v15" ? (chart.v15Signals || []) : (chart.v14Signals || []);
+        for (const s of sigs) {
+          const t = bars[s.i]?.[0];
+          if (!t || !lwcTimeToBarIdx.has(t)) continue;
+          const isTop = s.type === "V15_EXIT" || s.type === "V15_WARN" || s.type === "V15_DIST";
+          const txt = s.type === "V15_BUY" ? "BUY"
+            : s.type === "V15_DBL_CONFIRM" ? "⚡雙確認"
+            : s.type === "V15_SCOUT" ? "初步30%"
+            : s.type === "V15_WATCH" ? "待確認"
+            : s.type === "V15_WARN" ? "警戒"
+            : s.type === "V15_DIST" ? "派貨"
+            : s.type === "V15_EXIT" ? "EXIT"
+            : s.type === "EARLY_TURN" ? "50MA" : "BRK";
+          markers.push({
+            time: t,
+            position: isTop ? "aboveBar" : "belowBar",
+            color: sigColor(s.type),
+            shape: isTop ? "arrowDown" : "arrowUp",
+            text: txt,
+          });
+        }
+      }
+      if ((overlays.res || showV15Res) && chart.resSignals) {
+        const resTxtMap = {
+          RES_BUY:          { txt: "抄底",      top: false, col: "#d97706", shape: "circle" },
+          RES_BUYDIV:       { txt: "底背離",    top: false, col: "#d97706", shape: "circle" },
+          RES_BUY_CONFIRM:  { txt: "★共振加倉", top: false, col: "#0891b2", shape: "arrowUp" },
+          RES_TREND_ADD:    { txt: "+6順勢多",  top: false, col: "#0891b2", shape: "arrowUp" },
+          RES_SELL:         { txt: "SELL",      top: true,  col: "#2563eb", shape: "arrowDown" },
+          RES_SELLDIV:      { txt: "SELL背離",  top: true,  col: "#2563eb", shape: "arrowDown" },
+          RES_SELL_CONFIRM: { txt: "共振清倉",  top: true,  col: "#16a34a", shape: "arrowDown" },
+          RES_TREND_SHORT:  { txt: "-6順勢空",  top: true,  col: "#db2777", shape: "arrowDown" },
+        };
+        for (const s of chart.resSignals) {
+          if (showV15Res && s.type !== "RES_BUY" && s.type !== "RES_BUYDIV" && s.type !== "RES_SELL_CONFIRM") continue;
+          const m = resTxtMap[s.type];
+          const t = bars[s.i]?.[0];
+          if (!m || !t || !lwcTimeToBarIdx.has(t)) continue;
+          markers.push({
+            time: t,
+            position: m.top ? "aboveBar" : "belowBar",
+            color: m.col,
+            shape: m.shape,
+            text: m.txt,
+          });
+        }
+      }
+      markers.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
+      candleSeries.setMarkers(markers);
+
+      // Apply initial visible range
+      applyLwcVisibleRange(chart);
+
+      // Sync crosshair -> HUD + Score History chart
+      lwcChart.subscribeCrosshairMove(param => {
+        const curChart = getActiveChart();
+        if (!curChart) return;
+        if (!param || !param.time) {
+          updateHUD(curChart, curChart.bars.length - 1);
+          scoreHistHoverIdx = null;
+          drawScoreHistChart(curChart);
+          return;
+        }
+        const bIdx = lwcTimeToBarIdx.get(param.time);
+        if (bIdx != null) {
+          updateHUD(curChart, bIdx);
+          scoreHistHoverIdx = bIdx;
+          drawScoreHistChart(curChart);
+        }
+      });
+
+      // Sync pan/zoom -> viewBars/viewEnd + Score History chart
+      lwcChart.timeScale().subscribeVisibleLogicalRangeChange(range => {
+        if (lwcSyncingRange || !range) return;
+        const curChart = getActiveChart();
+        if (!curChart || !lwcTotalBars) return;
+        const n = curChart.bars.length;
+        const span = Math.max(25, Math.min(n, Math.round(range.to - range.from)));
+        const rightEnd = Math.max(span, Math.min(n, Math.round(range.to) + 1));
+        viewBars = span;
+        viewEnd = rightEnd;
+        updateRangeBtns();
+        drawScoreHistChart(curChart);
+      });
+
+      // Auto-resize with container
+      if (lwcResizeObs) {
+        try { lwcResizeObs.disconnect(); } catch (e) {}
+      }
+      if (window.ResizeObserver) {
+        lwcResizeObs = new ResizeObserver(entries => {
+          if (!lwcChart || chartMode !== "lwc") return;
+          for (const entry of entries) {
+            const w = Math.floor(entry.contentRect.width);
+            const h = Math.floor(entry.contentRect.height);
+            if (w > 20 && h > 20) lwcChart.applyOptions({ width: w, height: h });
+          }
+        });
+        lwcResizeObs.observe(container);
+      }
+      return true;
+    }
+
     function setChartMode(mode) {
-      chartMode = mode === "mets" ? "mets" : "tv";
+      chartMode = mode === "tv" ? "tv" : "lwc";
       const isTv = chartMode === "tv";
       document.getElementById("tv-chart-wrap")?.classList.toggle("hidden", !isTv);
       document.getElementById("mets-chart-controls")?.classList.toggle("hidden", isTv);
@@ -2131,8 +2471,8 @@
       const hint = document.getElementById("cmode-hint");
       if (hint) {
         hint.textContent = isTv
-          ? "原生 TradingView 即時報價與畫線 · 如需查看 M.E.T.S. 買賣箭咀與止蝕防線，切換「🎯 M.E.T.S. 訊號 K 線」或點擊下方訊號行"
-          : "M.E.T.S. 8 年歷史 K 線：顯示 🟡抄底 · 🟦初步30%(−8%止蝕虛線) · 🚀BUY · ⚡雙重確認 · 🔴共振清倉 · 🛡️護盾";
+          ? "原生 TradingView 即時報價與畫線工具 · 如需查看 M.E.T.S. 買賣箭咀與止蝕防線，切換回「🎯 TradingView K 線 ＋ M.E.T.S. 訊號」"
+          : "TradingView 官方 Lightweight Charts 引擎 · 完整顯示 🟡抄底 · 🟦初步30%(−8%止蝕虛線) · 🚀BUY · ⚡雙重確認 · 🔴共振清倉 · 🛡️護盾";
       }
       document.querySelectorAll(".cmode-btn").forEach(btn => {
         const active = btn.dataset.cmode === chartMode;
@@ -2159,8 +2499,8 @@
       if (!keepPage && typeof activePage !== "undefined" && activePage !== "radar") setActivePage("radar");
       selectedSym = sym;
       renderWatchlist(true);
-      if (jumpBarIdx !== null && chartMode !== "mets") {
-        setChartMode("mets");
+      if (jumpBarIdx !== null && chartMode !== "lwc") {
+        setChartMode("lwc");
       } else if (chartMode === "tv") {
         renderTvChart(sym);
       }
@@ -2181,8 +2521,8 @@
       scoreHistHoverIdx = null;
       drawScoreHistChart(chart);
       updateRangeBtns();
-      updateHUD(chart, n - 1);
-      if (chartMode === "mets") drawKLine(chart);
+      updateHUD(chart, jumpBarIdx !== null ? jumpBarIdx : n - 1);
+      if (chartMode === "lwc") drawKLine(chart);
     }
 
     function getInfo(sym) {
@@ -2496,6 +2836,14 @@
     function drawKLine(chartArg) {
       const chart = chartArg || getActiveChart();
       if (!chart) return;
+      if (chartMode === "tv") return;
+      if (window.LightweightCharts && renderLwcChart(chart)) {
+        document.getElementById("lwc-container")?.classList.remove("hidden");
+        canvas.classList.add("hidden");
+        return;
+      }
+      document.getElementById("lwc-container")?.classList.add("hidden");
+      canvas.classList.remove("hidden");
       const bars = chart.bars;
       const n = bars.length;
       const count = Math.max(25, Math.min(viewBars, n));
