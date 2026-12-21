@@ -109,9 +109,10 @@
     <!-- 頂部導航（同 index.html 互相連結） -->
     <nav class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2 shadow-2xs text-xs">
       <div class="flex flex-wrap items-center gap-1.5">
-        <a href="index.html#today" class="px-3.5 py-1.5 rounded-lg border font-bold transition-colors hover:border-[var(--primary)]">🛡️ 多重優勢量化選股</a>
-        <a href="index.html#today" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">✅ 今日要做咩</a>
-        <a href="index.html#lookup" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">🔎 查股與 K 線</a>
+        <a href="index.html#deploy" class="px-3.5 py-1.5 rounded-lg border font-bold transition-colors hover:border-[var(--primary)]">🛡️ 多重優勢量化選股</a>
+        <a href="index.html#deploy" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">⚡ 今日部署</a>
+        <a href="index.html#today" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">📊 選股與訊號</a>
+        <a href="index.html#radar" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">🔎 完整查股</a>
         <a href="index.html#market" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">🌍 大市與宏觀</a>
         <a href="landing.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium">✨ 產品介紹</a>
         <span class="px-2.5 py-1 rounded-lg border border-[var(--primary)] bg-[var(--background)] font-bold" style="color:var(--primary)">📖 方法論</span>
@@ -123,11 +124,10 @@
     <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-2">
       <h1 class="text-xl sm:text-2xl font-bold tracking-tight">📖 方法論 — 多重優勢量化選股 M.E.T.S.</h1>
       <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-        右側順勢交易與主動風控框架：結合「初步建倉 30% → 右側趨勢確認 BUY 100% → 共振鎖利 → 主動護盾清倉」五步紀律，配搭三維量化評分與美港股宏觀監察。
-        本頁將實戰口訣、執行標準、股票池、8 年回測數字及所有已知偏差完整攤開。
+        右側順勢交易與主動風控框架：結合「30 秒每日決策指揮台 → 4 維加權大市模型與 FTD → 初步建倉 30% / 待突破 / 等回踩 → 主升買入 100% / 雙重確認 → 共振鎖利與主動護盾清倉」，配搭個股 4 維技術支持阻力、2R/3R/4R 最高買入價試算及雙網共振篩選。
       </p>
       <p class="text-xs font-mono text-[var(--muted-foreground)]" id="method-meta">
-        回測期 2018-12 至 2026-12（8 年）· 方法論 v2（2026-12-15 更新）· 載入最新數據日期中…
+        回測期 2018-12 至 2026-12（8 年）· 方法論 v3（2026-12-21 更新）· 載入最新數據日期中…
       </p>
       <p class="text-xs leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
         ⚠️ <strong>一句話總結：</strong>呢個系統用「回報換回撤」——8 年 627 隻等權組合回報約為 Buy &amp; Hold 四成（+114.3% 對 +282.6%），
@@ -135,32 +135,67 @@
       </p>
     </header>
 
+    <!-- 零、「今日部署」30 秒 5 大決策 ＋ 4 維加權 100 分大市模型與 FTD -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <h2 class="text-base font-bold tracking-tight">零、⚡ 30 秒每日決策與 4 維加權大市模型（含 Follow-Through Day）</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">2026-12-21 全新升級</span>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+        投資者每日打開首頁「<strong>今日部署</strong>」，30 秒內即可回答 5 大問題：① 今天進攻還是防守？② 應該持有多少倉位？③ 資金正在流向哪些行業？④ 哪些股票值得買入或提前部署？⑤ 哪些持倉需減持或止蝕？
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs leading-relaxed">
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">① 領先廣度（權重 35%）</div>
+          <p class="text-[var(--muted-foreground)]">市寬 50D/200D（15%）＋ 騰落線與 10 日升跌比（10%）＋ 本週 M.E.T.S. 淨買賣訊號（10%），最具前瞻性。</p>
+        </div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">② 趨勢與 FTD（權重 30%）</div>
+          <p class="text-[var(--muted-foreground)]">指數均線結構（20%）＋ <strong>O'Neil Follow-Through Day（10%）</strong>：回調 ≥3% 後反彈第 4–10 日放量急升（美股 ≥+1.25%、港股 ≥+1.5%）確認反攻。</p>
+        </div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">③ 風險與信用（權重 25%）</div>
+          <p class="text-[var(--muted-foreground)]">美股：HY 高收益債信用利差（10%）＋ VIX（10%）＋ CNN 情緒（5%）；港股：恒指公司官方 VHSI（15%）＋ 離岸人民幣（10%）。</p>
+        </div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">④ 宏觀背景（權重 10%）</div>
+          <p class="text-[var(--muted-foreground)]">美元指數 DXY（5%）＋ 10Y 美債息（5%），適度降權降噪，避免高息牛市環境誤判 Risk-Off。</p>
+        </div>
+      </div>
+      <div class="text-xs font-mono bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 flex flex-wrap gap-x-4 gap-y-1 text-[var(--muted-foreground)]">
+        <span><strong style="color:var(--success)">🟢 ≥66分 Risk-On</strong>：倉位上限 80%–100%</span>
+        <span><strong style="color:#ca8a04">🟡 52–65分 / FTD確認</strong>：倉位上限 50%–75%</span>
+        <span><strong style="color:#ea580c">🟠 38–51分 中性偏弱</strong>：倉位上限 25%–45%</span>
+        <span><strong style="color:var(--error)">🔴 &lt;38分 Risk-Off</strong>：倉位上限 0%–20%</span>
+      </div>
+    </section>
+
     <!-- 一、實戰五步執行口訣 -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <h2 class="text-base font-bold tracking-tight">一、🎯 實戰五步執行口訣（進場 → 加碼 → 鎖利 → 清倉）</h2>
-        <span class="text-xs text-[var(--muted-foreground)]">2026-12-15 最新實戰架構</span>
+        <span class="text-xs text-[var(--muted-foreground)]">M.E.T.S. 主升引擎實戰架構</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs leading-relaxed">
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
-          <div class="font-bold text-sm" style="color:#d97706">① 🟡 抄底</div>
-          <p class="text-[var(--muted-foreground)]">超賣反轉／底背離提示，列入觀察名單，未確認轉強前不重倉。</p>
+          <div class="font-bold text-sm" style="color:#d97706">① 🟡 抄底 / 🎯 待突破</div>
+          <p class="text-[var(--muted-foreground)]">超賣底背離列入觀察，或於「待突破」名單提前鎖定 VCP/EP/均線發散潛力股。</p>
         </div>
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
           <div class="font-bold text-sm" style="color:#2563eb">② 🟦 初步建倉 (30%)</div>
           <p class="text-[var(--muted-foreground)]">空倉啟動先入 <strong>30%</strong> 試倉（限個股，不含 ETF），嚴守圖上藍色虛線 <strong>−8% 止蝕</strong>；優先揀附帶 <strong>✨金叉</strong> 標的。</p>
         </div>
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
-          <div class="font-bold text-sm" style="color:var(--success)">③ 🚀 BUY (100%)</div>
-          <p class="text-[var(--muted-foreground)]">週線右側趨勢確認，加滿至 <strong>100%</strong>，改由圖上<strong>支撐線 ＋ 風險防線</strong>全程護航。</p>
+          <div class="font-bold text-sm" style="color:var(--success)">③ 🚀 主升 BUY (100%)</div>
+          <p class="text-[var(--muted-foreground)]">週線右側趨勢確認加滿至 <strong>100%</strong>，若後續放量突破買入日高位觸發 <strong>⚡雙重確認</strong>，或縮量回踩共振支持觸發 <strong>🧲等回踩</strong>。</p>
         </div>
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
           <div class="font-bold text-sm" style="color:#16a34a">④ 💚 共振清倉</div>
           <p class="text-[var(--muted-foreground)]">高位轉弱或大市 Risk-Off 時，<strong>先減半 50% 鎖定利潤</strong>（強勢 S 級龍頭可少減或不減）。</p>
         </div>
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
-          <div class="font-bold text-sm" style="color:var(--error)">⑤ 📤 EXIT 主動護盾</div>
-          <p class="text-[var(--muted-foreground)]">無論尚餘幾多倉位，觸發主動離場防線即 <strong>100% 全部清倉</strong>，嚴守本金安全。</p>
+          <div class="font-bold text-sm" style="color:var(--error)">⑤ 📤 主動護盾離場</div>
+          <p class="text-[var(--muted-foreground)]">無論尚餘幾多倉位，觸發趨勢防線即 <strong>100% 全部清倉</strong>，嚴守本金安全。</p>
         </div>
       </div>
       <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
@@ -172,42 +207,62 @@
 
     <!-- 二、訊號層級與運作原則 -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
-      <h2 class="text-base font-bold tracking-tight">二、訊號層級與運作原則</h2>
+      <h2 class="text-base font-bold tracking-tight">二、訊號層級、待突破與等回踩規則</h2>
       <div class="overflow-x-auto">
         <table class="m-table w-full text-sm text-left border-collapse">
           <thead>
             <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
               <th class="py-2 pr-2">訊號類型</th>
-              <th class="py-2 px-2">定位與作用</th>
-              <th class="py-2 pl-2">風控與備註</th>
+              <th class="py-2 px-2">定位與篩選條件</th>
+              <th class="py-2 pl-2">風控與實戰備註</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--border)]">
             <tr>
-              <td class="py-2 pr-2 font-semibold m-cell-name" style="color:#2563eb" data-label="訊號類型">🟦 初步建倉 (30%)</td>
-              <td class="py-2 px-2" data-label="定位與作用">獨立試倉訊號（限個股、排除 ETF）：捕捉空倉股剛轉入短線多頭啟動並配合量能確認的早期升勢</td>
-              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與備註">圖上藍色虛線標示 <strong>−8% 止蝕參考</strong>；未止蝕或未升級 BUY 前不重複觸發；排行榜自動置頂同時具備 <strong>✨金叉</strong> 個股</td>
+              <td class="py-2 pr-2 font-semibold m-cell-name" style="color:#d97706" data-label="訊號類型">🎯 待突破 (Pre-Breakout)</td>
+              <td class="py-2 px-2" data-label="定位與篩選條件">正式買入前提前部署：站上 200MA、評分 ≥60、60日 RS > 0、距最近阻力 ≤3%（具備 <strong>VCP 縮波 ≤5%</strong> / <strong>EP 放量跳空</strong> / <strong>9·21·50 EMA 收斂剛發散</strong> 放寬至 ≤4.5%）、下方有技術支持、無派貨/破位警報且非回踩分類</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與實戰備註">避免正式突破當日已急升 5%–10% 先追高；配合 2R/3R/4R 最高買入價試算精準掛單</td>
             </tr>
             <tr>
-              <td class="py-2 pr-2 font-semibold m-cell-name" style="color:var(--success)" data-label="訊號類型">🚀 BUY (100%)</td>
-              <td class="py-2 px-2" data-label="定位與作用">主策略核心買點：中期多頭格局＋週線趨勢突破確認，次交易日開盤執行全倉</td>
-              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與備註">週中只顯示「🟡 就快突破 / 待確認」，必須等週五收市確認，零重繪、零前瞻</td>
+              <td class="py-2 pr-2 font-semibold m-cell-name" style="color:#0891b2" data-label="訊號類型">🧲 等回踩 (Pullback)</td>
+              <td class="py-2 px-2" data-label="定位與篩選條件">二次上車機會：已確認主升買入／持倉中、下方支持區至少 <strong>2 種不同技術因素重疊</strong>、現價距支持區上沿 ≤2%、5 日均量 &lt; 20 日均量（縮量回調）、未觸發破位警報</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與實戰備註">適合錯過第一買點或欲加倉者，以共振支持區下沿或趨勢防線為防守</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name" style="color:#2563eb" data-label="訊號類型">🟦 初步建倉 (30%)</td>
+              <td class="py-2 px-2" data-label="定位與篩選條件">獨立試倉訊號（限個股、排除 ETF）：捕捉空倉股剛轉入短線多頭啟動並配合量能確認的早期升勢</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與實戰備註">圖上藍色虛線標示 <strong>−8% 止蝕參考</strong>；未止蝕或未升級主升 BUY 前不重複觸發；優先揀附帶 <strong>✨金叉</strong> 個股</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-2 font-semibold m-cell-name" style="color:var(--success)" data-label="訊號類型">🚀 主升 BUY (100%) / ⚡ 雙重確認</td>
+              <td class="py-2 px-2" data-label="定位與篩選條件">主策略核心買點（週線右側趨勢確認，次交易日開盤執行全倉）；持倉中若出現單日成交 ≥1.5× 10日均量且收盤突破買入日高位，觸發 <strong>⚡ 雙重確認</strong></td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與實戰備註">零重繪、零前瞻；雙重確認專捉橫盤整理後真正起動主升浪的強勢股</td>
             </tr>
             <tr>
               <td class="py-2 pr-2 font-semibold m-cell-name" style="color:#ea580c" data-label="訊號類型">🚨 派貨警號 / 💚 共振清倉</td>
-              <td class="py-2 px-2" data-label="定位與作用">持倉期間的動態減倉鎖利提醒（異常放量轉弱或六指標共振轉空）</td>
-              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與備註">實戰建議減半（50%）鎖定利潤，餘倉繼續交由主動護盾保護，不改動原版 BUY/EXIT 狀態機</td>
+              <td class="py-2 px-2" data-label="定位與篩選條件">持倉期間的動態減倉鎖利提醒（異常放量轉弱或六指標共振轉空）</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與實戰備註">實戰建議減半（50%）鎖定利潤，餘倉繼續交由主動護盾保護</td>
             </tr>
             <tr>
-              <td class="py-2 pr-2 font-semibold m-cell-name" style="color:var(--error)" data-label="訊號類型">📤 EXIT 主動護盾</td>
-              <td class="py-2 px-2" data-label="定位與作用">雙層硬離場防線：週線中期結構支撐跌穿（慢、穩）＋ 日線極端波動風險防線（快、狠）</td>
-              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與備註">任何一層觸發即於下一交易日開盤 100% 清倉，自動切換至空倉防禦狀態</td>
+              <td class="py-2 pr-2 font-semibold m-cell-name" style="color:var(--error)" data-label="訊號類型">📤 主動護盾離場 (EXIT)</td>
+              <td class="py-2 px-2" data-label="定位與篩選條件">雙層硬離場防線：週線中期結構支撐跌穿（慢、穩）＋ 日線極端波動風險防線（快、狠）</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]" data-label="風控與實戰備註">任何一層觸發即於下一交易日開盤 100% 清倉，自動切換至空倉防禦狀態</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs leading-relaxed">
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">📐 個股 4 維技術支持／阻力 ＋ TradingView 圖表</div>
+          <p class="text-[var(--muted-foreground)]">融合 <strong>20/50/100/200MA 均線</strong>、<strong>近 120 日未補裂口</strong>、<strong>成交密集區（Volume Profile HVN）</strong>及 <strong>前頂底（Swing High/Low）</strong>，於 ±2.5% 內聚類計算重疊因素數（★共振），並直接標示於 <strong>TradingView Lightweight Charts</strong> 互動 K 線圖上（支援一鍵切換原生 TradingView 畫線）。</p>
+        </div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">🧮 2R / 3R / 4R 最高買入價試算 ＋ 🌟 雙網共振</div>
+          <p class="text-[var(--muted-foreground)]">依目標阻力價 <code>T</code> 與止蝕防守價 <code>S</code>，反推達成 <code>kR</code> 盈虧比的最高買價 <code>(T + k·S) / (1 + k)</code>，一眼分辨現價是否值得出手或需候回踩；同時每日與 <code>hk-us-screener</code> 交叉比對，兩網同時命中即標註 <strong>🌟 雙網共振</strong>。</p>
+        </div>
+      </div>
       <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
-        🔒 為保護策略有效性，公開頁面只披露規則層級、執行時點與風控邏輯，不公開底層均線週期、量能倍數與具體參數公式。
+        🔒 為保護策略有效性，公開頁面只披露規則層級、執行時點與風控邏輯，不公開底層護盾參數與具體公式。
       </p>
     </section>
 
@@ -252,10 +307,10 @@
       <ul class="text-sm leading-relaxed space-y-1.5 list-disc pl-5 text-[var(--muted-foreground)]">
         <li><strong class="text-[var(--foreground)]">成交價與滑點：</strong>一律採下一交易日開盤價成交，雙邊滑點 0.20%（買/賣各 0.10%），零重繪。</li>
         <li><strong class="text-[var(--foreground)]">唔計項目：</strong>回測唔計佣金、稅費、再平衡成本，現金部分假設 0% 利息（保守假設）。</li>
-        <li><strong class="text-[var(--foreground)]">每日精選電郵（週二至週六 06:30 HKT）：</strong>開頭分港／美列出最新買入、初步建倉、賣出及就快突破家數，並以「綜合評分 ＋ 異動資金流 ＋ 買點緊貼度 ＋ 近 7 日催化劑新聞」精選：
+        <li><strong class="text-[var(--foreground)]">每日精選電郵（週二至週六 06:30 HKT）：</strong>開頭分港／美列出最新買入、初步建倉、賣出及待突破家數，並以「綜合評分 ＋ 異動資金流 ＋ 買點緊貼度 ＋ 近 7 日催化劑新聞」精選：
           <span class="text-[var(--foreground)] font-medium">已出買訊（港 4 ＋ 美 4）</span>、
           <span class="text-[var(--foreground)] font-medium">初步建倉 30%（港 3 ＋ 美 3，✨金叉優先）</span> 及
-          <span class="text-[var(--foreground)] font-medium">就快突破（港 3 ＋ 美 3）</span>，並嚴格剔除已大幅拉升追高之標的。</li>
+          <span class="text-[var(--foreground)] font-medium">待突破（港 3 ＋ 美 3）</span>，並嚴格剔除已大幅拉升追高之標的。</li>
       </ul>
     </section>
 
@@ -290,7 +345,7 @@
       </p>
     </section>
 
-    <!-- 六、8 年回測數字（原版 V15.1 ＋ 最新 2026-12 NDX 實戰方案對比） -->
+    <!-- 六、8 年回測數字（原版主升策略 ＋ 最新 2026-12 NDX 實戰方案對比） -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
       <h2 class="text-base font-bold tracking-tight">六、8 年歷史回測數字（經獨立核實）</h2>
 
@@ -306,11 +361,11 @@
                 <th class="py-2 px-2 text-right">交易筆數</th>
                 <th class="py-2 px-2 text-right">勝率</th>
                 <th class="py-2 px-2 text-right">PF</th>
-                <th class="py-2 px-2 text-right">V15 回報</th>
+                <th class="py-2 px-2 text-right">主升回報</th>
                 <th class="py-2 px-2 text-right">B&amp;H 回報</th>
-                <th class="py-2 px-2 text-right">V15 最大回撤</th>
+                <th class="py-2 px-2 text-right">主升最大回撤</th>
                 <th class="py-2 px-2 text-right">B&amp;H 最大回撤</th>
-                <th class="py-2 pl-2 text-right">Sharpe（V15 / B&amp;H）</th>
+                <th class="py-2 pl-2 text-right">Sharpe（主升 / B&amp;H）</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border)]">
@@ -320,9 +375,9 @@
                 <td class="py-2 px-2 text-right" data-label="交易筆數">6,528</td>
                 <td class="py-2 px-2 text-right" data-label="勝率">44.0%</td>
                 <td class="py-2 px-2 text-right" data-label="PF">2.74</td>
-                <td class="py-2 px-2 text-right" data-label="V15 回報">+114.3%</td>
+                <td class="py-2 px-2 text-right" data-label="主升回報">+114.3%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+282.6%</td>
-                <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−14.2%</td>
+                <td class="py-2 px-2 text-right" data-label="主升最大回撤">−14.2%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−36.2%</td>
                 <td class="py-2 pl-2 text-right" data-label="Sharpe">1.07 / 1.00</td>
               </tr>
@@ -332,9 +387,9 @@
                 <td class="py-2 px-2 text-right" data-label="交易筆數">5,296</td>
                 <td class="py-2 px-2 text-right" data-label="勝率">45.2%</td>
                 <td class="py-2 px-2 text-right" data-label="PF">2.89</td>
-                <td class="py-2 px-2 text-right" data-label="V15 回報">+116.4%</td>
+                <td class="py-2 px-2 text-right" data-label="主升回報">+116.4%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+286.9%</td>
-                <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−14.7%</td>
+                <td class="py-2 px-2 text-right" data-label="主升最大回撤">−14.7%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−38.4%</td>
                 <td class="py-2 pl-2 text-right" data-label="Sharpe">1.02 / 0.94</td>
               </tr>
@@ -344,9 +399,9 @@
                 <td class="py-2 px-2 text-right" data-label="交易筆數">969</td>
                 <td class="py-2 px-2 text-right" data-label="勝率">50.2%</td>
                 <td class="py-2 px-2 text-right" data-label="PF">4.82</td>
-                <td class="py-2 px-2 text-right" data-label="V15 回報">+280.7%</td>
+                <td class="py-2 px-2 text-right" data-label="主升回報">+280.7%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+620.8%</td>
-                <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−22.7%</td>
+                <td class="py-2 px-2 text-right" data-label="主升最大回撤">−22.7%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−30.7%</td>
                 <td class="py-2 pl-2 text-right" data-label="Sharpe">1.28 / 1.17</td>
               </tr>
@@ -356,9 +411,9 @@
                 <td class="py-2 px-2 text-right" data-label="交易筆數">326</td>
                 <td class="py-2 px-2 text-right" data-label="勝率">50.0%</td>
                 <td class="py-2 px-2 text-right" data-label="PF">3.09</td>
-                <td class="py-2 px-2 text-right" data-label="V15 回報">+117.7%</td>
+                <td class="py-2 px-2 text-right" data-label="主升回報">+117.7%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+261.8%</td>
-                <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−14.0%</td>
+                <td class="py-2 px-2 text-right" data-label="主升最大回撤">−14.0%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−33.4%</td>
                 <td class="py-2 pl-2 text-right" data-label="Sharpe">1.04 / 0.95</td>
               </tr>
@@ -368,9 +423,9 @@
                 <td class="py-2 px-2 text-right" data-label="交易筆數">269</td>
                 <td class="py-2 px-2 text-right" data-label="勝率">49.1%</td>
                 <td class="py-2 px-2 text-right" data-label="PF">4.83</td>
-                <td class="py-2 px-2 text-right" data-label="V15 回報">+472.5%</td>
+                <td class="py-2 px-2 text-right" data-label="主升回報">+472.5%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+1113.9%</td>
-                <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−36.9%</td>
+                <td class="py-2 px-2 text-right" data-label="主升最大回撤">−36.9%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−44.6%</td>
                 <td class="py-2 pl-2 text-right" data-label="Sharpe">0.93 / 0.97</td>
               </tr>
@@ -380,9 +435,9 @@
                 <td class="py-2 px-2 text-right" data-label="交易筆數">843</td>
                 <td class="py-2 px-2 text-right" data-label="勝率">32.0%</td>
                 <td class="py-2 px-2 text-right" data-label="PF">1.75</td>
-                <td class="py-2 px-2 text-right" data-label="V15 回報">+42.2%</td>
+                <td class="py-2 px-2 text-right" data-label="主升回報">+42.2%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+116.3%</td>
-                <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−26.6%</td>
+                <td class="py-2 px-2 text-right" data-label="主升最大回撤">−26.6%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−37.7%</td>
                 <td class="py-2 pl-2 text-right" data-label="Sharpe">0.41 / 0.54</td>
               </tr>
@@ -392,9 +447,9 @@
                 <td class="py-2 px-2 text-right" data-label="交易筆數">203</td>
                 <td class="py-2 px-2 text-right" data-label="勝率">51.2%</td>
                 <td class="py-2 px-2 text-right" data-label="PF">3.58</td>
-                <td class="py-2 px-2 text-right" data-label="V15 回報">+101.3%</td>
+                <td class="py-2 px-2 text-right" data-label="主升回報">+101.3%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+157.5%</td>
-                <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−13.2%</td>
+                <td class="py-2 px-2 text-right" data-label="主升最大回撤">−13.2%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−29.0%</td>
                 <td class="py-2 pl-2 text-right" data-label="Sharpe">0.94 / 0.77</td>
               </tr>
@@ -404,9 +459,9 @@
                 <td class="py-2 px-2 text-right" data-label="交易筆數">115</td>
                 <td class="py-2 px-2 text-right" data-label="勝率">55.7%</td>
                 <td class="py-2 px-2 text-right" data-label="PF">8.84</td>
-                <td class="py-2 px-2 text-right" data-label="V15 回報">+515.0%</td>
+                <td class="py-2 px-2 text-right" data-label="主升回報">+515.0%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 回報">+966.2%</td>
-                <td class="py-2 px-2 text-right" data-label="V15 最大回撤">−24.3%</td>
+                <td class="py-2 px-2 text-right" data-label="主升最大回撤">−24.3%</td>
                 <td class="py-2 px-2 text-right" data-label="B&amp;H 最大回撤">−34.4%</td>
                 <td class="py-2 pl-2 text-right" data-label="Sharpe">1.44 / 1.30</td>
               </tr>
@@ -460,7 +515,7 @@
                 <td class="py-2 pl-2 text-right" data-label="盈虧比 / PF">1.70x / 1.58</td>
               </tr>
               <tr>
-                <td class="py-2 pr-2 m-cell-name font-sans" data-label="實戰執行模式">對照：原版 V15.1（只 BUY100% + 護盾）</td>
+                <td class="py-2 pr-2 m-cell-name font-sans" data-label="實戰執行模式">對照：原版主升策略（只 BUY100% + 護盾）</td>
                 <td class="py-2 px-2 text-right" data-label="8 年回報">+153.7% (+1.03%)</td>
                 <td class="py-2 px-2 text-right" data-label="個股中位數">+47.8%</td>
                 <td class="py-2 px-2 text-right" data-label="組合 MDD">−13.3%</td>
@@ -486,7 +541,7 @@
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
       <h2 class="text-base font-bold tracking-tight">七、誠實披露：呢個系統有咩限制</h2>
       <ul class="text-sm leading-relaxed space-y-2 list-disc pl-5 text-[var(--muted-foreground)]">
-        <li><strong class="text-[var(--foreground)]">−14.2% 係 627 隻組合數字，唔係單隻股回撤。</strong>單隻股用 V15 嘅回撤中位數係 −44.9%（恒指組 −60.0%），27.4% 個股用 V15 回撤仲大過 Buy &amp; Hold。散戶建議分散至最少 10–20 隻先能接近組合風控效果。</li>
+        <li><strong class="text-[var(--foreground)]">−14.2% 係 627 隻組合數字，唔係單隻股回撤。</strong>單隻股用 主升 嘅回撤中位數係 −44.9%（恒指組 −60.0%），27.4% 個股用 主升 回撤仲大過 Buy &amp; Hold。散戶建議分散至最少 10–20 隻先能接近組合風控效果。</li>
         <li><strong class="text-[var(--foreground)]">生存偏差。</strong>回測股票池係今日成份股（不含已除牌、被收購或跌出指數嘅公司），方向上會令回測數字偏樂觀。</li>
         <li><strong class="text-[var(--foreground)]">回測期以美股牛市為主。</strong>2018–2026 年熊市樣本主要得 2020 年初同 2022 年兩段。</li>
         <li><strong class="text-[var(--foreground)]">唔適合邊啲人：</strong>極短線當沖客、資金過細無法分散、或期望保證跑贏大市嘅投資者。</li>
