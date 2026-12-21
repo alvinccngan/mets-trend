@@ -8059,7 +8059,11 @@
       const br = MACRO_MONITOR?.bottom_radar || {};
       const stocks = (SUMMARY?.stocks || []).filter(s => !s.is_etf);
       const upd = document.getElementById("cmd-updated-at");
-      if (upd) upd.textContent = SUMMARY?.meta?.market_date ? `數據截至 ${SUMMARY.meta.market_date}` : "";
+      if (upd) {
+        const usDt = stocks.find(s => s.mkt === "US")?.date || SUMMARY?.meta?.market_date || "";
+        const hkDt = stocks.find(s => s.mkt === "HK")?.date || "";
+        upd.textContent = (hkDt && hkDt !== usDt) ? `美股截至 ${usDt} · 港股截至 ${hkDt}` : (usDt ? `數據截至 ${usDt}` : "");
+      }
 
       const us100 = reg.us_score_100;
       const hk100 = reg.hk_score_100;
