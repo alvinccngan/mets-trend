@@ -303,7 +303,7 @@
           </div>
           <!-- Primary Group Tabs -->
           <div class="flex flex-wrap items-center gap-4 border-b border-[var(--border)] text-xs font-bold" id="dep-grp-tabs">
-            <button type="button" data-depgrp="v15" class="dep-grp-btn pb-2 cursor-pointer text-[var(--foreground)] border-b-2 border-[var(--primary)]">V15 策略訊號</button>
+            <button type="button" data-depgrp="v15" class="dep-grp-btn pb-2 cursor-pointer text-[var(--foreground)] border-b-2 border-[var(--primary)]">主升策略訊號</button>
             <button type="button" data-depgrp="short" class="dep-grp-btn pb-2 cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">短線入場部署</button>
             <button type="button" data-depgrp="risk" class="dep-grp-btn pb-2 cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">破位風險</button>
           </div>
@@ -319,7 +319,7 @@
                   <th class="py-2 px-2 text-right font-semibold">收市</th>
                   <th class="py-2 px-2 text-right font-semibold">評分</th>
                   <th class="py-2 px-2 text-right font-semibold">短線支持</th>
-                  <th class="py-2 pl-2 text-right font-semibold">V15 防線</th>
+                  <th class="py-2 pl-2 text-right font-semibold">趨勢防線</th>
                 </tr>
               </thead>
               <tbody id="dep-tbl-body" class="divide-y divide-[var(--border)]/60"></tbody>
@@ -667,10 +667,10 @@
             <strong class="text-[var(--foreground)]">① 廣度確認趨勢（市寬 + AD Line）：</strong>當標普/納指創高且 <span class="font-mono">&gt;50MA 市寬 &gt; 60%</span>、AD Line 同步走高，代表升勢健康全面；若指數走高但 AD Line 下滑（背離），需收緊止蝕防回調。
           </div>
           <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5">
-            <strong class="text-[var(--foreground)]">② 波動與風險控制（VIX + ADR）：</strong>VIX 低於 20 且 10 日 ADR &gt; 1.0 屬順風環境；若 VIX 衝破 25–30 同時市寬急插 &lt;25%，應嚴守 V15 急跌護盾減倉避險。
+            <strong class="text-[var(--foreground)]">② 波動與風險控制（VIX + ADR）：</strong>VIX 低於 20 且 10 日 ADR &gt; 1.0 屬順風環境；若 VIX 衝破 25–30 同時市寬急插 &lt;25%，應嚴守 主動急跌護盾減倉避險。
           </div>
           <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5">
-            <strong class="text-[var(--foreground)]">③ 情緒極端找拐點（CNN + AAII）：</strong>CNN 跌至 &lt;25（極度恐懼）配搭 AAII 看空 &gt;45% 往往對應階段性底部，可重點盯緊右側 V15 新買點與評分回升的領漲股。
+            <strong class="text-[var(--foreground)]">③ 情緒極端找拐點（CNN + AAII）：</strong>CNN 跌至 &lt;25（極度恐懼）配搭 AAII 看空 &gt;45% 往往對應階段性底部，可重點盯緊右側 主升新買點與評分回升的領漲股。
           </div>
         </div>
       </div>
@@ -1176,7 +1176,7 @@
       <div id="lp-upcoming" class="space-y-3">
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3.5 py-2.5 text-xs leading-relaxed">
           <p class="font-semibold">⏳ 即將開始：2026-12-14（星期一）開盤</p>
-          <p class="text-[var(--muted-foreground)] mt-0.5">入選名單喺 2026-12-11（星期五）收市後確認：以當日 summary.json 計，score_total 最高頭 5 隻（限 V15_NEW_BUY / V15_HOLD），每隻 20% 等權，星期一開盤市價買入（唔係原本 buy_d 嗰個價），NAV 由 100 起。</p>
+          <p class="text-[var(--muted-foreground)] mt-0.5">入選名單喺 2026-12-11（星期五）收市後確認：以當日 summary.json 計，score_total 最高頭 5 隻（限新買入 / 持有中），每隻 20% 等權，星期一開盤市價買入（唔係原本 buy_d 嗰個價），NAV 由 100 起。</p>
         </div>
         <div>
           <h3 class="text-sm font-semibold mb-1.5">👀 預覽：今日頭 5 隻（唔係持倉）</h3>
@@ -1371,7 +1371,7 @@
 
       <!-- 回測口徑披露（2026-12-10 修正：等權組合數字＋單隻中位數＋生存偏差） -->
       <div class="text-[11px] leading-relaxed text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 space-y-1">
-        <p>⚠️ 「627 隻等權組合最大回撤 -14.2%」係等權組合數字：單隻股回撤中位數 -44.9%，約 27% 股票用 V15 回撤仲大過 Buy &amp; Hold；要持有晒成個組合兼每日再平衡先攞到呢個數。</p>
+        <p>⚠️ 「627 隻等權組合最大回撤 -14.2%」係等權組合數字：單隻股回撤中位數 -44.9%，約 27% 股票用主升策略回撤仲大過 Buy &amp; Hold；要持有晒成個組合兼每日再平衡先攞到呢個數。</p>
         <p>股票池為今日成份股（有生存偏差）；掃描範圍 2,958 隻中，2,300+ 隻細盤股未經回測。</p>
       </div>
 
@@ -1423,7 +1423,7 @@
                 <td class="py-1.5 pl-1.5 text-right">1.70x / 1.58</td>
               </tr>
               <tr class="text-[var(--muted-foreground)]">
-                <td class="py-1.5 pr-2 font-sans">對照：原版 V15.1（只 BUY100% + 護盾）</td>
+                <td class="py-1.5 pr-2 font-sans">對照：原版主升策略（只 BUY100% + 護盾）</td>
                 <td class="py-1.5 px-1.5 text-right">+153.7% (+1.03%)</td>
                 <td class="py-1.5 px-1.5 text-right">+47.8%</td>
                 <td class="py-1.5 px-1.5 text-right">−13.3%</td>
@@ -1495,12 +1495,12 @@
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-1.5 pr-2">ETF 標的</th>
                 <th class="py-1.5 px-2">類別</th>
-                <th class="py-1.5 px-2 text-right">V15 8年回報</th>
+                <th class="py-1.5 px-2 text-right">主升 8年回報</th>
                 <th class="py-1.5 px-2 text-right">B&amp;H 回報</th>
-                <th class="py-1.5 px-2 text-right">V15 最大回撤</th>
+                <th class="py-1.5 px-2 text-right">主升最大回撤</th>
                 <th class="py-1.5 px-2 text-right">B&amp;H 最大回撤</th>
                 <th class="py-1.5 px-2 text-right">少跌幅度</th>
-                <th class="py-1.5 px-2 text-right">Sharpe (V15/B&amp;H)</th>
+                <th class="py-1.5 px-2 text-right">Sharpe (主升/B&amp;H)</th>
                 <th class="py-1.5 px-2 text-right">筆數 / 勝率 / PF</th>
                 <th class="py-1.5 pl-2 text-right">區間</th>
               </tr>
@@ -1521,12 +1521,12 @@
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-1.5 pr-2">標的</th>
-                <th class="py-1.5 px-2 text-right">V15 8年回報</th>
+                <th class="py-1.5 px-2 text-right">主升 8年回報</th>
                 <th class="py-1.5 px-2 text-right">B&amp;H 回報</th>
-                <th class="py-1.5 px-2 text-right">V15 最大回撤</th>
+                <th class="py-1.5 px-2 text-right">主升最大回撤</th>
                 <th class="py-1.5 px-2 text-right">B&amp;H 最大回撤</th>
                 <th class="py-1.5 px-2 text-right">少跌幅度</th>
-                <th class="py-1.5 px-2 text-right">Sharpe (V15/B&amp;H)</th>
+                <th class="py-1.5 px-2 text-right">Sharpe (主升/B&amp;H)</th>
                 <th class="py-1.5 px-2 text-right">筆數 / 勝率</th>
                 <th class="py-1.5 pl-2 text-right">區間 / 持倉</th>
               </tr>
@@ -1582,7 +1582,7 @@
               <th class="py-2 px-2 text-center">動 / 資 / 基</th>
               <th class="py-2 px-2">基本面摘要（營收 / 利潤率 / 估值 / ROE）</th>
               <th class="py-2 px-2 text-right">收市價</th>
-              <th class="py-2 px-2">V15.1 主動狀態</th>
+              <th class="py-2 px-2">主升趨勢狀態</th>
               <th class="py-2 px-2 text-right">關鍵阻力 / 支撐</th>
               <th class="py-2 px-2 text-right">動態風險防線</th>
               <th class="py-2 px-2 text-right">勝率</th>
@@ -1948,7 +1948,7 @@
                 <th class="py-1.5 px-2 text-right">年初以來 (YTD)</th>
                 <th class="py-1.5 px-2 text-right">1M佔規模%</th>
                 <th class="py-1.5 px-2">資金流向趨勢</th>
-                <th class="py-1.5 pl-2">V15.1 狀態</th>
+                <th class="py-1.5 pl-2">主升狀態</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border)] font-mono tabular-nums">
@@ -2028,12 +2028,12 @@
         { cat: "ALL",          label: "📊 當前專區總標的",   val: list.length,        sub: "全數支援近 8 年 K 線", col: "--primary" },
         { cat: "RES_DIP",      label: "🟡 抄底訊號",         val: dipCnt,             sub: "超賣反轉 / 底背離",    col: "--warning" },
         { cat: "V15_SCOUT",    label: "🟦 初步建倉 (30%)",   val: scoutCnt,           sub: "空倉啟動 · 止蝕 −8%",  col: "--primary" },
-        { cat: "V15_NEW_BUY",  label: "🚀 V15 近10日新買點", val: cnt("V15_NEW_BUY"), sub: "右側趨勢確認 100%",    col: "--success" },
-        { cat: "V15_HOLD",     label: "🟢 V15 主升持倉中",   val: cnt("V15_HOLD"),    sub: "主升結構抱倉護航",     col: "--chart-1" },
+        { cat: "V15_NEW_BUY",  label: "🚀 近10日主升新買點", val: cnt("V15_NEW_BUY"), sub: "右側趨勢確認 100%",    col: "--success" },
+        { cat: "V15_HOLD",     label: "🟢 主升持倉中",   val: cnt("V15_HOLD"),    sub: "主升結構抱倉護航",     col: "--chart-1" },
         { cat: "V15_DIST",     label: "🚨 短線派貨警號",     val: distCnt,            sub: "異常放量減倉提醒",     col: "--chart-3" },
         { cat: "RES_CLEAR",    label: "💚 共振清倉",         val: clearCnt,           sub: "六指標共振轉空清倉",   col: "--success" },
         { cat: "V15_WAIT",     label: "🟡 強勢觀察待突破",   val: cnt("V15_WAIT"),    sub: "多頭格局候突破",       col: "--warning" },
-        { cat: "V15_NEW_EXIT", label: "📤 V15 近10日新離場", val: cnt("V15_NEW_EXIT"),sub: "趨勢轉弱 / 觸發護盾",  col: "--error" },
+        { cat: "V15_NEW_EXIT", label: "📤 近10日護盾新離場", val: cnt("V15_NEW_EXIT"),sub: "趨勢轉弱 / 觸發護盾",  col: "--error" },
         { cat: "V15_BEAR",     label: "🔴 弱勢空倉避險",     val: cnt("V15_BEAR"),    sub: "弱勢結構空倉保護",     col: "--muted-foreground" },
       ];
       document.getElementById("signal-kpi-strip").innerHTML = kpis.map(k => `
@@ -2901,14 +2901,14 @@
       }
 
       const stEl = document.getElementById("st-status");
-      stEl.textContent = info.v15_status;
+      stEl.textContent = String(info.v15_status || "").replace(/V15(\.1)?\s*/g, "主升");
       stEl.style.color = `var(${info.v15_dist_alert ? '--chart-3' : v15CatColor(info.v15_cat)})`;
 
       const d0 = chart.bars[0]?.[0] || "";
       const d1 = chart.bars[chart.bars.length - 1]?.[0] || "";
       const yrsLbl = chart.bars.length >= 1600 ? "8年K線" : "5年K線";
       document.getElementById("st-sub").textContent =
-        `${yrsLbl} (${d0} ~ ${d1}, ${chart.bars.length}日) · V15: ${info.v15_5y_n}筆 / 勝率 ${info.v15_5y_wr}% · 60日RS ${info.rs60 >= 0 ? '+' : ''}${info.rs60}% · RSI ${info.rsi}`;
+        `${yrsLbl} (${d0} ~ ${d1}, ${chart.bars.length}日) · 主升: ${info.v15_5y_n}筆 / 勝率 ${info.v15_5y_wr}% · 60日RS ${info.rs60 >= 0 ? '+' : ''}${info.rs60}% · RSI ${info.rsi}`;
 
       const urls = extUrls(info.symbol);
       document.getElementById("ext-links").innerHTML = `
@@ -2941,8 +2941,8 @@
       const exitCol = info.v15_in_pos ? "--success" : (info.v15_exit_pct != null ? (info.v15_exit_pct >= 0 ? "--chart-1" : "--error") : "--muted-foreground");
 
       const items = [
-        { k: "📅 V15 買入時間", v: buyV, sub: buyS, col: buyCol, jump: buyJump },
-        { k: "📤 V15 出場時間", v: exitV, sub: exitS, col: exitCol, jump: lastE ? lastE.i : null },
+        { k: "📅 主升買入時間", v: buyV, sub: buyS, col: buyCol, jump: buyJump },
+        { k: "📤 護盾出場時間", v: exitV, sub: exitS, col: exitCol, jump: lastE ? lastE.i : null },
         { k: "🧭 長期趨勢線", v: fmtNum(info.sma200), sub: info.v15_above200 ? "🟢 多頭區" : "🔴 弱勢區", col: info.v15_above200 ? "--success" : "--error", jump: null },
         { k: "🟠 關鍵阻力/買點", v: fmtNum(info.v15_res3), sub: info.v15_dist_res != null ? `距頂 ${info.v15_dist_res >= 0 ? '+' : ''}${info.v15_dist_res}%` : "關鍵阻力", col: "--warning", jump: null },
         { k: "🟢 結構支撐",   v: fmtNum(info.v15_sup16), sub: info.v15_dist_sup != null ? `緩衝 +${info.v15_dist_sup}%` : "結構支撐位", col: "--chart-2", jump: null },
@@ -3183,10 +3183,10 @@
         ["5. 均線齊升濾網", Boolean(info.res_ma_up), info.res_ma_up ? "🟢 均線齊升 ✅" : "未齊升"],
         ["6. 中長線空頭濾網", !info.res_ma_dn, info.res_ma_dn ? "🔴 均線齊跌 ⚠️" : "未齊跌", info.res_ma_dn ? "--error" : null],
         ["7. 近 8 年共振總信號數", true, `${info.res_sig_count || 0} 筆（點擊右側表格定位）`],
-        ["8. V15.1 主動護盾狀態", info.v15_in_pos && !info.v15_dist_alert, info.v15_status, info.v15_dist_alert ? "--chart-3" : null],
+        ["8. M.E.T.S. 主動護盾狀態", info.v15_in_pos && !info.v15_dist_alert, String(info.v15_status || "").replace(/V15(\.1)?\s*/g, "主升"), info.v15_dist_alert ? "--chart-3" : null],
       ];
       const checks = engine === "res" ? resChecks : [
-        ["1. 目前狀態", info.v15_in_pos && !info.v15_dist_alert, info.v15_status, info.v15_dist_alert ? "--chart-3" : null],
+        ["1. 目前狀態", info.v15_in_pos && !info.v15_dist_alert, String(info.v15_status || "").replace(/V15(\.1)?\s*/g, "主升"), info.v15_dist_alert ? "--chart-3" : null],
         ["2. 派貨警號", !info.v15_dist_alert && info.v15_in_pos, distRowTxt, info.v15_dist_alert ? "--chart-3" : null],
         ["3. 長期趨勢（200 日線）", info.v15_above200, info.v15_above200 ? `🟢 多頭區` : `🔴 弱勢區`],
         ["4. 突破位（3 週高）", info.v15_res3 != null && info.close > info.v15_res3, `${fmtNum(info.v15_res3)} (${info.v15_dist_res >= 0 ? '+' : ''}${info.v15_dist_res}%)`],
@@ -4216,7 +4216,7 @@
       pts.forEach((p, i) => { const x = xOf(i), y = yOf(p[2]); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
       ctx.stroke(); ctx.restore();
 
-      // V15.1 solid area + line
+      // M.E.T.S. 主升引擎 solid area + line
       ctx.save();
       ctx.beginPath();
       pts.forEach((p, i) => { const x = xOf(i), y = yOf(p[1]); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
@@ -4246,7 +4246,7 @@
         ctx.beginPath(); ctx.arc(hx, yOf(hp[1]), 3.5, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
         const hud = document.getElementById("bt-curve-hud");
-        if (hud) hud.textContent = `${hp[0]} · V15 ${hp[1] >= 0 ? '+' : ''}${hp[1]}% | B&H ${hp[2] >= 0 ? '+' : ''}${hp[2]}%`;
+        if (hud) hud.textContent = `${hp[0]} · 主升 ${hp[1] >= 0 ? '+' : ''}${hp[1]}% | B&H ${hp[2] >= 0 ? '+' : ''}${hp[2]}%`;
       }
     }
 
@@ -6453,7 +6453,7 @@
       if (dsMktNote) {
         dsMktNote.textContent = DS_MKT === "HK" ? `🇭🇰 港股明細 · 數據日 ${mdHK}` : DS_MKT === "US" ? `🇺🇸 美股明細 · 數據日 ${mdUS}` : `港股 ${mdHK} · 美股 ${mdUS}`;
       }
-      // 最高 conviction 頭 10 隻：每日即時計，score_total 最高，限 V15_NEW_BUY / V15_HOLD（榜單，唔係持倉）
+      // 最高 conviction 頭 10 隻：每日即時計，score_total 最高，限 新買入 / 持有中（榜單，唔係持倉）
       const top10 = stocks
         .filter(s => s.v15_cat === "V15_NEW_BUY" || s.v15_cat === "V15_HOLD")
         .slice().sort((a, b) => (b.score_total ?? -1) - (a.score_total ?? -1))
@@ -7038,7 +7038,7 @@
           { sig: "NEW_BUY",   title: "新買入 (100%)", val: kpiBuyHK + kpiBuyUS, sub: `港 ${kpiBuyHK} · 美 ${kpiBuyUS}`, col: "var(--success)" },
           { sig: "SCOUT",     title: "初步建倉 (30%)", val: kpiScoutArr.length, sub: `港 ${kpiScoutHK} · 美 ${kpiScoutUS} · ✨金叉 ${kpiScoutGC}`, col: "#2563eb" },
           { sig: "WAIT",      title: "🎯 待突破 / 🧲 等回踩", val: kpiWaitN, sub: `待突破 ${kpiWaitN} · 等回踩 ${kpiPullN} · 派貨 ${kpiDistN}`, col: "#d97706" },
-          { sig: "EXIT",      title: "已離場 / 共振清倉", val: kpiExitN, sub: `V15離場 ${kpiExitN} · 共振清倉 ${kpiClearN}`, col: "var(--error)" },
+          { sig: "EXIT",      title: "已離場 / 共振清倉", val: kpiExitN, sub: `護盾離場 ${kpiExitN} · 共振清倉 ${kpiClearN}`, col: "var(--error)" },
         ];
         kpiEl.innerHTML = tiles.map(t => {
           const on = SC.sig === t.sig;
@@ -8257,15 +8257,15 @@
         b.className = `dep-grp-btn pb-2 cursor-pointer ${on ? "text-[var(--foreground)] border-b-2 border-[var(--primary)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
       });
       const subDefs = DEP.grp === "v15"
-        ? [{ k: "new_buy", lbl: "今日新買入", desc: "最新觸發 V15 買入訊號。開倉前先核對大市倉位上限及個股防線。" },
+        ? [{ k: "new_buy", lbl: "今日新買入", desc: "最新觸發 主升買入訊號。開倉前先核對大市倉位上限及個股防線。" },
            { k: "pre_brk", lbl: "🎯 待突破", desc: "站上 200MA、評分 ≥60、RS > 0 且逼近阻力 ≤3%（含 VCP/EP/均線發散）。" },
            { k: "scout",   lbl: "🟦 初步30%", desc: "左側 5/10/20MA 齊升放量建倉點，嚴守 −8% 初步止蝕。" }]
         : DEP.grp === "short"
           ? [{ k: "pre_brk",  lbl: "🎯 待突破 (Pre-Breakout)", desc: "突破前夕提早部署名單：含 VCP 縮波、EP 跳空、9/21/50 EMA 發散。" },
-             { k: "pullback", lbl: "🧲 等回踩 (Pullback)",     desc: "V15 持倉中縮量回踩 ≥2 重共振支持區上沿 2% 內，提供二次上車機會。" },
+             { k: "pullback", lbl: "🧲 等回踩 (Pullback)",     desc: "主升持倉中縮量回踩 ≥2 重共振支持區上沿 2% 內，提供二次上車機會。" },
              { k: "dbl",      lbl: "⚡ 雙重確認",               desc: "BUY 後放量 ≥1.5x 突破買入日高位，確認主升浪啟動。" }]
           : [{ k: "dist",  lbl: "🚨 派貨警號", desc: "持倉期間異常放量轉弱，宜提防高位派貨並考慮減倉。" },
-             { k: "exit",  lbl: "📤 今日離場", desc: "跌破 V15 主動護盾防線，紀律離場避開主跌浪。" },
+             { k: "exit",  lbl: "📤 今日離場", desc: "跌破 M.E.T.S. 主動護盾防線，紀律離場避開主跌浪。" },
              { k: "clear", lbl: "🟢 共振清倉", desc: "多指標共振轉空清倉訊號，高勝率止盈保護利潤。" }];
 
       if (!subDefs.some(x => x.k === DEP.sub)) DEP.sub = subDefs[0].k;
