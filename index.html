@@ -7634,12 +7634,15 @@
       const hkNetEl = document.getElementById("reg-hk-net-sig");
       if (usNetEl) usNetEl.textContent = `${reg.us_score_100 != null ? reg.us_score_100 + "/100分 · " : ""}本週淨訊號 ${usNet.net >= 0 ? "+" : ""}${usNet.net}`;
       if (hkNetEl) hkNetEl.textContent = `${reg.hk_score_100 != null ? reg.hk_score_100 + "/100分 · " : ""}本週淨訊號 ${hkNet.net >= 0 ? "+" : ""}${hkNet.net}`;
-      const verdictOf = fs => { const on = fs.filter(f => f.tone === "on").length, off = fs.filter(f => f.tone === "off").length, net = on - off;
-        return { on, off, n: fs.length, net, tone: net >= 3 ? "on" : net <= -3 ? "off" : "warn", factors: fs }; };
+      const verdictOf = (fs, regTone, regScore100) => {
+        const on = fs.filter(f => f.tone === "on").length, off = fs.filter(f => f.tone === "off").length, net = on - off;
+        const tone = (regTone === "on" || regTone === "off" || regTone === "warn") ? regTone : (net >= 3 ? "on" : net <= -3 ? "off" : "warn");
+        return { on, off, n: fs.length, net, score100: regScore100 ?? null, tone, factors: fs };
+      };
       if (Array.isArray(reg.us_factors) && reg.us_factors.length >= 8 && Array.isArray(reg.hk_factors) && reg.hk_factors.length >= 6) {
         renderPills(usBox, reg.us_factors);
         renderPills(hkBox, reg.hk_factors);
-        FACTOR_REGIME = { us: verdictOf(reg.us_factors), hk: verdictOf(reg.hk_factors) };
+        FACTOR_REGIME = { us: verdictOf(reg.us_factors, reg.us_tone, reg.us_score_100), hk: verdictOf(reg.hk_factors, reg.hk_tone, reg.hk_score_100) };
         applyFactorRegime();
         renderCmdCenter30s();
         return;
@@ -7725,15 +7728,18 @@
         el.style.color = st.fg; el.style.background = st.bg; el.style.borderColor = st.bd; };
       badge("reg-us-badge", "美股", F?.us); badge("reg-hk-badge", "港股", F?.hk);
       const head = (id, v) => { const el = document.getElementById(id); if (!el || !v) return;
-        el.innerHTML = `<b style="color:${toneStyle(v.tone).fg}">${ico(v.tone)} ${txt(v.tone)}</b> <span class="font-mono font-normal text-[var(--muted-foreground)]">淨分 ${v.net >= 0 ? "+" : ""}${v.net}</span>`; };
+        const scTxt = v.score100 != null ? `${v.score100}/100分` : `淨分 ${v.net >= 0 ? "+" : ""}${v.net}`;
+        el.innerHTML = `<b style="color:${toneStyle(v.tone).fg}">${ico(v.tone)} ${txt(v.tone)}</b> <span class="font-mono font-normal text-[var(--muted-foreground)]">${scTxt}</span>`; };
       head("reg-us-verdict", F?.us); head("reg-hk-verdict", F?.hk);
       const hd = document.getElementById("reg-headline");
       if (hd) {
         if (!F) hd.textContent = "計算緊大市因子…";
-        else {
+        else if (MACRO_MONITOR?.regime?.headline) {
+          hd.textContent = MACRO_MONITOR.regime.headline;
+        } else {
           const line = (mkt, v) => { const w = v.factors.filter(f => f.tone === "off").map(f => f.name), g = v.factors.filter(f => f.tone === "on").map(f => f.name);
-            return `${ico(v.tone)} ${mkt} ${txt(v.tone)}：${v.n} 個因子 ${v.on} 強（${g.join("、") || "冇"}）、${v.off} 弱（${w.join("、") || "冇"}），淨分 ${v.net >= 0 ? "+" : ""}${v.net}。`; };
-          hd.textContent = `${line("美股", F.us)}　${line("港股", F.hk)}　規則：強 +1、弱 −1，淨分 ≥ +3 = Risk-On，≤ −3 = Risk-Off，其餘中性。`;
+            return `${ico(v.tone)} ${mkt} ${txt(v.tone)}：${v.n} 個因子 ${v.on} 強（${g.join("、") || "冇"}）、${v.off} 弱（${w.join("、") || "冇"}）。`; };
+          hd.textContent = `${line("美股", F.us)}　${line("港股", F.hk)}`;
         }
       }
       const banner = document.getElementById("regime-banner");
