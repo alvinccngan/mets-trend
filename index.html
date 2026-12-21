@@ -2814,10 +2814,11 @@
       const clNow = Number(info.close || chart.bars[chart.bars.length - 1]?.[4] || 0);
       const clsBadge = document.getElementById("sr-class-badge");
       if (clsBadge) {
+        const pbTxt = (info.pb_traits && info.pb_traits.length) ? ` · ${info.pb_traits.join(" / ")}` : "";
         clsBadge.innerHTML = info.is_pullback
           ? `<span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/40">🧲 等回踩 (Pullback)</span>`
           : info.is_pre_breakout
-            ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40">🎯 待突破 (Pre-Breakout)</span>`
+            ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40">🎯 待突破${escHtml(pbTxt)}</span>`
             : "";
       }
       const srBox = document.getElementById("sr-zones-list");
@@ -6970,7 +6971,10 @@
         else if (s.v15_cat === "V15_NEW_EXIT") badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(220,38,38,0.12);color:var(--error)">已離場</span>`);
         else badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)]">空倉避險</span>`);
 
-        if (s.is_pre_breakout) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(217,119,6,0.18);color:#b45309;border:1px solid rgba(217,119,6,0.45)" title="距阻力 ${s.sr_res1 ?? '--'} (${s.sr_dist_res != null ? '+' + s.sr_dist_res + '%' : '--'})">🎯 待突破</span>`);
+        if (s.is_pre_breakout) {
+          const pbTag = (s.pb_traits && s.pb_traits.length) ? `·${s.pb_traits.slice(0, 2).join("+")}` : "";
+          badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(217,119,6,0.18);color:#b45309;border:1px solid rgba(217,119,6,0.45)" title="距阻力 ${s.sr_res1 ?? '--'} (${s.sr_dist_res != null ? '+' + s.sr_dist_res + '%' : '--'})${s.pb_traits?.length ? ' · 特徵: ' + s.pb_traits.join(' / ') : ''}">🎯 待突破${escHtml(pbTag)}</span>`);
+        }
         if (s.is_pullback) badges.push(`<span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background:rgba(8,145,178,0.16);color:#0e7490;border:1px solid rgba(8,145,178,0.45)" title="縮量回踩 ${s.sr_sup1_conf || 2} 重共振支持 (${escHtml(s.sr_sup1_lbl || '')})">🧲 等回踩</span>`);
         if (isXrefHit(s)) {
           const xr = XREF_MAP[s.symbol];
