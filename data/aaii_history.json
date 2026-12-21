@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-18 23:11 UTC",
+ "updated_utc": "2026-12-21 10:05 UTC",
  "rows": [
   {
    "date": "2025-05-02",
@@ -544,6 +544,14 @@
    "bear": 35.8,
    "spread": 5.7,
    "url": "https://insights.aaii.com/p/aaii-sentiment-survey-optimism-lags"
+  },
+  {
+   "date": "2026-12-19",
+   "bull": 39.2,
+   "neut": 20.6,
+   "bear": 40.2,
+   "spread": -1.0,
+   "url": "https://insights.aaii.com/p/aaii-sentiment-survey-pessimism-bounces"
   }
  ]
 }
