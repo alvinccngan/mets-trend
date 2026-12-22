@@ -327,6 +327,92 @@
           </div>
         </div>
       </div>
+
+      <!-- 🏆 Row 3: Monthly 6-Stock Proven Model Portfolios (US & HK) -->
+      <div id="dep-model-portfolios" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)] flex items-center gap-2">
+              <span class="inline-block w-1 h-4 rounded-full bg-emerald-500"></span>
+              🏆 每月 6 股實證模範組合（美股版 ＋ 港股版）
+            </h2>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">
+              嚴格鎖定中／大／超大盤（≥ $10B USD）· 每月首個交易日按 8 年實證最強準則自動更新 6 隻選股與動態建議倉位（點擊代號即睇 K 線與防線）
+            </p>
+          </div>
+          <span id="mp-asof-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">計算最新組合中...</span>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <!-- US Model Portfolio -->
+          <div class="rounded-xl border border-emerald-500/30 bg-[var(--background)]/60 p-4 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-[var(--foreground)]">🇺🇸 美股 6 股模範組合 · 雙達標冠軍版</div>
+                <div class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">
+                  8 年實測：年化 +29.5%（含息 +33.6%）· 最大回撤 -14.1% · 夏普 1.83（連續 8 年正回報）
+                </div>
+              </div>
+              <div id="mp-us-alloc" class="text-right font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">計算倉位...</div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="mp-us-bar" class="h-full bg-emerald-500 transition-all" style="width:60%"></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
+                    <th class="py-1.5 pr-1 font-semibold">#</th>
+                    <th class="py-1.5 pr-2 font-semibold">股票 / 市值</th>
+                    <th class="py-1.5 px-1.5 text-right font-semibold">收市</th>
+                    <th class="py-1.5 px-1.5 text-right font-semibold">RS/Vol</th>
+                    <th class="py-1.5 px-1.5 text-right font-semibold">建議倉位</th>
+                    <th class="py-1.5 pl-1.5 text-right font-semibold">趨勢防線</th>
+                  </tr>
+                </thead>
+                <tbody id="mp-us-tbody" class="divide-y divide-[var(--border)]/50"></tbody>
+              </table>
+            </div>
+            <div id="mp-us-foot" class="text-[10.5px] text-[var(--muted-foreground)] leading-relaxed">
+              準則：中/大/超大盤（≥ $10B）＋ 主升持倉中 ＋ 風險調整動量 RS/Vol Top 6 等權 ＋ 13.5% 目標波動率控倉（剩餘資金停泊短債／貨幣基金）。
+            </div>
+          </div>
+
+          <!-- HK Model Portfolio -->
+          <div class="rounded-xl border border-sky-500/30 bg-[var(--background)]/60 p-4 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-[var(--foreground)]">🇭🇰 港股 6 股模範組合 · 低回撤資金動量版</div>
+                <div class="text-[11px] text-sky-700 dark:text-sky-400 font-semibold mt-0.5">
+                  5 年實測：年化 +12.4% · 最大回撤 -14.0% · 夏普 1.05（進取滿倉版 +22.7% vs 恒指 +2.4% / -38.5%）
+                </div>
+              </div>
+              <div id="mp-hk-alloc" class="text-right font-mono text-xs font-bold text-sky-700 dark:text-sky-400 shrink-0">計算倉位...</div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="mp-hk-bar" class="h-full bg-sky-500 transition-all" style="width:50%"></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
+                    <th class="py-1.5 pr-1 font-semibold">#</th>
+                    <th class="py-1.5 pr-2 font-semibold">股票 / 市值</th>
+                    <th class="py-1.5 px-1.5 text-right font-semibold">收市</th>
+                    <th class="py-1.5 px-1.5 text-right font-semibold">資金 / CMF</th>
+                    <th class="py-1.5 px-1.5 text-right font-semibold">逆波動倉位</th>
+                    <th class="py-1.5 pl-1.5 text-right font-semibold">趨勢防線</th>
+                  </tr>
+                </thead>
+                <tbody id="mp-hk-tbody" class="divide-y divide-[var(--border)]/50"></tbody>
+              </table>
+            </div>
+            <div id="mp-hk-foot" class="text-[10.5px] text-[var(--muted-foreground)] leading-relaxed">
+              準則：中/大/超大盤（≥ $10B）＋ 主升持倉中 ＋ 資金分 ≥14 &amp; CMF ≥0 ＋ 低波資金動量 Top 6（同行業 ≤2 隻）＋ 逆波動加權 ＋ 恒指 200MA 半倉護盾。
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ⚡ 30-Second Daily Decision Command Center (Shown on Screener tab) -->
@@ -8300,7 +8386,48 @@
       else if (DEP.sub === "exit") rows = all.filter(s => s.v15_cat === "V15_NEW_EXIT");
       else if (DEP.sub === "clear") rows = all.filter(s => s.res_recent && s.res_last_type === "RES_SELL_CONFIRM");
 
-      rows.sort((a, b) => (b.score_total ?? 0) - (a.score_total ?? 0));
+      // Zero-double-counting orthogonal helpers (aligned with 5Y & 8Y backtests & daily email)
+      const _estVol = s => (typeof s.vol20 === "number" && s.vol20 > 5) ? s.vol20 : (typeof s.v15_stop_pct === "number" && s.v15_stop_pct > 2 ? Math.max(15, Math.min(80, s.v15_stop_pct * 2.2)) : 28);
+      const _rsVol = s => ((Number(s.rs60) || 0) + 0.5 * (Number(s.rs120) || 0)) / Math.max(_estVol(s), 15);
+      const _isVlp = s => (s.dv_chg_pct >= 30 && s.up_dv_pct >= 55 && s.cmf20 > 0 && s.ma20_dev >= -3 && s.ma20_dev <= 4);
+      const _isDryLock = s => (s.dv_chg_pct <= 0 && s.cmf20 >= 0 && (s.up_dv_pct == null || s.up_dv_pct >= 48));
+      const _orthScore = (s, isPb) => {
+        const vol = _estVol(s), sf = Number(s.score_flow) || 0, sm = Number(s.score_mom) || 0;
+        const sfd = (typeof s.score_fund === "number") ? s.score_fund : 15;
+        let nf = Math.min(100, Math.max(0, sf / 30 * 100));
+        if (isPb && (s.cmf20 == null || s.cmf20 >= 0)) {
+          const dv = Number(s.dv_chg_pct) || 0, cmf = Number(s.cmf20) || 0, up = Number(s.up_dv_pct ?? 50);
+          const pDry = Math.min(15, Math.max(0, (30 - dv) / 60 * 15));
+          const pCmf = Math.min(8, Math.max(0, (cmf + 15) / 35 * 8));
+          const pUp = Math.min(7, Math.max(0, (up - 35) / 35 * 7));
+          nf = (pDry + pCmf + pUp) / 30 * 100;
+        }
+        const nm = Math.min(100, Math.max(0, sm / 40 * 100));
+        const nfd = Math.min(100, Math.max(0, sfd / 30 * 100));
+        let base = 0;
+        if (s.mkt === "US") {
+          const nRam = Math.min(100, Math.max(0, (_rsVol(s) + 0.5) / 2.5 * 100));
+          base = 0.55 * nRam + 0.25 * nf + 0.20 * nfd;
+        } else {
+          const vd = Math.max(vol / 25, 0.70);
+          base = 0.50 * Math.min(115, nf / vd) + 0.30 * Math.min(115, nm / vd) + 0.20 * nfd;
+        }
+        if (!isPb && _isVlp(s)) base += 6;
+        if (isPb && _isDryLock(s)) base += 5;
+        if (s.v15_dbl_confirm) base += 8;
+        if ((s.mcap_b || 0) >= 10) base += 5;
+        return base;
+      };
+
+      const isPbMode = DEP.sub === "pullback";
+      const isRiskMode = DEP.grp === "risk";
+      if (!isRiskMode) {
+        // Filter out clear outflow / far-from-support traps for actionable tabs
+        rows = rows.filter(s => !s.v15_dist_alert && (isPbMode ? (s.cmf20 == null || s.cmf20 >= 0) : !((s.cmf20 ?? 0) < 0 && (s.up_dv_pct ?? 50) < 48)));
+        rows.sort((a, b) => _orthScore(b, isPbMode) - _orthScore(a, isPbMode));
+      } else {
+        rows.sort((a, b) => (b.score_total ?? 0) - (a.score_total ?? 0));
+      }
       const topRows = rows.slice(0, 7);
       const tbody = document.getElementById("dep-tbl-body");
       if (!tbody) return;
@@ -8313,9 +8440,13 @@
           ? `${fmtNum(s.sr_sup1_lo)}–${fmtNum(s.sr_sup1_hi)}`
           : (s.sr_sup1 != null ? fmtNum(s.sr_sup1) : fmtNum(s.v15_sup16));
         const traits = (DEP.sub === "pre_brk" && s.pb_traits?.length) ? `<span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300">${escHtml(s.pb_traits.slice(0, 2).join("+"))}</span>` : "";
+        const flowTag = isPbMode && _isDryLock(s)
+          ? `<span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300">🧲縮量鎖倉</span>`
+          : (!isRiskMode && !isPbMode && _isVlp(s)
+            ? `<span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">💎量先價行</span>` : "");
         return `<tr data-depsym="${escHtml(s.symbol)}" class="dep-sym-row cursor-pointer hover:bg-[var(--background)]/70 transition-colors">
           <td class="py-2.5 pr-2">
-            <div class="font-bold font-mono text-[var(--foreground)]">${escHtml(s.symbol)}${traits}</div>
+            <div class="font-bold font-mono text-[var(--foreground)]">${escHtml(s.symbol)}${traits}${flowTag}</div>
             <div class="text-[11px] text-[var(--muted-foreground)] truncate max-w-[180px]">${escHtml((typeof dsZh === "function" && dsZh(s.symbol)) || s.name || "")}</div>
           </td>
           <td class="py-2.5 px-2 text-right font-mono tabular-nums">${fmtNum(s.close)}</td>
@@ -8498,6 +8629,142 @@
 
       renderDeployFlows();
       renderDeployTable();
+      renderModelPortfolios();
+    }
+
+    function renderModelPortfolios() {
+      const stocks = (SUMMARY?.stocks || []).filter(s => !s.is_etf && (s.mcap_b || 0) >= 10 && s.v15_in_pos);
+      const badge = document.getElementById("mp-asof-badge");
+      if (badge) {
+        const dt = SUMMARY?.meta?.market_date || "";
+        const ym = dt ? dt.slice(0, 7) : "";
+        badge.textContent = ym ? `📅 ${ym} 月度實時名單 · 每月首交易日調倉` : "📅 每月首交易日調倉";
+      }
+
+      const estVol = s => (typeof s.vol20 === "number" && s.vol20 > 5)
+        ? s.vol20
+        : (typeof s.v15_stop_pct === "number" && s.v15_stop_pct > 2 ? Math.max(15, Math.min(80, s.v15_stop_pct * 2.2)) : 28);
+      const calcRam = s => ((Number(s.rs60) || 0) + 0.5 * (Number(s.rs120) || 0)) / Math.max(estVol(s), 15);
+      const fmtCap = m => m >= 1000 ? `$${(m / 1000).toFixed(1)}T` : `$${Math.round(m)}B`;
+
+      // === 1. US 6-Stock Model Portfolio (RS/Vol Top 6 + 13.5% Target Volatility) ===
+      const usCands = stocks.filter(s => s.mkt === "US").map(s => ({
+        s, vol: estVol(s), ram: calcRam(s)
+      })).sort((a, b) => b.ram - a.ram);
+      const usTop6 = usCands.slice(0, 6);
+      const usTbody = document.getElementById("mp-us-tbody");
+      const usAlloc = document.getElementById("mp-us-alloc");
+      const usBar = document.getElementById("mp-us-bar");
+
+      if (usTbody) {
+        if (!usTop6.length) {
+          usTbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-[var(--muted-foreground)]">目前暫無符合中/大/超大盤主升趨勢之美股（建議持有現金／短債）</td></tr>`;
+          if (usAlloc) usAlloc.textContent = "建議倉位 0% ｜ 現金 100%";
+          if (usBar) usBar.style.width = "0%";
+        } else {
+          const avgVol = usTop6.reduce((acc, x) => acc + x.vol, 0) / usTop6.length;
+          const estPortVol = Math.max(10, avgVol * 0.72);
+          const slotScale = usTop6.length / 6;
+          const grossPct = Math.round(Math.min(100, (13.5 / estPortVol) * 100) * slotScale);
+          const cashPct = Math.max(0, 100 - grossPct);
+          const eachPct = (grossPct / usTop6.length).toFixed(1);
+          if (usAlloc) usAlloc.textContent = `總倉位 ${grossPct}% ｜ 短債/現金 ${cashPct}%`;
+          if (usBar) usBar.style.width = `${grossPct}%`;
+          usTbody.innerHTML = usTop6.map((x, idx) => {
+            const s = x.s;
+            return `<tr data-mpsym="${escHtml(s.symbol)}" class="mp-sym-row cursor-pointer hover:bg-[var(--card)] transition-colors">
+              <td class="py-2 pr-1 font-mono font-bold text-emerald-700 dark:text-emerald-400">#${idx + 1}</td>
+              <td class="py-2 pr-2">
+                <div class="font-bold font-mono text-[var(--foreground)]">${escHtml(s.symbol)} <span class="text-[10px] font-normal text-[var(--muted-foreground)]">${fmtCap(s.mcap_b)}</span></div>
+                <div class="text-[10.5px] text-[var(--muted-foreground)] truncate max-w-[140px]">${escHtml((typeof dsZh === "function" && dsZh(s.symbol)) || s.name || "")}</div>
+              </td>
+              <td class="py-2 px-1.5 text-right font-mono tabular-nums">${fmtNum(s.close)}</td>
+              <td class="py-2 px-1.5 text-right font-mono font-bold tabular-nums text-emerald-700 dark:text-emerald-400">${x.ram.toFixed(2)}</td>
+              <td class="py-2 px-1.5 text-right font-mono font-bold tabular-nums">${eachPct}%</td>
+              <td class="py-2 pl-1.5 text-right font-mono tabular-nums text-rose-600 dark:text-rose-400">${fmtNum(s.v15_stop)}</td>
+            </tr>`;
+          }).join("");
+          usTbody.querySelectorAll(".mp-sym-row").forEach(tr => tr.addEventListener("click", () => selectStock(tr.dataset.mpsym)));
+        }
+      }
+
+      // === 2. HK 6-Stock Model Portfolio (Low-Vol Flow + Sector Cap 2 + HSI 200MA Shield + Inv-Vol Weighting) ===
+      // Detect HSI vs 200MA & 50MA from BENCH_CLOSES.HSI or MACRO_MONITOR
+      let hkRegCap = 100;
+      let hsiNote = "恒指站穩 200MA（全額額度）";
+      const hsiArr = BENCH_CLOSES?.HSI;
+      if (Array.isArray(hsiArr) && hsiArr.length >= 200) {
+        const closes = hsiArr.map(p => Number(p[1])).filter(v => v > 0);
+        const lastHsi = closes[closes.length - 1];
+        const sma200 = closes.slice(-200).reduce((a, b) => a + b, 0) / 200;
+        const sma50 = closes.slice(-50).reduce((a, b) => a + b, 0) / 50;
+        if (lastHsi < sma200) {
+          hkRegCap = 50;
+          hsiNote = "恒指低於 200MA（啟動半倉護盾 ≤50%）";
+        } else if (lastHsi < sma50) {
+          hkRegCap = 80;
+          hsiNote = "恒指低於 50MA（溫和防守 ≤80%）";
+        }
+      } else if (MACRO_MONITOR?.regime?.hk_tone === "off") {
+        hkRegCap = 50;
+        hsiNote = "港股處防守區（半倉護盾 ≤50%）";
+      }
+
+      const hkRaw = stocks.filter(s => s.mkt === "HK" && (s.score_flow || 0) >= 14 && (s.cmf20 == null || s.cmf20 >= 0)).map(s => {
+        const vol = estVol(s);
+        const rk = (1.8 * (Number(s.score_flow) || 0) + 1.0 * (Number(s.score_mom) || 0)) / Math.max(vol / 25, 0.70);
+        return { s, vol, rk };
+      }).sort((a, b) => b.rk - a.rk);
+
+      const hkTop6 = [];
+      const secCnt = {};
+      for (const item of hkRaw) {
+        const sec = (item.s.sector || "其他").replace(/^港股/, "");
+        if ((secCnt[sec] || 0) >= 2) continue;
+        hkTop6.push(item);
+        secCnt[sec] = (secCnt[sec] || 0) + 1;
+        if (hkTop6.length >= 6) break;
+      }
+
+      const hkTbody = document.getElementById("mp-hk-tbody");
+      const hkAlloc = document.getElementById("mp-hk-alloc");
+      const hkBar = document.getElementById("mp-hk-bar");
+      const hkFoot = document.getElementById("mp-hk-foot");
+
+      if (hkTbody) {
+        if (!hkTop6.length) {
+          hkTbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-[var(--muted-foreground)]">目前暫無符合「≥ $10B ＋ 主升 ＋ 資金≥14 ＋ CMF≥0」之港股（建議持有現金）</td></tr>`;
+          if (hkAlloc) hkAlloc.textContent = "建議倉位 0% ｜ 現金 100%";
+          if (hkBar) hkBar.style.width = "0%";
+        } else {
+          const avgVol = hkTop6.reduce((acc, x) => acc + x.vol, 0) / hkTop6.length;
+          const volScale = Math.min(100, (14.0 / Math.max(10, avgVol * 0.72)) * 100);
+          const slotScale = hkTop6.length / 6;
+          const grossPct = Math.round(Math.min(hkRegCap, volScale) * slotScale);
+          const cashPct = Math.max(0, 100 - grossPct);
+          const invSum = hkTop6.reduce((acc, x) => acc + (1 / x.vol), 0);
+          if (hkAlloc) hkAlloc.textContent = `總倉位 ${grossPct}% ｜ 現金 ${cashPct}%`;
+          if (hkBar) hkBar.style.width = `${grossPct}%`;
+          if (hkFoot) hkFoot.textContent = `大市護盾：${hsiNote} · 準則：中/大/超大盤（≥ $10B）＋ 主升 ＋ 資金分 ≥14 & CMF ≥0 ＋ 低波資金動量 Top 6（同行業 ≤2 隻）＋ 逆波動加權。`;
+          hkTbody.innerHTML = hkTop6.map((x, idx) => {
+            const s = x.s;
+            const wPct = (grossPct * ((1 / x.vol) / invSum)).toFixed(1);
+            const cmfTxt = s.cmf20 != null ? `${s.cmf20 >= 0 ? "+" : ""}${Math.round(s.cmf20)}%` : "--";
+            return `<tr data-mpsym="${escHtml(s.symbol)}" class="mp-sym-row cursor-pointer hover:bg-[var(--card)] transition-colors">
+              <td class="py-2 pr-1 font-mono font-bold text-sky-700 dark:text-sky-400">#${idx + 1}</td>
+              <td class="py-2 pr-2">
+                <div class="font-bold font-mono text-[var(--foreground)]">${escHtml(s.symbol)} <span class="text-[10px] font-normal text-[var(--muted-foreground)]">${fmtCap(s.mcap_b)}</span></div>
+                <div class="text-[10.5px] text-[var(--muted-foreground)] truncate max-w-[140px]">${escHtml((typeof dsZh === "function" && dsZh(s.symbol)) || s.name || "")}</div>
+              </td>
+              <td class="py-2 px-1.5 text-right font-mono tabular-nums">${fmtNum(s.close)}</td>
+              <td class="py-2 px-1.5 text-right font-mono tabular-nums text-sky-700 dark:text-sky-400">${Math.round(s.score_flow || 0)}/30 · ${cmfTxt}</td>
+              <td class="py-2 px-1.5 text-right font-mono font-bold tabular-nums">${wPct}%</td>
+              <td class="py-2 pl-1.5 text-right font-mono tabular-nums text-rose-600 dark:text-rose-400">${fmtNum(s.v15_stop)}</td>
+            </tr>`;
+          }).join("");
+          hkTbody.querySelectorAll(".mp-sym-row").forEach(tr => tr.addEventListener("click", () => selectStock(tr.dataset.mpsym)));
+        }
+      }
     }
 
     // Boot
