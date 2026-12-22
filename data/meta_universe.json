@@ -200,7 +200,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 746.48
+  "mcap_b": 784.26
  },
  {
   "symbol": "XOM",
@@ -665,16 +665,6 @@
   "mcap_b": 229.77
  },
  {
-  "symbol": "SHOP",
-  "name": "Shopify Inc. Class A subordinate voting shares",
-  "sector": "Information Technology",
-  "mkt": "US",
-  "indices": [
-   "NDX"
-  ],
-  "mcap_b": 223.48
- },
- {
   "symbol": "DIS",
   "name": "Walt Disney Company (The)",
   "sector": "Communication Services",
@@ -684,6 +674,16 @@
    "DJI"
   ],
   "mcap_b": 223.29
+ },
+ {
+  "symbol": "SHOP",
+  "name": "Shopify Inc. Class A subordinate voting shares",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "NDX"
+  ],
+  "mcap_b": 223.27
  },
  {
   "symbol": "DELL",
@@ -1326,6 +1326,16 @@
   "mcap_b": 117.93
  },
  {
+  "symbol": "XLK",
+  "name": "標普科技行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 114.9
+ },
+ {
   "symbol": "BMY",
   "name": "Bristol Myers Squibb",
   "sector": "Health Care",
@@ -1344,16 +1354,6 @@
    "SP500"
   ],
   "mcap_b": 113.69
- },
- {
-  "symbol": "XLK",
-  "name": "標普科技行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 113.16
  },
  {
   "symbol": "BKNG",
@@ -3034,7 +3034,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 49.18
+  "mcap_b": 49.43
  },
  {
   "symbol": "VTR",
@@ -3185,22 +3185,22 @@
   "mcap_b": 45.9
  },
  {
-  "symbol": "CMG",
-  "name": "Chipotle Mexican Grill",
-  "sector": "Consumer Discretionary",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 45.64
- },
- {
   "symbol": "XLV",
   "name": "標普醫療保健 ETF",
   "sector": "美股行業ETF",
   "mkt": "US",
   "indices": [
    "ETF"
+  ],
+  "mcap_b": 45.67
+ },
+ {
+  "symbol": "CMG",
+  "name": "Chipotle Mexican Grill",
+  "sector": "Consumer Discretionary",
+  "mkt": "US",
+  "indices": [
+   "SP500"
   ],
   "mcap_b": 45.64
  },
@@ -3359,16 +3359,6 @@
   "mcap_b": 43.48
  },
  {
-  "symbol": "FER",
-  "name": "Ferrovial N.V. Ordinary Shares",
-  "sector": "Information Technology",
-  "mkt": "US",
-  "indices": [
-   "NDX"
-  ],
-  "mcap_b": 43.47
- },
- {
   "symbol": "YUM",
   "name": "Yum! Brands",
   "sector": "Consumer Discretionary",
@@ -3377,6 +3367,16 @@
    "SP500"
   ],
   "mcap_b": 43.47
+ },
+ {
+  "symbol": "FER",
+  "name": "Ferrovial N.V. Ordinary Shares",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "NDX"
+  ],
+  "mcap_b": 43.16
  },
  {
   "symbol": "TRI",
@@ -3762,6 +3762,16 @@
   "mcap_b": 37.37
  },
  {
+  "symbol": "XLE",
+  "name": "標普能源行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 37.16
+ },
+ {
   "symbol": "PEG",
   "name": "Public Service Enterprise Group",
   "sector": "Utilities",
@@ -3770,16 +3780,6 @@
    "SP500"
   ],
   "mcap_b": 36.77
- },
- {
-  "symbol": "XLE",
-  "name": "標普能源行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 36.41
  },
  {
   "symbol": "AXON",
@@ -4213,6 +4213,16 @@
   "mcap_b": 29.71
  },
  {
+  "symbol": "XLI",
+  "name": "標普工業行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 29.69
+ },
+ {
   "symbol": "AEE",
   "name": "Ameren",
   "sector": "Utilities",
@@ -4241,16 +4251,6 @@
    "SP500"
   ],
   "mcap_b": 29.52
- },
- {
-  "symbol": "XLI",
-  "name": "標普工業行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 29.39
  },
  {
   "symbol": "3288.HK",
@@ -4996,6 +4996,16 @@
   "mcap_b": 23.21
  },
  {
+  "symbol": "XLC",
+  "name": "標普通訊服務 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 23.2
+ },
+ {
   "symbol": "CFG",
   "name": "Citizens Financial Group",
   "sector": "Financials",
@@ -5037,14 +5047,24 @@
   "mcap_b": 22.91
  },
  {
-  "symbol": "XLC",
-  "name": "標普通訊服務 ETF",
+  "symbol": "XLY",
+  "name": "標普非必需消費 ETF",
   "sector": "美股行業ETF",
   "mkt": "US",
   "indices": [
    "ETF"
   ],
-  "mcap_b": 22.67
+  "mcap_b": 22.66
+ },
+ {
+  "symbol": "XLU",
+  "name": "標普公用事業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 22.62
  },
  {
   "symbol": "CHTR",
@@ -5083,16 +5103,6 @@
   "mkt": "US",
   "indices": [
    "SP500"
-  ],
-  "mcap_b": 22.46
- },
- {
-  "symbol": "XLU",
-  "name": "標普公用事業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
   ],
   "mcap_b": 22.46
  },
@@ -5162,16 +5172,6 @@
   "mcap_b": 22.04
  },
  {
-  "symbol": "XLY",
-  "name": "標普非必需消費 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 21.95
- },
- {
   "symbol": "RDDT",
   "name": "Reddit",
   "sector": "Communication Services",
@@ -5192,6 +5192,16 @@
   "mcap_b": 21.75
  },
  {
+  "symbol": "GFS",
+  "name": "GlobalFoundries Inc.",
+  "sector": "半導體 (SOX)",
+  "mkt": "US",
+  "indices": [
+   "SOX"
+  ],
+  "mcap_b": 21.68
+ },
+ {
   "symbol": "CMS",
   "name": "CMS Energy",
   "sector": "Utilities",
@@ -5200,16 +5210,6 @@
    "SP500"
   ],
   "mcap_b": 21.67
- },
- {
-  "symbol": "GFS",
-  "name": "GlobalFoundries Inc.",
-  "sector": "半導體 (SOX)",
-  "mkt": "US",
-  "indices": [
-   "SOX"
-  ],
-  "mcap_b": 21.61
  },
  {
   "symbol": "2384.HK",
@@ -6021,16 +6021,6 @@
   "mcap_b": 16.58
  },
  {
-  "symbol": "2800.HK",
-  "name": "盈富基金 (Tracker Fund)",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 16.58
- },
- {
   "symbol": "FSLR",
   "name": "First Solar",
   "sector": "Information Technology",
@@ -6039,6 +6029,16 @@
    "SP500"
   ],
   "mcap_b": 16.46
+ },
+ {
+  "symbol": "2800.HK",
+  "name": "盈富基金 (Tracker Fund)",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 16.45
  },
  {
   "symbol": "HST",
@@ -6365,7 +6365,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 14.96
+  "mcap_b": 14.99
  },
  {
   "symbol": "LEN",
@@ -7922,6 +7922,16 @@
   "mcap_b": 8.66
  },
  {
+  "symbol": "XLRE",
+  "name": "標普房地產 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 8.56
+ },
+ {
   "symbol": "1772.HK",
   "name": "Ganfeng Lithium Group Co., Ltd. Class H",
   "sector": "原物料",
@@ -7939,16 +7949,6 @@
   "mkt": "US",
   "indices": [
    "RUT"
-  ],
-  "mcap_b": 8.4
- },
- {
-  "symbol": "XLRE",
-  "name": "標普房地產 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
   ],
   "mcap_b": 8.4
  },
@@ -8165,6 +8165,16 @@
   "mcap_b": 7.83
  },
  {
+  "symbol": "XLB",
+  "name": "標普原材料 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 7.75
+ },
+ {
   "symbol": "9660.HK",
   "name": "Horizon Robotics Class B",
   "sector": "科技",
@@ -8248,16 +8258,6 @@
    "SP500"
   ],
   "mcap_b": 7.61
- },
- {
-  "symbol": "XLB",
-  "name": "標普原材料 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 7.58
  },
  {
   "symbol": "0966.HK",
@@ -8670,16 +8670,6 @@
   "mcap_b": 6.92
  },
  {
-  "symbol": "3033.HK",
-  "name": "南方恒生科技 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 6.91
- },
- {
   "symbol": "SUPN",
   "name": "Supernus, Inc.",
   "sector": "醫療保健",
@@ -8699,6 +8689,16 @@
    "HKMB"
   ],
   "mcap_b": 6.88
+ },
+ {
+  "symbol": "3033.HK",
+  "name": "南方恒生科技 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 6.86
  },
  {
   "symbol": "ARE",
@@ -9155,6 +9155,17 @@
    "HSTECH",
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 5.85
+ },
+ {
+  "symbol": "2985.HK",
+  "name": "ALIBABA HEALTH INFORMATION TECH LTD",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HKMB",
+   "HSCI"
   ],
   "mcap_b": 5.85
  },
@@ -9812,6 +9823,16 @@
   "mcap_b": 5.16
  },
  {
+  "symbol": "BCPC",
+  "name": "Balchem Corp",
+  "sector": "必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 5.16
+ },
+ {
   "symbol": "PSMT",
   "name": "PriceSmart, Inc.",
   "sector": "非必需消費",
@@ -9830,16 +9851,6 @@
    "RUT"
   ],
   "mcap_b": 5.15
- },
- {
-  "symbol": "BCPC",
-  "name": "Balchem Corp",
-  "sector": "必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 5.13
  },
  {
   "symbol": "CHEF",
@@ -11382,6 +11393,16 @@
   "mcap_b": 3.94
  },
  {
+  "symbol": "BUG",
+  "name": "Global X 網路安全 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 3.94
+ },
+ {
   "symbol": "0564.HK",
   "name": "ZCZL Industrial Technology Group Company Limited Class H",
   "sector": "工業",
@@ -12006,16 +12027,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 3.62
- },
- {
-  "symbol": "BUG",
-  "name": "Global X 網路安全 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
   ],
   "mcap_b": 3.62
  },
@@ -15821,6 +15832,17 @@
   "mcap_b": 2.1
  },
  {
+  "symbol": "2963.HK",
+  "name": "Star Shine Holdings Group Limited TEMP",
+  "sector": "必需消費",
+  "mkt": "HK",
+  "indices": [
+   "HKMB",
+   "HSCI"
+  ],
+  "mcap_b": 2.1
+ },
+ {
   "symbol": "PAGS",
   "name": "PagSeguro Digital Ltd. Class A",
   "sector": "工業",
@@ -17036,6 +17058,16 @@
   "mcap_b": 1.78
  },
  {
+  "symbol": "UPBD",
+  "name": "Upbound Group, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.78
+ },
+ {
   "symbol": "0069.HK",
   "name": "Shangri-La Asia Limited",
   "sector": "非必需消費",
@@ -17305,16 +17337,6 @@
  {
   "symbol": "TRUP",
   "name": "Trupanion, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.75
- },
- {
-  "symbol": "UPBD",
-  "name": "Upbound Group, Inc.",
   "sector": "金融",
   "mkt": "US",
   "indices": [
