@@ -301,20 +301,20 @@
       </p>
     </section>
 
-    <!-- 四、執行標準、零重疊正交排序與每日精選 -->
+    <!-- 四、執行標準、獨立因子加權排序與每日精選 -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
-      <h2 class="text-base font-bold tracking-tight">四、執行標準、零重疊正交排序與每日精選電郵</h2>
+      <h2 class="text-base font-bold tracking-tight">四、執行標準、獨立因子加權排序與每日精選電郵</h2>
       <ul class="text-sm leading-relaxed space-y-1.5 list-disc pl-5 text-[var(--muted-foreground)]">
         <li><strong class="text-[var(--foreground)]">成交價與滑點：</strong>單股回測一律採下一交易日開盤價成交、雙邊滑點 0.20%；每月 6 股模擬組合計入單邊 0.15%（美股）／0.25%（港股含印花稅）交易成本，零重繪。</li>
-        <li><strong class="text-[var(--foreground)]">零 Double Counting 正交排序：</strong>先用綜合評分與反追高門檻（近 3 日新訊號、距支持 ≤+6.5%、趨勢防線 ≤12%、剔除資金淨流出）做入圍過濾，再按市場結構以獨立子因子重新配權（絕不重複計算）：
+        <li><strong class="text-[var(--foreground)]">獨立因子加權排序（不重複計分）：</strong>先用綜合評分與反追高門檻（近 3 日新訊號、距支持 ≤+6.5%、趨勢防線 ≤12%、剔除資金淨流出）做入圍過濾，再按市場結構以獨立子因子重新配權（絕不重複計算）：
           <div class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5">
-              <strong class="text-emerald-700 dark:text-emerald-400">🇺🇸 美股正交公式：</strong>
+              <strong class="text-emerald-700 dark:text-emerald-400">🇺🇸 美股加權公式：</strong>
               <span class="text-[var(--foreground)] font-semibold">55% 風險調整動量（RS/Vol）＋ 25% 資金流 ＋ 20% 基本面</span>。
               <div class="mt-0.5 text-[var(--muted-foreground)]"><code>RS/Vol = (RS60 + 0.5×RS120) ÷ max(20日年化波動率, 15%)</code>，專揀跑贏大市最多、走勢最順滑少震倉的趨勢龍頭。</div>
             </div>
             <div class="rounded-lg border border-sky-500/30 bg-sky-500/5 p-2.5">
-              <strong class="text-sky-700 dark:text-sky-400">🇭🇰 港股正交公式：</strong>
+              <strong class="text-sky-700 dark:text-sky-400">🇭🇰 港股加權公式：</strong>
               <span class="text-[var(--foreground)] font-semibold">50% 低波資金流 ＋ 30% 低波動量 ＋ 20% 基本面</span>。
               <div class="mt-0.5 text-[var(--muted-foreground)]">將資金分與動量分除以波動率係數 <code>max(Vol/25%, 0.7)</code>，專捉有真金白銀流入、又避開游資急炒假突破的穩健港股。</div>
             </div>
