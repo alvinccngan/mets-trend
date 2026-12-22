@@ -362,14 +362,25 @@
             <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
               <div id="mp-us-bar" class="h-full bg-emerald-500 transition-all" style="width:80%"></div>
             </div>
-            <!-- Daily Equity Curve Chart: US vs SPY -->
-            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 space-y-1">
-              <div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
-                <span class="font-bold text-[var(--foreground)]">📈 近 5 年每日收益曲線（美股 US vs SPY，基期=100）</span>
-                <span id="mp-us-curve-hud" class="font-mono text-[var(--muted-foreground)] tabular-nums">載入收益曲線...</span>
+            <!-- Two Charts: Live Simulation (from today) + 5-Year Backtest -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div class="rounded-lg border border-emerald-500/25 bg-[var(--card)] p-2.5 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
+                  <span class="font-bold text-emerald-700 dark:text-emerald-400">🟢 實盤模擬收益曲線（由今日起）</span>
+                  <span id="mp-us-live-hud" class="font-mono text-[var(--muted-foreground)] tabular-nums">載入中...</span>
+                </div>
+                <div class="relative w-full h-[135px]">
+                  <canvas id="mpUsLiveCurveCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
               </div>
-              <div class="relative w-full h-[145px]">
-                <canvas id="mpUsCurveCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
+                  <span class="font-bold text-[var(--foreground)]">📈 近 5 年每日收益曲線（美股 US vs SPY，基期=100）</span>
+                  <span id="mp-us-curve-hud" class="font-mono text-[var(--muted-foreground)] tabular-nums">載入收益曲線...</span>
+                </div>
+                <div class="relative w-full h-[135px]">
+                  <canvas id="mpUsCurveCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
               </div>
             </div>
             <div class="overflow-x-auto">
@@ -410,14 +421,25 @@
             <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
               <div id="mp-hk-bar" class="h-full bg-sky-500 transition-all" style="width:80%"></div>
             </div>
-            <!-- Daily Equity Curve Chart: HK vs HSI -->
-            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 space-y-1">
-              <div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
-                <span class="font-bold text-[var(--foreground)]">📈 近 5 年每日收益曲線（港股 HK vs 恒指，基期=100）</span>
-                <span id="mp-hk-curve-hud" class="font-mono text-[var(--muted-foreground)] tabular-nums">載入收益曲線...</span>
+            <!-- Two Charts: Live Simulation (from today) + 5-Year Backtest -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div class="rounded-lg border border-sky-500/25 bg-[var(--card)] p-2.5 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
+                  <span class="font-bold text-sky-700 dark:text-sky-400">🔵 實盤模擬收益曲線（由今日起）</span>
+                  <span id="mp-hk-live-hud" class="font-mono text-[var(--muted-foreground)] tabular-nums">載入中...</span>
+                </div>
+                <div class="relative w-full h-[135px]">
+                  <canvas id="mpHkLiveCurveCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
               </div>
-              <div class="relative w-full h-[145px]">
-                <canvas id="mpHkCurveCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
+                  <span class="font-bold text-[var(--foreground)]">📈 近 5 年每日收益曲線（港股 HK vs 恒指，基期=100）</span>
+                  <span id="mp-hk-curve-hud" class="font-mono text-[var(--muted-foreground)] tabular-nums">載入收益曲線...</span>
+                </div>
+                <div class="relative w-full h-[135px]">
+                  <canvas id="mpHkCurveCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
               </div>
             </div>
             <div class="overflow-x-auto">
@@ -8683,8 +8705,8 @@
     function drawModelEquityCurve(canvasId, hudId, dataObj, portLabel, benchLabel, lineColor, fillRgba) {
       const cvs = document.getElementById(canvasId);
       const hud = document.getElementById(hudId);
-      const ser = dataObj?.series || [];
-      if (!cvs || ser.length < 10) {
+      const ser = dataObj?.series || dataObj?.curve || [];
+      if (!cvs || ser.length < 1) {
         if (hud) hud.textContent = "收益曲線暫無數據";
         return;
       }
@@ -8710,6 +8732,37 @@
         const pw = W - pad.left - pad.right, ph = H - pad.top - pad.bottom;
         const isDark = document.documentElement.classList.contains("dark");
 
+        ctx.clearRect(0, 0, W, H);
+        if (n === 1) {
+          // Day 1 inception view: base=100 line + inception dot + note
+          const midY = pad.top + ph * 0.5;
+          ctx.save();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = isDark ? "rgba(148,163,184,0.35)" : "rgba(100,116,139,0.35)";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(pad.left, midY); ctx.lineTo(pad.left + pw, midY); ctx.stroke();
+          ctx.restore();
+
+          const x0 = pad.left + 16;
+          ctx.fillStyle = lineColor;
+          ctx.beginPath(); ctx.arc(x0, midY, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = isDark ? "#0f172a" : "#ffffff";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText("+0.0%", W - pad.right + 5, midY);
+          ctx.fillStyle = isDark ? "#cbd5e1" : "#334155";
+          ctx.font = "11px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText(`建倉啟動日 ${ser[0][0]}（基期 100.00）`, x0 + 12, midY - 10);
+          ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+          ctx.font = "10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText("每個交易日收市後自動續畫實盤淨值曲線", x0 + 12, midY + 10);
+          return;
+        }
+
         let lo = Infinity, hi = -Infinity;
         for (let i = 0; i < n; i++) {
           if (ser[i][1] < lo) lo = ser[i][1];
@@ -8717,12 +8770,11 @@
           if (ser[i][1] > hi) hi = ser[i][1];
           if (ser[i][2] > hi) hi = ser[i][2];
         }
-        const sp = Math.max(hi - lo, 10);
-        lo -= sp * 0.06; hi += sp * 0.06;
+        const sp = Math.max(hi - lo, 2);
+        lo -= sp * 0.08; hi += sp * 0.08;
         const xOf = i => pad.left + (i / Math.max(1, n - 1)) * pw;
         const yOf = v => pad.top + (1 - (v - lo) / (hi - lo)) * ph;
 
-        ctx.clearRect(0, 0, W, H);
         const y100 = yOf(100);
         if (y100 >= pad.top && y100 <= pad.top + ph) {
           ctx.save();
@@ -8767,13 +8819,14 @@
         ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
         ctx.textAlign = "left"; ctx.textBaseline = "middle";
         [hi, (hi + lo) / 2, lo].forEach(v => {
-          const pct = Math.round(v - 100);
-          ctx.fillText(`${pct >= 0 ? "+" : ""}${pct}%`, W - pad.right + 5, yOf(v));
+          const pct = (v - 100);
+          ctx.fillText(`${pct >= 0 ? "+" : ""}${Math.abs(pct) < 10 ? pct.toFixed(1) : Math.round(pct)}%`, W - pad.right + 5, yOf(v));
         });
 
         ctx.textAlign = "center"; ctx.textBaseline = "top";
-        [0, Math.floor(n / 3), Math.floor(2 * n / 3), n - 1].forEach(i => {
-          ctx.fillText(ser[i][0].slice(0, 7), xOf(i), H - 14);
+        const ticks = n <= 4 ? [...Array(n).keys()] : [0, Math.floor(n / 3), Math.floor(2 * n / 3), n - 1];
+        ticks.forEach(i => {
+          ctx.fillText(n > 60 ? ser[i][0].slice(0, 7) : ser[i][0].slice(5), xOf(i), H - 14);
         });
 
         if (hoverIdx >= 0 && hoverIdx < n) {
@@ -8789,15 +8842,17 @@
       };
 
       render(-1);
-      cvs.onmousemove = (ev) => {
-        const rect = cvs.getBoundingClientRect();
-        const padL = 6, padR = 48, pw = Math.max(1, rect.width - padL - padR);
-        const rel = Math.max(0, Math.min(1, (ev.clientX - rect.left - padL) / pw));
-        const idx = Math.round(rel * (n - 1));
-        setHud(ser[idx]);
-        render(idx);
-      };
-      cvs.onmouseleave = () => { setHud(last); render(-1); };
+      if (n > 1) {
+        cvs.onmousemove = (ev) => {
+          const rect = cvs.getBoundingClientRect();
+          const padL = 6, padR = 48, pw = Math.max(1, rect.width - padL - padR);
+          const rel = Math.max(0, Math.min(1, (ev.clientX - rect.left - padL) / pw));
+          const idx = Math.round(rel * (n - 1));
+          setHud(ser[idx]);
+          render(idx);
+        };
+        cvs.onmouseleave = () => { setHud(last); render(-1); };
+      }
     }
 
     function renderModelPortfolios() {
@@ -8824,8 +8879,9 @@
         drawModelEquityCurve("mpHkCurveCanvas", "mp-hk-curve-hud", h, "港股 HK", "HSI", "#0ea5e9", "rgba(14,165,233,0.12)");
       }
 
-      const renderSimCard = (simState, prefix, accentCls, benchName) => {
+      const renderSimCard = (simState, prefix, accentCls, benchName, liveCanvasId, lineColor, fillRgba) => {
         if (!simState || !simState.holdings?.length) return;
+        drawModelEquityCurve(liveCanvasId, `mp-${prefix}-live-hud`, simState, prefix === "us" ? "美股 US" : "港股 HK", benchName, lineColor, fillRgba);
         const allocEl = document.getElementById(`mp-${prefix}-alloc`);
         const barEl = document.getElementById(`mp-${prefix}-bar`);
         const liveEl = document.getElementById(`mp-${prefix}-live`);
@@ -8884,8 +8940,8 @@
         }
       };
 
-      if (LIVE_6STOCK_SIM?.us) renderSimCard(LIVE_6STOCK_SIM.us, "us", "text-emerald-700 dark:text-emerald-400", "SPY");
-      if (LIVE_6STOCK_SIM?.hk) renderSimCard(LIVE_6STOCK_SIM.hk, "hk", "text-sky-700 dark:text-sky-400", "恒指");
+      if (LIVE_6STOCK_SIM?.us) renderSimCard(LIVE_6STOCK_SIM.us, "us", "text-emerald-700 dark:text-emerald-400", "SPY", "mpUsLiveCurveCanvas", "#10b981", "rgba(16,185,129,0.12)");
+      if (LIVE_6STOCK_SIM?.hk) renderSimCard(LIVE_6STOCK_SIM.hk, "hk", "text-sky-700 dark:text-sky-400", "恒指", "mpHkLiveCurveCanvas", "#0ea5e9", "rgba(14,165,233,0.12)");
     }
 
     // Boot
