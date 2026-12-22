@@ -127,7 +127,7 @@
         右側順勢交易與主動風控框架：結合「30 秒每日決策指揮台 → 4 維加權大市模型與 FTD → 初步建倉 30% / 待突破 / 等回踩 → 主升買入 100% / 雙重確認 → 共振鎖利與主動護盾清倉」，配搭個股 4 維技術支持阻力、2R/3R/4R 最高買入價試算及雙網共振篩選。
       </p>
       <p class="text-xs font-mono text-[var(--muted-foreground)]" id="method-meta">
-        回測期 2018-12 至 2026-12（8 年）· 方法論 v3（2026-12-21 更新）· 載入最新數據日期中…
+        回測期 2018-12 至 2026-12（8 年）· 方法論 v4（2026-12-22 更新）· 載入最新數據日期中…
       </p>
       <p class="text-xs leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
         ⚠️ <strong>一句話總結：</strong>呢個系統用「回報換回撤」——8 年 627 隻等權組合回報約為 Buy &amp; Hold 四成（+114.3% 對 +282.6%），
@@ -301,16 +301,38 @@
       </p>
     </section>
 
-    <!-- 四、執行標準與每日精選電郵 -->
+    <!-- 四、執行標準、零重疊正交排序與每日精選 -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
-      <h2 class="text-base font-bold tracking-tight">四、執行標準與每日精選電郵</h2>
+      <h2 class="text-base font-bold tracking-tight">四、執行標準、零重疊正交排序與每日精選電郵</h2>
       <ul class="text-sm leading-relaxed space-y-1.5 list-disc pl-5 text-[var(--muted-foreground)]">
-        <li><strong class="text-[var(--foreground)]">成交價與滑點：</strong>一律採下一交易日開盤價成交，雙邊滑點 0.20%（買/賣各 0.10%），零重繪。</li>
-        <li><strong class="text-[var(--foreground)]">唔計項目：</strong>回測唔計佣金、稅費、再平衡成本，現金部分假設 0% 利息（保守假設）。</li>
-        <li><strong class="text-[var(--foreground)]">每日精選電郵（週二至週六 06:30 HKT）：</strong>開頭分港／美列出最新買入、初步建倉、賣出及待突破家數，並以「綜合評分 ＋ 異動資金流 ＋ 買點緊貼度 ＋ 近 7 日催化劑新聞」精選：
-          <span class="text-[var(--foreground)] font-medium">已出買訊（港 4 ＋ 美 4）</span>、
-          <span class="text-[var(--foreground)] font-medium">初步建倉 30%（港 3 ＋ 美 3，✨金叉優先）</span> 及
-          <span class="text-[var(--foreground)] font-medium">待突破（港 3 ＋ 美 3）</span>，並嚴格剔除已大幅拉升追高之標的。</li>
+        <li><strong class="text-[var(--foreground)]">成交價與滑點：</strong>單股回測一律採下一交易日開盤價成交、雙邊滑點 0.20%；每月 6 股模擬組合計入單邊 0.15%（美股）／0.25%（港股含印花稅）交易成本，零重繪。</li>
+        <li><strong class="text-[var(--foreground)]">零 Double Counting 正交排序：</strong>先用綜合評分與反追高門檻（近 3 日新訊號、距支持 ≤+6.5%、趨勢防線 ≤12%、剔除資金淨流出）做入圍過濾，再按市場結構以獨立子因子重新配權（絕不重複計算）：
+          <div class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5">
+              <strong class="text-emerald-700 dark:text-emerald-400">🇺🇸 美股正交公式：</strong>
+              <span class="text-[var(--foreground)] font-semibold">55% 風險調整動量（RS/Vol）＋ 25% 資金流 ＋ 20% 基本面</span>。
+              <div class="mt-0.5 text-[var(--muted-foreground)]"><code>RS/Vol = (RS60 + 0.5×RS120) ÷ max(20日年化波動率, 15%)</code>，專揀跑贏大市最多、走勢最順滑少震倉的趨勢龍頭。</div>
+            </div>
+            <div class="rounded-lg border border-sky-500/30 bg-sky-500/5 p-2.5">
+              <strong class="text-sky-700 dark:text-sky-400">🇭🇰 港股正交公式：</strong>
+              <span class="text-[var(--foreground)] font-semibold">50% 低波資金流 ＋ 30% 低波動量 ＋ 20% 基本面</span>。
+              <div class="mt-0.5 text-[var(--muted-foreground)]">將資金分與動量分除以波動率係數 <code>max(Vol/25%, 0.7)</code>，專捉有真金白銀流入、又避開游資急炒假突破的穩健港股。</div>
+            </div>
+          </div>
+        </li>
+        <li><strong class="text-[var(--foreground)]">雙場景資金流邏輯：</strong>
+          <span class="text-[var(--foreground)] font-medium">💎 量先價行</span>（突破／待突破／新買入時，成交額放量 ≥+30%、買盤 ≥55%、CMF &gt; 0 且股價仍緊貼 20MA ≤+4%，獎勵機構先行吸籌）；
+          <span class="text-[var(--foreground)] font-medium">🧲 縮量鎖倉</span>（等回踩與 VCP 縮波時，只要中線 CMF20 ≥ 0，反轉獎勵短期成交縮減，縮得越乾淨得分越高）。
+        </li>
+        <li><strong class="text-[var(--foreground)]">網頁「個股交易部署」與每日精選電郵（週二至週六 06:30 HKT）1 比 1 同步：</strong>
+          統一設有 <span class="text-[var(--foreground)] font-medium">🏆 今日精選（≥ $10B 中／大／超大盤 Top 4）</span>、
+          <span class="text-[var(--foreground)] font-medium">🚀 新買入</span>、
+          <span class="text-[var(--foreground)] font-medium">🧲 等回踩</span>、
+          <span class="text-[var(--foreground)] font-medium">🎯 待突破</span>、
+          <span class="text-[var(--foreground)] font-medium">🟦 初步買30%倉位</span>、
+          <span class="text-[var(--foreground)] font-medium">🟡 大盤股抄底（≥ $50B）</span> 及
+          <span class="text-[var(--foreground)] font-medium">⚠️ 破位/派貨</span>，每隻均並列顯示「支持位（+距支持%）· 趨勢防線（-風險%）· 2R 最高買價 ✅ · 資金流異動」。
+        </li>
       </ul>
     </section>
 
@@ -531,6 +553,66 @@
         </p>
       </div>
 
+      <!-- 6C: 2026-12-22 新增：每月 6 股實證模擬組合（美股 US ＋ 港股 HK · 全程 80%–100% 滿倉） -->
+      <div class="space-y-2.5 pt-3 border-t border-[var(--border)]">
+        <div class="text-xs font-semibold text-[var(--foreground)]">（C）2026-12-22 新增：🏆 每月 6 股實證模擬組合（美股 US ＋ 港股 HK · 全程 80%–100% 滿倉）</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          嚴格鎖定<strong>中／大／超大盤（市值 ≥ $10B USD，美股 518 隻／港股 158 隻）</strong>、<strong>每月首個交易日調倉一次</strong>（8 年實測證實每月調倉顯著跑贏每兩週換倉，因避開短期均值回歸噪音與高換手摩擦），並設<strong>現金上限 20%（全程 80%–100% 滿倉）</strong>。
+          組合採用<strong>廣義逆波動 1.5 次方加權（<code>1 / Vol<sup>1.5</sup></code>，單股上限 30%）</strong>——數學上位於風險平價（<code>p=1</code>，Bridgewater）與馬科維茨最小方差（<code>p=2</code>）的黃金中點，並結合低波動異象（Frazzini &amp; Pedersen 2014），讓穩健低波強股擔任壓艙石、高波飆股輕倉推進：
+        </p>
+        <div class="overflow-x-auto">
+          <table class="m-table w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2">模擬組合（近 5 年 2021-12 至 2026-12）</th>
+                <th class="py-2 px-2">選股與倉位準則</th>
+                <th class="py-2 px-2 text-right">5 年年化</th>
+                <th class="py-2 px-2 text-right">最大回撤</th>
+                <th class="py-2 px-2 text-right">夏普比率</th>
+                <th class="py-2 pl-2 text-right">平均倉位</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] num">
+              <tr class="bg-emerald-500/5">
+                <td class="py-2 pr-2 font-bold font-sans text-emerald-700 dark:text-emerald-400">🇺🇸 美股 6 股模擬組合（US）</td>
+                <td class="py-2 px-2 font-sans text-[var(--muted-foreground)]">主升持倉 ＋ <code>RS/Vol</code> Top 6（同行業 ≤3）＋ <code>1/Vol<sup>1.5</sup></code>（≤30%）＋ SPY 破 50/200MA 留 20% 現金</td>
+                <td class="py-2 px-2 text-right font-bold text-emerald-700 dark:text-emerald-400">+35.04%</td>
+                <td class="py-2 px-2 text-right font-semibold">-20.06%</td>
+                <td class="py-2 px-2 text-right font-bold">1.48</td>
+                <td class="py-2 pl-2 text-right">92.8%</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-sans text-[var(--muted-foreground)]">對照基準：SPY 標普 500</td>
+                <td class="py-2 px-2 font-sans text-[var(--muted-foreground)]">100% 買入持有</td>
+                <td class="py-2 px-2 text-right text-[var(--muted-foreground)]">+10.25%</td>
+                <td class="py-2 px-2 text-right text-[var(--muted-foreground)]">-24.50%</td>
+                <td class="py-2 px-2 text-right text-[var(--muted-foreground)]">0.58</td>
+                <td class="py-2 pl-2 text-right text-[var(--muted-foreground)]">100.0%</td>
+              </tr>
+              <tr class="bg-sky-500/5">
+                <td class="py-2 pr-2 font-bold font-sans text-sky-700 dark:text-sky-400">🇭🇰 港股 6 股模擬組合（HK）</td>
+                <td class="py-2 px-2 font-sans text-[var(--muted-foreground)]">主升持倉 ＋ 資金 ≥12 &amp; Vol ≤30% ＋ 低波資金動量 Top 6（同行業 ≤2）＋ <code>1/Vol<sup>1.5</sup></code>（≤30%）＋ 恒指破 50/200MA 留 20% 現金</td>
+                <td class="py-2 px-2 text-right font-bold text-sky-700 dark:text-sky-400">+11.44%</td>
+                <td class="py-2 px-2 text-right font-semibold">-22.69%</td>
+                <td class="py-2 px-2 text-right font-bold">0.92</td>
+                <td class="py-2 pl-2 text-right">87.4%</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-sans text-[var(--muted-foreground)]">對照基準：HSI 恒生指數</td>
+                <td class="py-2 px-2 font-sans text-[var(--muted-foreground)]">100% 買入持有</td>
+                <td class="py-2 px-2 text-right text-[var(--muted-foreground)]">+2.36%</td>
+                <td class="py-2 px-2 text-right text-[var(--muted-foreground)]">-38.53%</td>
+                <td class="py-2 px-2 text-right text-[var(--muted-foreground)]">0.09</td>
+                <td class="py-2 pl-2 text-right text-[var(--muted-foreground)]">100.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--muted-foreground)]">
+          🟢 <strong>實盤模擬自動追蹤：</strong>兩組 6 股模擬組合已於 <strong>2026-12-21</strong> 正式建倉啟動（基期淨值 100.00），網頁「今日部署」同步展示「由今日起實盤收益曲線」與「近 5 年回測收益曲線」，每日收市後自動更新每隻持股買入價、現價盈虧%與組合淨值，並於每月首個交易日自動換倉。
+        </p>
+      </div>
+
       <div class="text-xs leading-relaxed text-[var(--muted-foreground)] space-y-1">
         <p>註：ETF 專區三個數要分開睇——20/22 隻回撤低過 B&amp;H（90.9% 為比例）；組合回撤減幅 54.5%；單隻 ETF 回撤減幅中位數 25%。</p>
         <p>註：費半組（Sharpe 0.93 對 0.97）同恒指組（0.41 對 0.54）跑輸 Buy &amp; Hold；港股震盪較多，建議單倉控制喺美股嘅 50%–70%。</p>
@@ -570,14 +652,14 @@
         投資涉及風險，入市前請自行判斷或諮詢持牌專業人士。第三方數據來源不保證完全準確或及時。
       </p>
       <p class="text-xs text-[var(--muted-foreground)]">
-        <a href="index.html#today" class="font-semibold hover:underline" style="color:var(--primary)">← 返回雷達主頁</a>
+        <a href="index.html#deploy" class="font-semibold hover:underline" style="color:var(--primary)">← 返回今日部署</a>
         · <a href="index.html#strategy" class="font-semibold hover:underline" style="color:var(--primary)">策略與回測</a>
         · <a href="landing.html" class="font-semibold hover:underline" style="color:var(--primary)">產品介紹</a>
       </p>
     </section>
 
     <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4">
-      多重優勢量化選股（美港股訊號雷達 M.E.T.S.）· 方法論 v2（2026-12-15）· 僅供研究參考，不構成投資建議
+      多重優勢量化選股（美港股訊號雷達 M.E.T.S.）· 方法論 v4（2026-12-22）· 僅供研究參考，不構成投資建議
     </footer>
   </div>
 
@@ -602,7 +684,7 @@
         if (el && md) {
           el.textContent = "回測期 2018-12 至 2026-12（8 年）· 掃描範圍 " +
             (total ? total.toLocaleString() : "—") + " 隻 · 最新數據截至 " +
-            md + " 收市 · 方法論 v2（2026-12-15 更新）";
+            md + " 收市 · 方法論 v4（2026-12-22 更新）";
         }
         var cntEl = document.getElementById("scan-total-cnt");
         if (cntEl && total) cntEl.textContent = total.toLocaleString();
