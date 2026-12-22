@@ -295,31 +295,24 @@
           <div id="dep-flow-foot" class="text-[11px] text-[var(--muted-foreground)] pt-1">來源：SPDR 官方份額申贖 + TradingView 同步 NAV/Shares</div>
         </div>
 
-        <!-- Right: Individual Stock Trade Deployment -->
+        <!-- Right: Individual Stock Trade Deployment (Email-Style Clear Action View) -->
         <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-bold text-[var(--foreground)] flex items-center gap-2"><span class="inline-block w-1 h-4 rounded-full bg-[var(--primary)]"></span>個股交易部署</h2>
+            <h2 class="text-sm font-bold text-[var(--foreground)] flex items-center gap-2"><span class="inline-block w-1 h-4 rounded-full bg-[var(--primary)]"></span>個股交易部署（同步每日精選標準）</h2>
             <button type="button" id="dep-goto-screener" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">全部策略訊號 ›</button>
           </div>
-          <!-- Primary Group Tabs -->
-          <div class="flex flex-wrap items-center gap-4 border-b border-[var(--border)] text-xs font-bold" id="dep-grp-tabs">
-            <button type="button" data-depgrp="v15" class="dep-grp-btn pb-2 cursor-pointer text-[var(--foreground)] border-b-2 border-[var(--primary)]">主升策略訊號</button>
-            <button type="button" data-depgrp="short" class="dep-grp-btn pb-2 cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">短線入場部署</button>
-            <button type="button" data-depgrp="risk" class="dep-grp-btn pb-2 cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">破位風險</button>
-          </div>
-          <!-- Sub Tabs -->
-          <div id="dep-sub-tabs" class="flex flex-wrap items-center gap-3 text-xs font-semibold"></div>
-          <div id="dep-tbl-desc" class="text-[11px] text-[var(--muted-foreground)]"></div>
-          <!-- Clean 5-Column Deployment Table -->
+          <!-- Unified Action Tabs (1-to-1 with Daily Email) -->
+          <div class="flex flex-wrap items-center gap-1.5 pb-1 border-b border-[var(--border)] text-[11.5px] font-bold" id="dep-sub-tabs"></div>
+          <div id="dep-tbl-desc" class="text-[11px] text-[var(--muted-foreground)] leading-snug"></div>
+          <!-- Email-Style 4-Column Actionable Table -->
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-left border-collapse">
               <thead>
                 <tr class="border-b border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
-                  <th class="py-2 pr-2 font-semibold">股票</th>
-                  <th class="py-2 px-2 text-right font-semibold">收市</th>
-                  <th class="py-2 px-2 text-right font-semibold">評分</th>
-                  <th class="py-2 px-2 text-right font-semibold">短線支持</th>
-                  <th class="py-2 pl-2 text-right font-semibold">趨勢防線</th>
+                  <th class="py-2 pr-2 font-semibold">個股 / 評分 / 市值</th>
+                  <th class="py-2 px-2 font-semibold">操作訊號 / 現價</th>
+                  <th class="py-2 px-2 font-semibold">支持 / 防線 / 2R最高買</th>
+                  <th class="py-2 pl-2 font-semibold">資金流異動</th>
                 </tr>
               </thead>
               <tbody id="dep-tbl-body" class="divide-y divide-[var(--border)]/60"></tbody>
@@ -8392,28 +8385,22 @@
     }
 
     function renderDeployTable() {
-      document.querySelectorAll(".dep-grp-btn").forEach(b => {
-        const on = b.dataset.depgrp === DEP.grp;
-        b.className = `dep-grp-btn pb-2 cursor-pointer ${on ? "text-[var(--foreground)] border-b-2 border-[var(--primary)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
-      });
-      const subDefs = DEP.grp === "v15"
-        ? [{ k: "new_buy", lbl: "今日新買入", desc: "最新觸發 主升買入訊號。開倉前先核對大市倉位上限及個股防線。" },
-           { k: "pre_brk", lbl: "🎯 待突破", desc: "站上 200MA、評分 ≥60、RS > 0 且逼近阻力 ≤3%（含 VCP/EP/均線發散）。" },
-           { k: "scout",   lbl: "🟦 初步30%", desc: "左側 5/10/20MA 齊升放量建倉點，嚴守 −8% 初步止蝕。" }]
-        : DEP.grp === "short"
-          ? [{ k: "pre_brk",  lbl: "🎯 待突破 (Pre-Breakout)", desc: "突破前夕提早部署名單：含 VCP 縮波、EP 跳空、9/21/50 EMA 發散。" },
-             { k: "pullback", lbl: "🧲 等回踩 (Pullback)",     desc: "主升持倉中縮量回踩 ≥2 重共振支持區上沿 2% 內，提供二次上車機會。" },
-             { k: "dbl",      lbl: "⚡ 雙重確認",               desc: "BUY 後放量 ≥1.5x 突破買入日高位，確認主升浪啟動。" }]
-          : [{ k: "dist",  lbl: "🚨 派貨警號", desc: "持倉期間異常放量轉弱，宜提防高位派貨並考慮減倉。" },
-             { k: "exit",  lbl: "📤 今日離場", desc: "跌破 M.E.T.S. 主動護盾防線，紀律離場避開主跌浪。" },
-             { k: "clear", lbl: "🟢 共振清倉", desc: "多指標共振轉空清倉訊號，高勝率止盈保護利潤。" }];
+      const subDefs = [
+        { k: "top4",     lbl: "🏆 今日精選",  desc: "比照每日電郵 Best of the Best 標準：嚴格鎖定中／大／超大盤（≥ $10B）、緊貼支持（≤+6.5%）、零重疊正交排序（美股 RS/Vol · 港股低波資金）。" },
+        { k: "new_buy",  lbl: "🚀 新鮮買入",  desc: "近 3 日內新觸發主升買入或 ⚡ 雙重確認，已剔除距支持 >+6.5%、止蝕 >12% 及資金淨流出標的。" },
+        { k: "pullback", lbl: "🧲 等回踩",    desc: "主升持倉中回踩 ≥2 重支持上沿 ≤2% ＋ 縮量鎖倉（CMF20 ≥ 0），提供低風險二次上車點。" },
+        { k: "pre_brk",  lbl: "🎯 待突破",    desc: "站上 200MA、評分 ≥60、RS > 0 且逼近阻力 ≤3%（含 VCP 縮波 / EP 跳空 / 9·21·50 發散 / 💎 量先價行）。" },
+        { k: "scout",    lbl: "🟦 初步30%",   desc: "近 3 日左側試倉訊號（嚴守 −8% 初步止蝕，已剔除追高與資金淨流出標的）。" },
+        { k: "dip",      lbl: "🟡 大盤抄底",  desc: "僅限大盤（≥ $50B）或超大盤（≥ $200B）近 3 日出現「抄底 / 抄底底背離」訊號。" },
+        { k: "risk",     lbl: "⚠️ 破位/派貨", desc: "持倉期間觸發 🚨 異常放量派貨、📤 今日護盾離場或 🟢 共振清倉警號之股份。" },
+      ];
 
-      if (!subDefs.some(x => x.k === DEP.sub)) DEP.sub = subDefs[0].k;
+      if (!subDefs.some(x => x.k === DEP.sub)) DEP.sub = "top4";
       const subBox = document.getElementById("dep-sub-tabs");
       if (subBox) {
         subBox.innerHTML = subDefs.map(s => {
           const on = s.k === DEP.sub;
-          return `<button type="button" data-depsub="${s.k}" class="pb-1 cursor-pointer transition-colors ${on ? "text-[var(--foreground)] border-b-2 border-[var(--primary)] font-bold" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${s.lbl}</button>`;
+          return `<button type="button" data-depsub="${s.k}" class="px-2 py-1 rounded-md cursor-pointer transition-colors ${on ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-bold" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]/60"}">${s.lbl}</button>`;
         }).join("");
         subBox.querySelectorAll("[data-depsub]").forEach(b => b.addEventListener("click", () => {
           DEP.sub = b.dataset.depsub;
@@ -8426,42 +8413,53 @@
 
       const mktCode = DEP.mkt === "hk" ? "HK" : "US";
       const all = (SUMMARY?.stocks || []).filter(s => !s.is_etf && s.mkt === mktCode);
-      let rows = [];
-      if (DEP.sub === "new_buy") rows = all.filter(s => s.v15_cat === "V15_NEW_BUY");
-      else if (DEP.sub === "pre_brk") rows = all.filter(s => typeof s.is_pre_breakout === "boolean" ? s.is_pre_breakout : s.v15_cat === "V15_WAIT");
-      else if (DEP.sub === "scout") rows = all.filter(s => Boolean(s.v15_scout_active));
-      else if (DEP.sub === "pullback") rows = all.filter(s => Boolean(s.is_pullback));
-      else if (DEP.sub === "dbl") rows = all.filter(s => Boolean(s.v15_dbl_confirm));
-      else if (DEP.sub === "dist") rows = all.filter(s => Boolean(s.v15_dist_alert));
-      else if (DEP.sub === "exit") rows = all.filter(s => s.v15_cat === "V15_NEW_EXIT");
-      else if (DEP.sub === "clear") rows = all.filter(s => s.res_recent && s.res_last_type === "RES_SELL_CONFIRM");
+      const latestDate = all.reduce((mx, s) => (s.date && s.date > mx ? s.date : mx), "");
+      const daysBetween = (d1, d2) => {
+        if (!d1 || !d2) return 999;
+        return Math.round((new Date(d2.slice(0, 10)) - new Date(d1.slice(0, 10))) / 86400000);
+      };
 
-      // Zero-double-counting orthogonal helpers (aligned with 5Y & 8Y backtests & daily email)
       const _estVol = s => (typeof s.vol20 === "number" && s.vol20 > 5) ? s.vol20 : (typeof s.v15_stop_pct === "number" && s.v15_stop_pct > 2 ? Math.max(15, Math.min(80, s.v15_stop_pct * 2.2)) : 28);
       const _rsVol = s => ((Number(s.rs60) || 0) + 0.5 * (Number(s.rs120) || 0)) / Math.max(_estVol(s), 15);
       const _isVlp = s => (s.dv_chg_pct >= 30 && s.up_dv_pct >= 55 && s.cmf20 > 0 && s.ma20_dev >= -3 && s.ma20_dev <= 4);
       const _isDryLock = s => (s.dv_chg_pct <= 0 && s.cmf20 >= 0 && (s.up_dv_pct == null || s.up_dv_pct >= 48));
+      const _supInfo = s => {
+        const sup = s.sr_sup1_hi || s.sr_sup1 || s.v15_sup16;
+        const dist = (sup && s.close > 0) ? ((s.close - sup) / s.close * 100) : null;
+        return { sup, dist, lbl: s.sr_sup1_lbl || "技術支持" };
+      };
+      const _calc2r = s => {
+        if (!s.close || s.close <= 0) return null;
+        const T = (s.sr_res1 && s.sr_res1 > s.close) ? s.sr_res1 : s.close * 1.15;
+        const S = (s.v15_stop && s.v15_stop > 0 && s.v15_stop < s.close) ? s.v15_stop : (s.sr_sup1_lo || s.close * 0.92);
+        return T > S ? ((T + 2 * S) / 3) : null;
+      };
+      const _isTight = (s, maxSup = 6.5, maxStop = 12.0) => {
+        if ((s.ma20_dev ?? 0) > 6.5 || (s.ma60_dev ?? 0) > 18 || (s.rsi ?? 50) > 68) return false;
+        const { dist } = _supInfo(s);
+        if (dist != null && dist > maxSup) return false;
+        if (typeof s.v15_stop_pct === "number" && s.v15_stop_pct > maxStop) return false;
+        return true;
+      };
+      const _badFlow = (s, isPb) => {
+        if (isPb) return (s.cmf20 != null && s.cmf20 < 0) || ((s.up_dv_pct ?? 50) < 45 && (s.cmf20 ?? 0) < 5);
+        if ((s.score_flow ?? 15) < 10) return true;
+        if ((s.cmf20 ?? 0) < 0 && (s.up_dv_pct ?? 50) < 48) return true;
+        if ((s.dv_chg_pct ?? 0) < -20 && (s.cmf20 ?? 0) <= 0) return true;
+        return false;
+      };
       const _orthScore = (s, isPb) => {
         const vol = _estVol(s), sf = Number(s.score_flow) || 0, sm = Number(s.score_mom) || 0;
         const sfd = (typeof s.score_fund === "number") ? s.score_fund : 15;
         let nf = Math.min(100, Math.max(0, sf / 30 * 100));
         if (isPb && (s.cmf20 == null || s.cmf20 >= 0)) {
           const dv = Number(s.dv_chg_pct) || 0, cmf = Number(s.cmf20) || 0, up = Number(s.up_dv_pct ?? 50);
-          const pDry = Math.min(15, Math.max(0, (30 - dv) / 60 * 15));
-          const pCmf = Math.min(8, Math.max(0, (cmf + 15) / 35 * 8));
-          const pUp = Math.min(7, Math.max(0, (up - 35) / 35 * 7));
-          nf = (pDry + pCmf + pUp) / 30 * 100;
+          nf = (Math.min(15, Math.max(0, (30 - dv) / 60 * 15)) + Math.min(8, Math.max(0, (cmf + 15) / 35 * 8)) + Math.min(7, Math.max(0, (up - 35) / 35 * 7))) / 30 * 100;
         }
-        const nm = Math.min(100, Math.max(0, sm / 40 * 100));
-        const nfd = Math.min(100, Math.max(0, sfd / 30 * 100));
-        let base = 0;
-        if (s.mkt === "US") {
-          const nRam = Math.min(100, Math.max(0, (_rsVol(s) + 0.5) / 2.5 * 100));
-          base = 0.55 * nRam + 0.25 * nf + 0.20 * nfd;
-        } else {
-          const vd = Math.max(vol / 25, 0.70);
-          base = 0.50 * Math.min(115, nf / vd) + 0.30 * Math.min(115, nm / vd) + 0.20 * nfd;
-        }
+        const nm = Math.min(100, Math.max(0, sm / 40 * 100)), nfd = Math.min(100, Math.max(0, sfd / 30 * 100));
+        let base = s.mkt === "US"
+          ? 0.55 * Math.min(100, Math.max(0, (_rsVol(s) + 0.5) / 2.5 * 100)) + 0.25 * nf + 0.20 * nfd
+          : 0.50 * Math.min(115, nf / Math.max(vol / 25, 0.7)) + 0.30 * Math.min(115, nm / Math.max(vol / 25, 0.7)) + 0.20 * nfd;
         if (!isPb && _isVlp(s)) base += 6;
         if (isPb && _isDryLock(s)) base += 5;
         if (s.v15_dbl_confirm) base += 8;
@@ -8470,39 +8468,122 @@
       };
 
       const isPbMode = DEP.sub === "pullback";
-      const isRiskMode = DEP.grp === "risk";
-      if (!isRiskMode) {
-        // Filter out clear outflow / far-from-support traps for actionable tabs
-        rows = rows.filter(s => !s.v15_dist_alert && (isPbMode ? (s.cmf20 == null || s.cmf20 >= 0) : !((s.cmf20 ?? 0) < 0 && (s.up_dv_pct ?? 50) < 48)));
-        rows.sort((a, b) => _orthScore(b, isPbMode) - _orthScore(a, isPbMode));
+      const isRiskMode = DEP.sub === "risk";
+      const isDipMode = DEP.sub === "dip";
+
+      const getFreshBuys = () => all.filter(s => {
+        const bAge = daysBetween(s.v15_buy_d, latestDate);
+        const dAge = daysBetween(s.v15_dbl_d, latestDate);
+        const okSig = (s.v15_cat === "V15_NEW_BUY" && bAge >= 0 && bAge <= 3) || (s.v15_dbl_confirm && dAge >= 0 && dAge <= 2);
+        return okSig && !s.v15_dist_alert && (s.mcap_b || 0) >= 2 && (s.score_total || 0) >= 58 && _isTight(s) && !_badFlow(s, false);
+      }).map(s => ({ s, tag: s.v15_dbl_confirm ? `⚡ 雙重確認${s.v15_dbl_volx ? ` ${s.v15_dbl_volx}x` : ""}` : (s.v15_buy_d === latestDate ? "🚀 今日新買" : `🚀 新買(${daysBetween(s.v15_buy_d, latestDate)}日前)`), rk: _orthScore(s, false) + 12 }));
+
+      const getPullbacks = () => all.filter(s =>
+        s.is_pullback && !s.v15_dist_alert && (s.mcap_b || 0) >= 2 && (s.score_total || 0) >= 58 && _isTight(s, 4.5, 12) && !_badFlow(s, true)
+      ).map(s => ({ s, tag: `🧲 縮量回踩(${s.sr_sup1_conf || 2}重支持)`, rk: _orthScore(s, true) + 8 }));
+
+      const getPreBrk = () => all.filter(s =>
+        (typeof s.is_pre_breakout === "boolean" ? s.is_pre_breakout : s.v15_cat === "V15_WAIT")
+        && !s.v15_dist_alert && (s.mcap_b || 0) >= 2 && (s.score_total || 0) >= 58 && _isTight(s) && !_badFlow(s, false)
+      ).map(s => ({ s, tag: s.pb_traits?.length ? `🎯 待突破 · ${s.pb_traits.slice(0, 2).join("+")}` : "🎯 蓄勢待突破", rk: _orthScore(s, false) + 5 }));
+
+      const getScouts = () => all.filter(s => {
+        const age = daysBetween(s.v15_scout_d, latestDate);
+        return s.v15_scout_active && age >= 0 && age <= 3 && !s.v15_dist_alert && (s.mcap_b || 0) >= 2 && (s.score_total || 0) >= 54 && _isTight(s, 6.5, 14) && !_badFlow(s, false);
+      }).map(s => ({ s, tag: `🟦 初步30%${s.macd_gc ? " ✨金叉" : ""}`, rk: _orthScore(s, false) + 2 }));
+
+      let items = [];
+      if (DEP.sub === "top4") {
+        const map = new Map();
+        for (const it of [...getFreshBuys(), ...getPullbacks(), ...getPreBrk(), ...getScouts()]) {
+          const sym = it.s.symbol;
+          const m2r = _calc2r(it.s);
+          const sc = it.rk + (m2r && it.s.close <= m2r ? 6 : 0);
+          if (!map.has(sym) || sc > map.get(sym).rk) map.set(sym, { ...it, rk: sc });
+        }
+        const sorted = [...map.values()].sort((a, b) => b.rk - a.rk);
+        const big = sorted.filter(x => (x.s.mcap_b || 0) >= 10);
+        items = (big.length >= 4 ? big : [...big, ...sorted.filter(x => (x.s.mcap_b || 0) < 10)]).slice(0, 5);
+      } else if (DEP.sub === "new_buy") items = getFreshBuys().sort((a, b) => b.rk - a.rk).slice(0, 6);
+      else if (DEP.sub === "pullback") items = getPullbacks().sort((a, b) => b.rk - a.rk).slice(0, 6);
+      else if (DEP.sub === "pre_brk") items = getPreBrk().sort((a, b) => b.rk - a.rk).slice(0, 6);
+      else if (DEP.sub === "scout") items = getScouts().sort((a, b) => b.rk - a.rk).slice(0, 6);
+      else if (DEP.sub === "dip") {
+        items = all.filter(s => {
+          const age = daysBetween(s.res_last_d, latestDate);
+          return (s.res_last_type === "RES_BUY" || s.res_last_type === "RES_BUYDIV") && (s.mcap_b || 0) >= 50 && age >= 0 && age <= 3;
+        }).map(s => {
+          const age = daysBetween(s.res_last_d, latestDate);
+          const isDiv = s.res_last_type === "RES_BUYDIV";
+          const cap = (s.mcap_b || 0) >= 200 ? "超大盤" : "大盤";
+          return { s, tag: `${isDiv ? "🟡 抄底底背離" : "🟡 抄底"}(${age === 0 ? "今日" : `${age}日前`}) · ${cap}`, rk: (age === 0 ? 14 : 0) + (isDiv ? 10 : 0) + ((s.mcap_b || 0) >= 200 ? 6 : 0) + (s.score_flow || 0) * 0.6 + (s.score_total || 0) * 0.5 };
+        }).sort((a, b) => b.rk - a.rk).slice(0, 6);
       } else {
-        rows.sort((a, b) => (b.score_total ?? 0) - (a.score_total ?? 0));
+        items = all.filter(s => s.v15_dist_alert || s.v15_cat === "V15_NEW_EXIT" || (s.res_recent && s.res_last_type === "RES_SELL_CONFIRM"))
+          .map(s => ({
+            s,
+            tag: s.v15_cat === "V15_NEW_EXIT" ? "📤 今日護盾離場" : (s.res_recent && s.res_last_type === "RES_SELL_CONFIRM" ? "🟢 共振清倉" : "🚨 異常放量派貨"),
+            rk: (s.mcap_b || 0)
+          })).sort((a, b) => b.rk - a.rk).slice(0, 6);
       }
-      const topRows = rows.slice(0, 7);
+
       const tbody = document.getElementById("dep-tbl-body");
       if (!tbody) return;
-      if (!topRows.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-[var(--muted-foreground)]">目前${mktCode === "HK" ? "港股" : "美股"}暫無符合此條件之個股</td></tr>`;
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-[var(--muted-foreground)]">目前${mktCode === "HK" ? "港股" : "美股"}暫無符合此嚴格條件之標的（寧缺毋濫）</td></tr>`;
         return;
       }
-      tbody.innerHTML = topRows.map(s => {
-        const supTxt = (s.sr_sup1_lo != null && s.sr_sup1_hi != null && s.sr_sup1_lo !== s.sr_sup1_hi)
-          ? `${fmtNum(s.sr_sup1_lo)}–${fmtNum(s.sr_sup1_hi)}`
-          : (s.sr_sup1 != null ? fmtNum(s.sr_sup1) : fmtNum(s.v15_sup16));
-        const traits = (DEP.sub === "pre_brk" && s.pb_traits?.length) ? `<span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300">${escHtml(s.pb_traits.slice(0, 2).join("+"))}</span>` : "";
-        const flowTag = isPbMode && _isDryLock(s)
-          ? `<span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300">🧲縮量鎖倉</span>`
-          : (!isRiskMode && !isPbMode && _isVlp(s)
-            ? `<span class="ml-1 text-[10px] px-1 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">💎量先價行</span>` : "");
+
+      const fmtCap = m => !m ? "" : (m >= 1000 ? `$${(m / 1000).toFixed(1)}T` : `$${m >= 10 ? Math.round(m) : m.toFixed(1)}B`);
+      const buildFlowHtml = (s) => {
+        const dv = s.dv_chg_pct, up = s.up_dv_pct, cmf = s.cmf20, sf = s.score_flow;
+        const det = [
+          sf != null ? `資金 ${Math.round(sf)}/30` : "",
+          up != null ? `買盤${Math.round(up)}%` : "",
+          cmf != null ? `CMF ${cmf >= 0 ? "+" : ""}${Math.round(cmf)}%` : "",
+        ].filter(Boolean).join(" · ");
+        let badge = `<span class="text-[11px] text-[var(--muted-foreground)]">成交 ${dv != null ? `${dv >= 0 ? "+" : ""}${Math.round(dv)}%` : "--"}</span>`;
+        if ((isPbMode || s.is_pullback) && _isDryLock(s)) {
+          badge = `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10.5px] font-bold">🧲 縮量鎖倉 ${Math.round(dv)}%</span>`;
+        } else if (!isRiskMode && !isDipMode && _isVlp(s)) {
+          badge = `<span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10.5px] font-bold">💎 量先價行 +${Math.round(dv)}%</span>`;
+        } else if (dv >= 50 || (sf >= 24 && cmf >= 8)) {
+          badge = `<span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10.5px] font-bold">🔥 資金異動 ${dv >= 0 ? "+" : ""}${Math.round(dv)}%</span>`;
+        } else if (dv >= 20 || (cmf >= 5 && up >= 55)) {
+          badge = `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10.5px] font-semibold">📈 資金淨流入 ${dv >= 0 ? "+" : ""}${Math.round(dv)}%</span>`;
+        }
+        return `${badge}<div class="text-[10px] text-[var(--muted-foreground)] mt-0.5 font-mono">${det}</div>`;
+      };
+
+      tbody.innerHTML = items.map(({ s, tag }) => {
+        const { sup, dist } = _supInfo(s);
+        const m2r = _calc2r(s);
+        const ok2r = m2r != null && s.close <= m2r;
+        const supLine = sup != null
+          ? `<div class="font-mono text-[11px]"><span class="${dist != null && dist <= 3.5 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"} font-bold">支持 ${fmtNum(sup)}</span> <span class="text-[10px] text-[var(--muted-foreground)]">${dist != null ? `(${dist >= 0 ? "+" : ""}${dist.toFixed(1)}%)` : ""}</span></div>`
+          : "";
+        const stpPx = DEP.sub === "scout" ? (s.v15_scout_stop || s.v15_stop) : s.v15_stop;
+        const stpPct = DEP.sub === "scout" ? 8.0 : s.v15_stop_pct;
+        const stpLine = stpPx != null
+          ? `<div class="font-mono text-[11px] text-rose-600 dark:text-rose-400 font-bold">防線 ${fmtNum(stpPx)}${stpPct != null ? ` (-${Number(stpPct).toFixed(1)}%)` : ""}</div>`
+          : "";
+        const r2Line = m2r != null
+          ? `<div class="font-mono text-[10.5px] ${ok2r ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-[var(--muted-foreground)]"}">2R最高買 ${fmtNum(m2r)} ${ok2r ? "✅" : ""}</div>`
+          : "";
+        const sigCol = isRiskMode ? "text-rose-600 dark:text-rose-400" : isDipMode ? "text-amber-700 dark:text-amber-400" : isPbMode ? "text-sky-700 dark:text-sky-400" : "text-emerald-700 dark:text-emerald-400";
+        const dispName = (typeof dsZh === "function" && dsZh(s.symbol)) || s.name || "";
         return `<tr data-depsym="${escHtml(s.symbol)}" class="dep-sym-row cursor-pointer hover:bg-[var(--background)]/70 transition-colors">
-          <td class="py-2.5 pr-2">
-            <div class="font-bold font-mono text-[var(--foreground)]">${escHtml(s.symbol)}${traits}${flowTag}</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] truncate max-w-[180px]">${escHtml((typeof dsZh === "function" && dsZh(s.symbol)) || s.name || "")}</div>
+          <td class="py-2.5 pr-2 align-top">
+            <div class="font-bold font-mono text-[var(--foreground)]">${escHtml(s.symbol)} <span class="text-[10.5px] font-semibold text-[var(--muted-foreground)]">${s.score_total != null ? `${Math.round(s.score_total)}(${s.score_grade || ""})` : ""}</span></div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate max-w-[140px]">${escHtml(dispName)}</div>
+            <div class="text-[10px] font-mono text-[var(--muted-foreground)]">${fmtCap(s.mcap_b)} · ${escHtml((s.sector || "").replace(/^港股/, ""))}</div>
           </td>
-          <td class="py-2.5 px-2 text-right font-mono tabular-nums">${fmtNum(s.close)}</td>
-          <td class="py-2.5 px-2 text-right font-mono font-bold tabular-nums">${s.score_total != null ? s.score_total.toFixed(1) : "--"}</td>
-          <td class="py-2.5 px-2 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${supTxt}</td>
-          <td class="py-2.5 pl-2 text-right font-mono tabular-nums text-[var(--foreground)]">${fmtNum(s.v15_stop)}</td>
+          <td class="py-2.5 px-2 align-top">
+            <div class="font-bold text-[11px] ${sigCol} leading-snug">${escHtml(tag)}</div>
+            <div class="font-mono font-bold text-[var(--foreground)] mt-0.5">現價 ${fmtNum(s.close)}</div>
+          </td>
+          <td class="py-2.5 px-2 align-top whitespace-nowrap">${supLine}${stpLine}${r2Line || "—"}</td>
+          <td class="py-2.5 pl-2 align-top">${buildFlowHtml(s)}</td>
         </tr>`;
       }).join("");
       tbody.querySelectorAll(".dep-sym-row").forEach(tr => tr.addEventListener("click", () => selectStock(tr.dataset.depsym)));
