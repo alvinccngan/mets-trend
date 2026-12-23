@@ -8497,6 +8497,7 @@
     function renderDeployTable() {
       const subDefs = [
         { k: "top4",     lbl: "🏆 今日精選",     desc: "嚴格鎖定中／大／超大盤（≥ $10B）、緊貼支持（≤+6.5%）、獨立因子加權排序（美股 RS/Vol · 港股低波資金）。" },
+        { k: "mega3",    lbl: "👑 大盤精選3股",  desc: "嚴格鎖定大盤（≥ $50B）及超大盤（≥ $200B）最強 3 隻，不限新訊號日數，無更優標的則連續維持不變（同行業最多 2 隻）。" },
         { k: "new_buy",  lbl: "🚀 新買入",       desc: "近 3 日內新觸發主升買入或 ⚡ 雙重確認，已剔除距支持 >+6.5%、止蝕 >12% 及資金淨流出標的。" },
         { k: "pullback", lbl: "🧲 等回踩",       desc: "主升持倉中回踩 ≥2 重支持上沿 ≤2% ＋ 縮量鎖倉（CMF20 ≥ 0），提供低風險二次上車點。" },
         { k: "pre_brk",  lbl: "🎯 待突破",       desc: "站上 200MA、評分 ≥60、RS > 0 且逼近阻力 ≤3%（含 VCP 縮波 / EP 跳空 / 9·21·50 發散 / 💎 量先價行）。" },
@@ -8614,6 +8615,37 @@
         const sorted = [...map.values()].sort((a, b) => b.rk - a.rk);
         const big = sorted.filter(x => (x.s.mcap_b || 0) >= 10);
         items = (big.length >= 4 ? big : [...big, ...sorted.filter(x => (x.s.mcap_b || 0) < 10)]).slice(0, 5);
+      } else if (DEP.sub === "mega3") {
+        const cands = all.filter(s => {
+          if ((s.mcap_b || 0) < 50 || s.v15_dist_alert || (s.score_total || 0) < 58) return false;
+          if (!(s.v15_in_pos || s.is_pre_breakout || s.is_pullback)) return false;
+          if ((s.ma20_dev ?? 0) > 10.0 || (s.rsi ?? 50) > 74) return false;
+          return !_badFlow(s, !!s.is_pullback);
+        }).map(s => {
+          const isPb = !!s.is_pullback;
+          const { dist } = _supInfo(s);
+          const m2r = _calc2r(s);
+          let bonus = 0;
+          if (s.v15_cat === "V15_NEW_BUY") bonus += 6;
+          if (s.v15_dbl_confirm) bonus += 5;
+          if (isPb) bonus += 5;
+          if (s.is_pre_breakout) bonus += 4;
+          if (dist != null) bonus += (dist <= 4.0 ? 5 : dist <= 7.0 ? 2.5 : dist > 12.0 ? -5 : 0);
+          if (m2r && s.close <= m2r) bonus += 3;
+          if ((s.mcap_b || 0) >= 200) bonus += 2;
+          const capLbl = (s.mcap_b || 0) >= 200 ? "超大盤" : "大盤";
+          const sigLbl = s.v15_dbl_confirm ? "⚡ 雙重確認" : s.v15_cat === "V15_NEW_BUY" ? "🚀 新買入" : isPb ? "🧲 縮量回踩" : s.is_pre_breakout ? "🎯 待突破" : "📈 主升龍頭";
+          return { s, tag: `${sigLbl} · ${capLbl}`, rk: _orthScore(s, isPb) + bonus };
+        }).sort((a, b) => b.rk - a.rk);
+        const picked = [], secCnt = {};
+        for (const it of cands) {
+          const sec = (it.s.sector || "其他").replace(/^港股/, "");
+          if ((secCnt[sec] || 0) >= 2) continue;
+          picked.push(it);
+          secCnt[sec] = (secCnt[sec] || 0) + 1;
+          if (picked.length >= 3) break;
+        }
+        items = picked;
       } else if (DEP.sub === "new_buy") items = getFreshBuys().sort((a, b) => b.rk - a.rk).slice(0, 6);
       else if (DEP.sub === "pullback") items = getPullbacks().sort((a, b) => b.rk - a.rk).slice(0, 6);
       else if (DEP.sub === "pre_brk") items = getPreBrk().sort((a, b) => b.rk - a.rk).slice(0, 6);
