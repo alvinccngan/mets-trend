@@ -8414,6 +8414,43 @@
         }
       }
 
+      // Compute US sector/theme ETF anomaly & rotation radar (identify what themes the market is hyping/rotating into)
+      let usBannerHtml = "";
+      if (DEP.mkt === "us") {
+        const spy1d = Number.isFinite(bySym["SPY"]?.perf_1d) ? bySym["SPY"].perf_1d : 0;
+        const usEtfs = allEtfs.filter(e => (e.group === "標普11行業" || e.group === "科技主題" || e.group === "宏觀避險") && Number.isFinite(e.perf_1d));
+        const shortNm = e => (e.name || e.symbol).replace(/^標普|ETF|現貨/g, "").trim();
+        const fmtChip = (e, extra = "") => {
+          const c = e.perf_1d >= 0 ? "text-emerald-600" : "text-rose-600";
+          return `<span data-depsym="${escHtml(e.symbol)}" class="dep-sym-row inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-[10.5px] cursor-pointer hover:border-[var(--primary)]"><b>${escHtml(e.symbol)}</b><span class="font-sans text-[10px] text-[var(--muted-foreground)]">${escHtml(shortNm(e))}</span><span class="${c} font-bold">${e.perf_1d >= 0 ? "+" : ""}${e.perf_1d.toFixed(1)}%</span>${extra}</span>`;
+        };
+        const leaders = usEtfs.filter(e => (e.perf_1d - spy1d) >= 0.8 && e.perf_1d > 0)
+          .sort((a, b) => (b.perf_1d - spy1d) - (a.perf_1d - spy1d)).slice(0, 3);
+        const laggards = usEtfs.filter(e => (e.perf_1d - spy1d) <= -1.0 && e.perf_1d < 0)
+          .sort((a, b) => (a.perf_1d - spy1d) - (b.perf_1d - spy1d)).slice(0, 3);
+        const hotThemes = usEtfs.filter(e => Number.isFinite(e.perf_w) && e.perf_w >= 2.0 && ((Number.isFinite(e.flow_1m_m) && e.flow_1m_m > 0) || (Number.isFinite(e.flow_1w_m) && e.flow_1w_m > 0)))
+          .sort((a, b) => (b.perf_w + (b.flow_1m_pct_aum || 0) * 0.5) - (a.perf_w + (a.flow_1m_pct_aum || 0) * 0.5)).slice(0, 3);
+
+        const lines = [];
+        if (leaders.length) {
+          lines.push(`<div class="flex flex-wrap items-center gap-1"><span class="text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">📈 單日領漲(vs SPY ${spy1d >= 0 ? "+" : ""}${spy1d.toFixed(1)}%)：</span>${leaders.map(e => fmtChip(e)).join("")}</div>`);
+        }
+        if (hotThemes.length) {
+          lines.push(`<div class="flex flex-wrap items-center gap-1"><span class="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 shrink-0">🔥 主線吸金(近週強勢)：</span>${hotThemes.map(e => fmtChip(e, `<span class="text-[9.5px] text-amber-600 font-semibold">1W+${e.perf_w.toFixed(1)}%</span>`)).join("")}</div>`);
+        }
+        if (laggards.length) {
+          lines.push(`<div class="flex flex-wrap items-center gap-1"><span class="text-[10.5px] font-bold text-rose-700 dark:text-rose-300 shrink-0">📉 單日急吐／輪動撤出：</span>${laggards.map(e => fmtChip(e)).join("")}</div>`);
+        }
+        if (lines.length) {
+          usBannerHtml = `<div class="mb-2.5 p-2.5 rounded-xl border border-amber-500/35 bg-amber-500/5 space-y-1.5">
+            <div class="text-[11.5px] font-bold text-[var(--foreground)]">🔥 美股板塊／主題 ETF 異動雷達（即時識別市場炒作主線）</div>
+            ${lines.join("")}
+          </div>`;
+        }
+      }
+
+      leadBannerHtml = usBannerHtml + leadBannerHtml;
+
       let rows = [];
       if (DEP.mkt === "hk") {
         // HK view: show all 6 HK/China ETFs (4 US-listed overseas lead ETFs + 2 HKEX local ETFs)
