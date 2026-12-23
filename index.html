@@ -8504,6 +8504,7 @@
         { k: "scout",    lbl: "🟦 初步買30%倉位", desc: "近 3 日左側試倉訊號（嚴守 −8% 初步止蝕，已剔除追高與資金淨流出標的）。" },
         { k: "dip",      lbl: "🟡 大盤股抄底",   desc: "僅限大盤（≥ $50B）或超大盤（≥ $200B）近 3 日出現「抄底 / 抄底底背離」訊號。" },
         { k: "risk",     lbl: "⚠️ 破位/派貨",    desc: "持倉期間觸發 🚨 異常放量派貨、📤 今日護盾離場或 🟢 共振清倉警號之股份。" },
+        { k: "hist5",    lbl: "🕘 近5日精選紀錄", desc: "回顧最近 5 個交易日曾入選「🏆 今日精選」及「👑 大盤精選3股」之標的，自動對比推薦日價與最新現價盈虧。" },
       ];
 
       if (!subDefs.some(x => x.k === DEP.sub)) DEP.sub = "top4";
@@ -8671,6 +8672,52 @@
 
       const tbody = document.getElementById("dep-tbl-body");
       if (!tbody) return;
+      if (DEP.sub === "hist5") {
+        const histRows = (PICKS_HIST?.[DEP.mkt === "hk" ? "hk" : "us"] || []).slice(0, 5);
+        if (!histRows.length) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-[var(--muted-foreground)]">暫未有歷史精選紀錄，每日收市後將自動累計最近 5 個交易日。</td></tr>`;
+          return;
+        }
+        const liveBySym = Object.fromEntries(all.map(s => [s.symbol, s]));
+        const renderChip = (p, isMega) => {
+          const cur = liveBySym[p.symbol];
+          const curPx = cur?.close;
+          const pnl = (typeof p.px === "number" && p.px > 0 && typeof curPx === "number" && curPx > 0)
+            ? ((curPx / p.px - 1) * 100) : null;
+          const pnlHtml = pnl !== null
+            ? `<span class="font-mono font-bold ${pnl >= 0 ? "text-emerald-600" : "text-rose-600"}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(1)}%</span>`
+            : "";
+          const bd = isMega ? "border-indigo-500/35 bg-indigo-500/5" : "border-amber-500/35 bg-amber-500/5";
+          return `<span data-depsym="${escHtml(p.symbol)}" class="dep-sym-row inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border ${bd} cursor-pointer hover:border-[var(--primary)] transition-colors text-[11px]">
+            <b class="font-mono text-[var(--foreground)]">${escHtml(p.symbol)}</b>
+            <span class="text-[10.5px] text-[var(--muted-foreground)] max-w-[78px] truncate">${escHtml(p.name || "")}</span>
+            ${typeof p.px === "number" ? `<span class="font-mono text-[10px] text-[var(--muted-foreground)]">@${p.px.toFixed(2)}</span>` : ""}
+            ${pnlHtml}
+          </span>`;
+        };
+        tbody.innerHTML = histRows.map(day => {
+          const t4 = (day.top4 || []).map(p => renderChip(p, false)).join("") || `<span class="text-[11px] text-[var(--muted-foreground)]">當日無符合標的</span>`;
+          const m3 = (day.mega3 || []).map(p => renderChip(p, true)).join("") || `<span class="text-[11px] text-[var(--muted-foreground)]">當日無符合標的</span>`;
+          return `<tr class="border-b border-[var(--border)]/60">
+            <td colspan="4" class="py-3 px-2 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono font-bold text-xs text-[var(--foreground)]">📅 ${escHtml(day.date)}</span>
+                <span class="text-[10.5px] text-[var(--muted-foreground)]">點擊代號查看 K 線 · 顯示推薦日價與至今盈虧%</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10.5px] font-bold text-amber-700 dark:text-amber-300 w-20 shrink-0">🏆 今日精選</span>
+                <div class="flex flex-wrap gap-1.5 flex-1">${t4}</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10.5px] font-bold text-indigo-700 dark:text-indigo-300 w-20 shrink-0">👑 大盤精選</span>
+                <div class="flex flex-wrap gap-1.5 flex-1">${m3}</div>
+              </div>
+            </td>
+          </tr>`;
+        }).join("");
+        tbody.querySelectorAll(".dep-sym-row").forEach(el => el.addEventListener("click", () => selectStock(el.dataset.depsym)));
+        return;
+      }
       if (!items.length) {
         tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-[var(--muted-foreground)]">目前${mktCode === "HK" ? "港股" : "美股"}暫無符合此嚴格條件之標的（寧缺毋濫）</td></tr>`;
         return;
@@ -8907,6 +8954,7 @@
 
     let MODEL_PORTFOLIOS = null;
     let LIVE_6STOCK_SIM = null;
+    let PICKS_HIST = null;
 
     function capModelWeights(rawW, grossPct, maxSinglePct = 30) {
       const sum = rawW.reduce((a, b) => a + b, 0) || 1;
@@ -9170,7 +9218,7 @@
     // Boot
     (async function boot() {
       try {
-        const [res, btRes, efRes, monRes, bcRes, macRes, lpRes, mpRes, simRes] = await Promise.all([
+        const [res, btRes, efRes, monRes, bcRes, macRes, lpRes, mpRes, simRes, phRes] = await Promise.all([
           fetch(`./data/summary.json?t=${Date.now()}`),
           fetch(`./data/backtest_highlights.json?t=${Date.now()}`).catch(() => null),
           fetch(`./data/etf_flows.json?t=${Date.now()}`).catch(() => null),
@@ -9180,6 +9228,7 @@
           fetch(`./data/live_portfolio.json?t=${Date.now()}`).catch(() => null),
           fetch(`./data/model_portfolios.json?t=${Date.now()}`).catch(() => null),
           fetch(`./data/live_6stock_sim.json?t=${Date.now()}`).catch(() => null),
+          fetch(`./data/picks_history.json?t=${Date.now()}`).catch(() => null),
         ]);
         SUMMARY = await res.json(); renderSectorMomentum();
         if (bcRes && bcRes.ok) {
@@ -9209,6 +9258,9 @@
         }
         if (simRes && simRes.ok) {
           LIVE_6STOCK_SIM = await simRes.json();
+        }
+        if (phRes && phRes.ok) {
+          PICKS_HIST = await phRes.json();
         }
         renderHeader();
         renderDailySummary();
