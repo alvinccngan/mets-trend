@@ -8352,36 +8352,109 @@
       });
       const box = document.getElementById("dep-flow-bars");
       if (!box) return;
-      const broad = new Set(["SPY","VOO","IVV","QQQ","QQQM","IWM","DIA","VTI","2800.HK","3033.HK","2828.HK","AGG","BND","TLT","SHY","IEF","LQD","HYG"]);
+      const allEtfs = ETF_FLOWS?.etfs || [];
       const key = DEP.flow === "1d" ? "flow_1d_m" : DEP.flow === "1m" ? "flow_1m_m" : "flow_1w_m";
-      const list = (ETF_FLOWS?.etfs || [])
-        .filter(e => !broad.has((e.symbol || "").toUpperCase()) && Number.isFinite(e[key]) && Math.abs(e[key]) > 0.05)
-        .sort((a, b) => b[key] - a[key]);
-      if (!list.length) {
-        box.innerHTML = `<div class="py-6 text-center text-[var(--muted-foreground)]">暫無此週期行業資金流數據</div>`;
+
+      // Compute overnight US-listed HK/China ETF leading indicator (EWH, FXI, MCHI, KWEB vs HKEX 2800.HK / HSI)
+      const hkLeadSyms = ["EWH", "FXI", "MCHI", "KWEB"];
+      const hkLocalSyms = ["2800.HK", "3033.HK"];
+      const bySym = Object.fromEntries(allEtfs.map(e => [(e.symbol || "").toUpperCase(), e]));
+      const leadList = hkLeadSyms.map(s => bySym[s]).filter(Boolean);
+      const hk2800 = bySym["2800.HK"];
+      const hkRef1d = Number.isFinite(hk2800?.perf_1d) ? hk2800.perf_1d : null;
+      const leadWith1d = leadList.filter(e => Number.isFinite(e.perf_1d));
+      const avgLead1d = leadWith1d.length ? (leadWith1d.reduce((a, e) => a + e.perf_1d, 0) / leadWith1d.length) : null;
+      const strongLead = leadWith1d.filter(e => e.perf_1d >= 1.0).sort((a, b) => b.perf_1d - a.perf_1d);
+      const weakLead = leadWith1d.filter(e => e.perf_1d <= -1.0).sort((a, b) => a.perf_1d - b.perf_1d);
+      const inflowLead = leadList.filter(e => Number.isFinite(e.flow_1m_m) && e.flow_1m_m > 0);
+      const outperfHk = (avgLead1d !== null && hkRef1d !== null) ? (avgLead1d - hkRef1d) : null;
+
+      let leadBannerHtml = "";
+      if (leadList.length) {
+        const isBullOutperf = (outperfHk !== null && outperfHk >= 0.5 && avgLead1d >= 0.3);
+        const isBearUnderperf = (outperfHk !== null && outperfHk <= -0.6 && avgLead1d <= -0.3);
+        const isBullAnomaly = isBullOutperf || (strongLead.length >= 2);
+        const isBearAnomaly = isBearUnderperf || (weakLead.length >= 2);
+        const showBanner = DEP.mkt === "hk" || isBullAnomaly || isBearAnomaly;
+        if (showBanner) {
+          const chips = leadList.map(e => {
+            const p1 = Number.isFinite(e.perf_1d) ? `${e.perf_1d >= 0 ? "+" : ""}${e.perf_1d.toFixed(2)}%` : "—";
+            const c = Number.isFinite(e.perf_1d) ? (e.perf_1d >= 0 ? "text-emerald-600" : "text-rose-600") : "text-[var(--muted-foreground)]";
+            return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-[10.5px]"><b>${escHtml(e.symbol)}</b><span class="${c} font-bold">${p1}</span></span>`;
+          }).join(" ");
+          let toneCls = "border-blue-500/30 bg-blue-500/5 text-blue-700 dark:text-blue-300";
+          let titleTxt = "🧭 外資中港 ETF 領先風向（EWH · FXI · MCHI · KWEB）";
+          let msgTxt = "";
+          const fmtNames = arr => arr.map(e => `${e.symbol}(${e.perf_1d >= 0 ? "+" : ""}${e.perf_1d.toFixed(1)}%)`).join("、");
+          const inflowTxt = inflowLead.length ? `，且 ${inflowLead.map(e => `${e.symbol}(1M +$${e.flow_1m_m.toFixed(0)}M)`).join("、")} 錄得外資淨流入` : "";
+          if (isBullOutperf) {
+            toneCls = "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300";
+            titleTxt = "⚡ 隔晚外資異動（強於港股）· 留意今日港股補漲";
+            msgTxt = `美股盤外資 ETF 均值 ${avgLead1d >= 0 ? "+" : ""}${avgLead1d.toFixed(2)}% 跑贏 2800.HK (${hkRef1d >= 0 ? "+" : ""}${hkRef1d.toFixed(2)}%)${strongLead.length ? `，由 ${fmtNames(strongLead)} 領漲` : ""}${inflowTxt}。`;
+          } else if (isBearUnderperf) {
+            toneCls = "border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-300";
+            titleTxt = "⚠️ 隔晚外資異動（弱於港股）· 留意今日港股承壓";
+            msgTxt = `美股盤外資 ETF 均值 ${avgLead1d >= 0 ? "+" : ""}${avgLead1d.toFixed(2)}% 落後 2800.HK (${hkRef1d >= 0 ? "+" : ""}${hkRef1d.toFixed(2)}%)${weakLead.length ? `，${fmtNames(weakLead)} 走弱` : ""}，留意開盤回吐壓力。`;
+          } else if (strongLead.length >= 2) {
+            toneCls = "border-emerald-500/35 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300";
+            titleTxt = "⚡ 隔晚外資中港 ETF 走強異動 · 關注今日港股表現";
+            msgTxt = `${fmtNames(strongLead)} 顯著走強${inflowTxt}，海外資金風險偏好回暖，有利今日港股承接。`;
+          } else if (weakLead.length >= 2) {
+            toneCls = "border-rose-500/35 bg-rose-500/10 text-rose-800 dark:text-rose-300";
+            titleTxt = "⚠️ 隔晚外資中港 ETF 轉弱 · 港股宜防範波動";
+            msgTxt = `${fmtNames(weakLead)} 錄得較大跌幅，留意海外資金避險情緒傳導至港股。`;
+          } else {
+            msgTxt = `外資美股盤走勢平穩${inflowTxt || "，暫無顯著單邊異動"}。`;
+          }
+          leadBannerHtml = `<div class="mb-2.5 p-2.5 rounded-xl border ${toneCls} space-y-1.5">
+            <div class="text-[11.5px] font-bold">${titleTxt}</div>
+            <div class="text-[11px] leading-relaxed opacity-95">${msgTxt}</div>
+            <div class="flex flex-wrap gap-1 pt-0.5">${chips}</div>
+          </div>`;
+        }
+      }
+
+      let rows = [];
+      if (DEP.mkt === "hk") {
+        // HK view: show all 6 HK/China ETFs (4 US-listed overseas lead ETFs + 2 HKEX local ETFs)
+        rows = [...hkLeadSyms, ...hkLocalSyms].map(s => bySym[s]).filter(e => e && Number.isFinite(e[key]))
+          .sort((a, b) => b[key] - a[key]);
+      } else {
+        const broad = new Set(["SPY","VOO","IVV","QQQ","QQQM","IWM","DIA","VTI","2800.HK","3033.HK","2828.HK","AGG","BND","TLT","SHY","IEF","LQD","HYG"]);
+        const list = allEtfs
+          .filter(e => !broad.has((e.symbol || "").toUpperCase()) && Number.isFinite(e[key]) && Math.abs(e[key]) > 0.05)
+          .sort((a, b) => b[key] - a[key]);
+        const pos = list.filter(x => x[key] > 0).slice(0, 3);
+        const neg = list.filter(x => x[key] < 0).slice(-3).reverse();
+        rows = [...pos, ...neg];
+      }
+
+      if (!rows.length) {
+        box.innerHTML = leadBannerHtml + `<div class="py-6 text-center text-[var(--muted-foreground)]">暫無此週期行業資金流數據</div>`;
         return;
       }
-      const pos = list.filter(x => x[key] > 0).slice(0, 3);
-      const neg = list.filter(x => x[key] < 0).slice(-3).reverse();
-      const rows = [...pos, ...neg];
       const maxAbs = Math.max(1, ...rows.map(x => Math.abs(x[key])));
-      box.innerHTML = rows.map(e => {
+      const barsHtml = rows.map(e => {
         const v = e[key];
         const isPos = v >= 0;
         const pct = Math.max(4, Math.min(100, Math.round(Math.abs(v) / maxAbs * 100)));
         const vTxt = `${isPos ? "+" : "-"}${Math.abs(v) >= 100 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1)}`;
-        const zh = (e.name_zh || e.theme || "").replace(/ETF/gi, "").trim().slice(0, 10);
-        return `<div data-depsym="${escHtml(e.symbol)}" class="dep-sym-row py-2.5 flex items-center gap-2.5 cursor-pointer hover:bg-[var(--background)]/70 rounded px-1 -mx-1 transition-colors">
-          <div class="w-32 sm:w-36 shrink-0 truncate"><span class="font-semibold text-[var(--foreground)]">${escHtml(zh || e.symbol)}</span> <span class="font-mono text-[11px] text-[var(--muted-foreground)]">${escHtml(e.symbol)}</span></div>
+        const zh = (e.name || e.name_zh || e.theme || "").replace(/ETF/gi, "").trim().slice(0, 9);
+        const p1 = Number.isFinite(e.perf_1d)
+          ? `<span class="font-mono text-[10px] ${e.perf_1d >= 0 ? "text-emerald-600" : "text-rose-600"}">${e.perf_1d >= 0 ? "+" : ""}${e.perf_1d.toFixed(1)}%</span>`
+          : "";
+        return `<div data-depsym="${escHtml(e.symbol)}" class="dep-sym-row py-2 flex items-center gap-2 cursor-pointer hover:bg-[var(--background)]/70 rounded px-1 -mx-1 transition-colors">
+          <div class="w-36 sm:w-40 shrink-0 truncate"><span class="font-semibold text-[var(--foreground)]">${escHtml(zh || e.symbol)}</span> <span class="font-mono text-[10.5px] text-[var(--muted-foreground)]">${escHtml(e.symbol)}</span> ${p1}</div>
           <div class="flex-1 h-2.5 rounded-full bg-[var(--background)] overflow-hidden flex items-center">
             <div class="h-full rounded-full" style="width:${pct}%;background:${isPos ? "#16a34a" : "#dc2626"}"></div>
           </div>
           <div class="w-14 text-right font-mono font-bold tabular-nums shrink-0" style="color:${isPos ? "#16a34a" : "#dc2626"}">${vTxt}</div>
         </div>`;
       }).join("");
+      box.innerHTML = leadBannerHtml + barsHtml;
       box.querySelectorAll(".dep-sym-row").forEach(el => el.addEventListener("click", () => selectStock(el.dataset.depsym)));
       const ft = document.getElementById("dep-flow-foot");
-      if (ft && ETF_FLOWS?.updated_utc) ft.textContent = `資料截至 ${ETF_FLOWS.updated_utc.slice(0, 10)} · SPDR 官方份額申贖 + TradingView 同步`;
+      if (ft && ETF_FLOWS?.updated_utc) ft.textContent = `資料截至 ${ETF_FLOWS.updated_utc.slice(0, 10)} · ${DEP.mkt === "hk" ? "中港外資(KWEB/MCHI/FXI/EWH) ＋ 本地(2800/3033)" : "SPDR 官方份額申贖 + TradingView 同步"}`;
     }
 
     function renderDeployTable() {
