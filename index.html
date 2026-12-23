@@ -2131,8 +2131,12 @@
 
     function renderHeader() {
       const m = SUMMARY.meta;
+      const allS = SUMMARY.stocks || [];
+      const usDt = allS.reduce((mx, s) => (!s.is_etf && s.mkt === "US" && s.date && s.date > mx ? s.date : mx), m.market_date || "");
+      const hkDt = allS.reduce((mx, s) => (!s.is_etf && s.mkt === "HK" && s.date && s.date > mx ? s.date : mx), "");
+      const dtTxt = (hkDt && hkDt !== usDt) ? `港股 ${hkDt} · 美股 ${usDt} 收市` : `${usDt || m.market_date} 收市`;
       document.getElementById("hdr-meta").textContent =
-        `${m.market_date} 收市 · 更新 ${m.built_utc}`;
+        `${dtTxt} · 更新 ${m.built_utc}`;
       document.getElementById("hdr-badges").innerHTML = `
         <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">SPY ${m.spy_close} / 50SMA ${m.spy_sma50}</span>
         <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-semibold" style="color:var(${m.mkt_bull ? '--success' : '--warning'})">${m.mkt_state}</span>
@@ -2404,7 +2408,7 @@
       if (CHART_CACHE[sym]) return CHART_CACHE[sym];
       document.getElementById("chart-loading").classList.remove("hidden");
       try {
-        const res = await fetch(`./data/charts/${encodeURIComponent(sym)}.json?v=${encodeURIComponent(SUMMARY.meta.market_date)}`);
+        const res = await fetch(`./data/charts/${encodeURIComponent(sym)}.json?v=${encodeURIComponent(SUMMARY.meta.built_utc || SUMMARY.meta.market_date)}`);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = ensureChartMAs(await res.json());
         CHART_CACHE[sym] = data;
@@ -8881,11 +8885,16 @@
         b.className = `dep-rng-btn px-2.5 py-1 rounded-md cursor-pointer transition-colors ${on ? "font-bold bg-[var(--secondary)] text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
       });
 
+      const isHk = DEP.mkt === "hk";
       const dtEl = document.getElementById("dep-meta-date");
-      if (dtEl && SUMMARY?.meta?.market_date) dtEl.textContent = `數據截至 ${SUMMARY.meta.market_date}`;
+      if (dtEl) {
+        const mCode = isHk ? "HK" : "US";
+        const mktDt = (SUMMARY?.stocks || []).reduce((mx, s) => (!s.is_etf && s.mkt === mCode && s.date && s.date > mx ? s.date : mx), "");
+        const showDt = mktDt || SUMMARY?.meta?.market_date || "";
+        if (showDt) dtEl.textContent = `${isHk ? "港股" : "美股"}數據截至 ${showDt}`;
+      }
 
       const reg = MACRO_MONITOR?.regime || {};
-      const isHk = DEP.mkt === "hk";
       const tone = isHk ? (reg.hk_tone || "warn") : (reg.us_tone || "warn");
       const score100 = isHk ? (reg.hk_score_100 ?? 50) : (reg.us_score_100 ?? 50);
       const wScore = Math.round((score100 - 50) * 2); // [-100, +100]
@@ -9129,8 +9138,10 @@
     function renderModelPortfolios() {
       const badge = document.getElementById("mp-asof-badge");
       if (badge) {
-        const dt = LIVE_6STOCK_SIM?.us?.last_date || SUMMARY?.meta?.market_date || "";
-        badge.textContent = dt ? `📅 實盤模擬更新至 ${dt} · 每月首交易日自動調倉` : "📅 每月首交易日自動調倉";
+        const usDt = LIVE_6STOCK_SIM?.us?.last_date || SUMMARY?.meta?.market_date || "";
+        const hkDt = LIVE_6STOCK_SIM?.hk?.last_date || "";
+        const dtTxt = (hkDt && usDt && hkDt !== usDt) ? `港股 ${hkDt} · 美股 ${usDt}` : (hkDt || usDt);
+        badge.textContent = dtTxt ? `📅 實盤模擬更新至 ${dtTxt} · 每月首交易日自動調倉` : "📅 每月首交易日自動調倉";
       }
 
       const fmtCap = m => !m ? "" : (m >= 1000 ? `$${(m / 1000).toFixed(1)}T` : `$${Math.round(m)}B`);
