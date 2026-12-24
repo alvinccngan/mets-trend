@@ -305,7 +305,7 @@
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
       <h2 class="text-base font-bold tracking-tight">四、執行標準、獨立因子加權排序與每日精選電郵</h2>
       <ul class="text-sm leading-relaxed space-y-1.5 list-disc pl-5 text-[var(--muted-foreground)]">
-        <li><strong class="text-[var(--foreground)]">成交價與滑點：</strong>單股回測一律採下一交易日開盤價成交、雙邊滑點 0.20%；每月 6 股模擬組合計入單邊 0.15%（美股）／0.25%（港股含印花稅）交易成本，零重繪。</li>
+        <li><strong class="text-[var(--foreground)]">成交價與滑點：</strong>單股回測一律採下一交易日開盤價成交、雙邊滑點 0.20%；6 股模擬組合計入單邊 0.15%（美股）／0.25%（港股含印花稅）交易成本，零重繪。</li>
         <li><strong class="text-[var(--foreground)]">獨立因子加權排序（不重複計分）：</strong>先用綜合評分與反追高門檻（近 3 日新訊號、距支持 ≤+6.5%、趨勢防線 ≤12%、剔除資金淨流出）做入圍過濾，再按市場結構以獨立子因子重新配權（絕不重複計算）：
           <div class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5">
@@ -553,11 +553,12 @@
         </p>
       </div>
 
-      <!-- 6C: 2026-12-22 新增：每月 6 股實證模擬組合（美股 US ＋ 港股 HK · 全程 80%–100% 滿倉） -->
+      <!-- 6C: 2026-12-22 新增：6 股實證模擬組合（美股 US ＋ 港股 HK · 雙週檢視如需要才換倉） -->
       <div class="space-y-2.5 pt-3 border-t border-[var(--border)]">
-        <div class="text-xs font-semibold text-[var(--foreground)]">（C）2026-12-22 新增：🏆 每月 6 股實證模擬組合（美股 US ＋ 港股 HK · 全程 80%–100% 滿倉）</div>
+        <div class="text-xs font-semibold text-[var(--foreground)]">（C）2026-12-22 新增：🏆 雙週檢視 6 股實證模擬組合（美股 US ＋ 港股 HK · 全程 80%–100% 滿倉）</div>
         <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          嚴格鎖定<strong>中／大／超大盤（市值 ≥ $10B USD，美股 518 隻／港股 158 隻）</strong>、<strong>每月首個交易日調倉一次</strong>（8 年實測證實每月調倉顯著跑贏每兩週換倉，因避開短期均值回歸噪音與高換手摩擦），並設<strong>現金上限 20%（全程 80%–100% 滿倉）</strong>。
+          嚴格鎖定<strong>中／大／超大盤（市值 ≥ $10B USD，美股 518 隻／港股 158 隻）</strong>並設<strong>現金上限 20%（全程 80%–100% 滿倉）</strong>。
+          5 年／8 年基準回測採每月調倉（避開硬性高換手摩擦）；<strong>實盤模擬升級為「每兩週檢視・如需要才換倉（Top 10 緩衝保留機制）」</strong>——每 14 天檢視一次，原持倉只要仍處於主升趨勢、無派貨警報、未跌出排名前 10（港股波動 ≤ 36%），即零摩擦繼續持有，只替換轉弱或破位標的，兼顧反應速度與低換手率。
           組合採用<strong>廣義逆波動 1.5 次方加權（<code>1 / Vol<sup>1.5</sup></code>，單股上限 30%）</strong>——數學上位於風險平價（<code>p=1</code>，Bridgewater）與馬科維茨最小方差（<code>p=2</code>）的黃金中點，並結合低波動異象（Frazzini &amp; Pedersen 2014），讓穩健低波強股擔任壓艙石、高波飆股輕倉推進：
         </p>
         <div class="overflow-x-auto">
@@ -609,7 +610,7 @@
           </table>
         </div>
         <p class="text-xs leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--muted-foreground)]">
-          🟢 <strong>實盤模擬自動追蹤：</strong>兩組 6 股模擬組合已於 <strong>2026-12-21</strong> 正式建倉啟動（基期淨值 100.00），網頁「今日部署」同步展示「由今日起實盤收益曲線」與「近 5 年回測收益曲線」，每日收市後自動更新每隻持股買入價、現價盈虧%與組合淨值，並於每月首個交易日自動換倉。
+          🟢 <strong>實盤模擬自動追蹤：</strong>兩組 6 股模擬組合已於 <strong>2026-12-21</strong> 正式建倉啟動（基期淨值 100.00），網頁「今日部署」同步展示「由今日起實盤收益曲線」與「近 5 年回測收益曲線」，每日收市後自動更新每隻持股買入價、現價盈虧%與組合淨值；<strong>每 14 日自動檢視一次，僅於原持倉退出主升、出現派貨警報、波動超標或跌出前 10 強（或大盤倉位開關切換／單股偏離 ≥6%）時才換倉調倉</strong>，其餘情況零成本維持原倉。
         </p>
       </div>
 
