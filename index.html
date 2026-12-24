@@ -746,8 +746,9 @@
           <div class="flex flex-wrap items-center gap-3 text-[11px] text-[var(--muted-foreground)]">
             <span>▉ <strong style="color:#16a34a">淨新高 (&gt;0)</strong></span>
             <span>▉ <strong style="color:#dc2626">淨新低 (&lt;0)</strong></span>
-            <span>━━ <strong style="color:#4f46e5">10日移動平均</strong></span>
-            <span>╌╌ 0 軸多空分界</span>
+            <span>━━ <strong style="color:#4f46e5">10日均線（左軸）</strong></span>
+            <span>━━ <strong id="mon-nethl-bench-leg" style="color:#f59e0b">標普500 指數（右軸）</strong></span>
+            <span>╌╌ 0 軸</span>
           </div>
         </div>
 
@@ -5409,34 +5410,87 @@
         return;
       }
 
-      const pad = { top: 12, right: 44, bottom: 22, left: 10 };
+      // Resolve benchmark overlay series (S&P 500 ^GSPC for SP500, HSI ^HSI for HSCI, QQQ for NDX)
+      let benchLabel = "標普500";
+      let idxMap = null;
+      if (monScope === "SP500") {
+        benchLabel = "標普500";
+        const usSer = MACRO_MONITOR?.regime_3y?.us?.series || [];
+        if (usSer.length) idxMap = Object.fromEntries(usSer.map(p => [p[0], p[1]]));
+      } else if (monScope === "HSCI") {
+        benchLabel = "恒生指數";
+        const hkSer = MACRO_MONITOR?.regime_3y?.hk?.series || [];
+        if (hkSer.length) idxMap = Object.fromEntries(hkSer.map(p => [p[0], p[1]]));
+      } else {
+        benchLabel = brObj?.bench || "QQQ";
+      }
+      const legEl = document.getElementById("mon-nethl-bench-leg");
+      if (legEl) legEl.textContent = `${benchLabel}（右軸）`;
+
+      const benchVals = rows.map(r => {
+        const v = idxMap && Number.isFinite(idxMap[r[0]]) ? idxMap[r[0]] : r[9];
+        return Number.isFinite(v) ? Number(v) : null;
+      });
+      const validBench = benchVals.filter(v => v !== null);
+
+      const pad = { top: 12, right: 54, bottom: 22, left: 38 };
       const plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
       const xOf = i => pad.left + (i / Math.max(rows.length - 1, 1)) * plotW;
       const colMuted = cssVar("--muted-foreground", "#475569");
       const colBorder = cssVar("--border", "#e2e8f0");
 
+      // Auto-adjusted asymmetric Left Y-axis for Net High-Low (always includes 0, fitted tightly to visible range)
       const vals = rows.map(r => r[10]);
       const ma10s = rows.map(r => (typeof r[13] === "number" ? r[13] : r[10]));
-      const absMax = Math.max(10, ...vals.map(Math.abs), ...ma10s.map(Math.abs));
-      const yLim = Math.ceil(absMax * 1.12 / 5) * 5;
-      const yMin = -yLim, yMax = yLim;
-      const yOf = v => pad.top + (1 - (v - yMin) / (yMax - yMin)) * plotH;
+      const rawMin = Math.min(0, ...vals, ...ma10s);
+      const rawMax = Math.max(0, ...vals, ...ma10s);
+      const rawSpan = Math.max(8, rawMax - rawMin);
+      const padY = rawSpan * 0.12;
+      const yMin = Math.floor(rawMin - (rawMin < 0 ? padY : rawSpan * 0.06));
+      const yMax = Math.ceil(rawMax + (rawMax > 0 ? padY : rawSpan * 0.06));
+      const ySpan = Math.max(1, yMax - yMin);
+      const yOf = v => pad.top + (1 - (v - yMin) / ySpan) * plotH;
       const y0 = yOf(0);
+
+      // Auto-adjusted Right Y-axis for Benchmark Index (S&P 500 / HSI / QQQ)
+      const bRawMin = validBench.length ? Math.min(...validBench) : 0;
+      const bRawMax = validBench.length ? Math.max(...validBench) : 1;
+      const bPad = Math.max((bRawMax - bRawMin) * 0.08, bRawMax * 0.005 || 1);
+      const bMin = bRawMin - bPad, bMax = bRawMax + bPad;
+      const yB = v => pad.top + (1 - (v - bMin) / Math.max(1e-6, bMax - bMin)) * plotH;
 
       ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
 
-      // Horizontal gridlines & labels
-      for (const lv of [-yLim, -Math.round(yLim / 2), 0, Math.round(yLim / 2), yLim]) {
-        const py = yOf(lv);
+      // Horizontal gridlines & Left/Right axis ticks (4 even steps)
+      for (let g = 0; g <= 4; g++) {
+        const py = pad.top + (1 - g / 4) * plotH;
+        const lv = Math.round(yMin + ySpan * (g / 4));
         ctx.save();
-        ctx.strokeStyle = lv === 0 ? colMuted : colBorder;
-        ctx.globalAlpha = lv === 0 ? 0.65 : 0.45;
-        if (lv === 0) ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = colBorder;
+        ctx.globalAlpha = 0.42;
         ctx.beginPath(); ctx.moveTo(pad.left, py); ctx.lineTo(W - pad.right, py); ctx.stroke();
         ctx.restore();
-        ctx.fillStyle = colMuted; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-        ctx.fillText(lv > 0 ? `+${lv}` : `${lv}`, W - pad.right + 4, py);
+        ctx.fillStyle = colMuted;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillText(lv > 0 ? `+${lv}` : `${lv}`, pad.left - 4, py);
+
+        if (validBench.length) {
+          const bv = bMin + (bMax - bMin) * (g / 4);
+          ctx.fillStyle = "#d97706";
+          ctx.textAlign = "left";
+          ctx.fillText(bv >= 1000 ? Math.round(bv).toLocaleString() : bv.toFixed(1), W - pad.right + 4, py);
+        }
       }
+
+      // Highlighted 0 reference line
+      ctx.save();
+      ctx.strokeStyle = colMuted;
+      ctx.globalAlpha = 0.7;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(pad.left, y0); ctx.lineTo(W - pad.right, y0); ctx.stroke();
+      ctx.restore();
+
       drawXAxisDates(ctx, rows, xOf, H, pad.bottom, colMuted);
 
       // Net High-Low daily histogram bars
@@ -5444,37 +5498,58 @@
       rows.forEach((r, i) => {
         const v = r[10];
         const yv = yOf(v);
-        ctx.fillStyle = v >= 0 ? "rgba(22,163,74,0.58)" : "rgba(220,38,38,0.58)";
+        ctx.fillStyle = v >= 0 ? "rgba(22,163,74,0.52)" : "rgba(220,38,38,0.52)";
         if (v >= 0) ctx.fillRect(xOf(i) - bw / 2, yv, bw, Math.max(1, y0 - yv));
         else ctx.fillRect(xOf(i) - bw / 2, y0, bw, Math.max(1, yv - y0));
       });
 
-      // 10-day moving average trend line
+      // 10-day moving average trend line (Left axis)
       ctx.save();
       ctx.strokeStyle = "#4f46e5";
-      ctx.lineWidth = 2.1;
+      ctx.lineWidth = 2.0;
       ctx.lineJoin = "round";
       ctx.beginPath();
       ma10s.forEach((v, i) => { const x = xOf(i), y = yOf(v); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
       ctx.stroke();
       ctx.restore();
 
+      // Benchmark Index overlay line (Right axis: S&P 500 / HSI / QQQ)
+      if (validBench.length) {
+        ctx.save();
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2.0;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        let started = false;
+        benchVals.forEach((bv, i) => {
+          if (bv === null) return;
+          const x = xOf(i), y = yB(bv);
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+
       // Interactive hover crosshair & HUD
       const hi = monHover.nethl != null ? Math.min(rows.length - 1, monHover.nethl) : rows.length - 1;
       const r = rows[hi];
-      const vHi = r[10], nhHi = r[11] ?? 0, nlHi = r[12] ?? 0, maHi = ma10s[hi];
+      const vHi = r[10], nhHi = r[11] ?? 0, nlHi = r[12] ?? 0, maHi = ma10s[hi], bHi = benchVals[hi];
       if (monHover.nethl != null) {
         const hx = xOf(hi);
         ctx.save(); ctx.strokeStyle = colMuted; ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(hx, pad.top); ctx.lineTo(hx, pad.top + plotH); ctx.stroke(); ctx.restore();
       }
-      ctx.fillStyle = "#4f46e5"; ctx.beginPath(); ctx.arc(xOf(hi), yOf(maHi), 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#4f46e5"; ctx.beginPath(); ctx.arc(xOf(hi), yOf(maHi), 3.3, 0, Math.PI * 2); ctx.fill();
+      if (bHi !== null) {
+        ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(xOf(hi), yB(bHi), 3.5, 0, Math.PI * 2); ctx.fill();
+      }
       if (hudEl) {
         const cTxt = vHi >= 0 ? "#16a34a" : "#dc2626";
+        const bTxt = bHi !== null ? ` · <span style="color:#d97706">${benchLabel} ${bHi >= 1000 ? bHi.toLocaleString(undefined, { maximumFractionDigits: 1 }) : bHi.toFixed(2)}</span>` : "";
         hudEl.innerHTML =
-          `<strong>${r[0]}</strong> · <span style="color:${cTxt}">淨新高 ${vHi >= 0 ? '+' : ''}${vHi}</span> (新高${nhHi}/新低${nlHi}) · <span style="color:#4f46e5">10日均 ${maHi >= 0 ? '+' : ''}${maHi.toFixed(1)}</span>`;
+          `<strong>${r[0]}</strong> · <span style="color:${cTxt}">淨新高 ${vHi >= 0 ? '+' : ''}${vHi}</span> (${nhHi}/${nlHi}) · <span style="color:#4f46e5">10日均 ${maHi >= 0 ? '+' : ''}${maHi.toFixed(1)}</span>${bTxt}`;
       }
-      bindMonitorHover("monCanvasNetHL", "nethl", () => sliceSeriesByRange(MARKET_MONITOR?.breadth?.[monScope]?.series || [], monRange).filter(x => x.length >= 11 && typeof x[10] === "number").length, drawMonNetHL);
+      bindMonitorHover("monCanvasNetHL", "nethl", () => sliceSeriesByRange(MARKET_MONITOR?.breadth?.[monScope]?.series || [], monRange).filter(x => x.length >= 11 && typeof x[10] === "number").length, drawMonNetHL, 38, 54);
     }
 
     function drawMonVix() {
