@@ -9241,17 +9241,6 @@
   "mcap_b": 5.75
  },
  {
-  "symbol": "2985.HK",
-  "name": "ALIBABA HEALTH INFORMATION TECH LTD",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HKMB",
-   "HSCI"
-  ],
-  "mcap_b": 5.75
- },
- {
   "symbol": "SGHC",
   "name": "Super Group (SGHC) Limited",
   "sector": "非必需消費",
