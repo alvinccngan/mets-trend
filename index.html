@@ -273,6 +273,18 @@
           </div>
           <div id="dep-idx-foot" class="text-[11px] text-[var(--muted-foreground)]">全期使用最新 4 維加權模型。</div>
         </div>
+
+        <!-- Stage Strong Leaders (Large & Mega-Cap >= $50B Outperforming 1W/2W/1M & Making Stage Highs) -->
+        <div class="border-t border-[var(--border)] bg-[var(--background)]/35 p-4 sm:p-5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 id="dep-ldr-title" class="text-xs sm:text-sm font-bold text-[var(--foreground)] flex items-center gap-1.5">👑 階段強勢領導股（大盤 ≥ $50B · 超大盤 ≥ $200B）</h3>
+              <span id="dep-ldr-badge" class="text-[10.5px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">1W / 2W / 1M 持續跑贏＋創階段新高</span>
+            </div>
+            <div id="dep-ldr-summary" class="text-[11px] text-[var(--muted-foreground)]"></div>
+          </div>
+          <div id="dep-ldr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+        </div>
       </div>
 
       <!-- Bottom 2-Column Action Grid: Left Sector Flows | Right Stock Trade Deployment -->
@@ -9154,9 +9166,125 @@
       const foot = document.getElementById("dep-idx-foot");
       if (foot) foot.textContent = `全期使用最新 4 維加權模型（${score100}/100 分）。最新燈號 ${tone === "on" ? "🟢 Risk-On" : tone === "off" ? "🔴 Risk-Off" : "🟡 Neutral"}。`;
 
+      renderDeployStageLeaders();
       renderDeployFlows();
       renderDeployTable();
       renderModelPortfolios();
+    }
+
+    function renderDeployStageLeaders() {
+      const grid = document.getElementById("dep-ldr-grid");
+      if (!grid || !SUMMARY?.stocks) return;
+      const isHk = DEP.mkt === "hk";
+      const mCode = isHk ? "HK" : "US";
+      const titleEl = document.getElementById("dep-ldr-title");
+      const sumEl = document.getElementById("dep-ldr-summary");
+      if (titleEl) {
+        titleEl.textContent = `👑 ${isHk ? "港股" : "美股"}階段強勢領導股（大盤 ≥ $50B · 超大盤 ≥ $200B）`;
+      }
+
+      const pool = SUMMARY.stocks.filter(s =>
+        !s.is_etf && s.mkt === mCode && (s.mcap_b || 0) >= 50 && !s.v15_dist_alert
+        && (s.v15_in_pos || s.is_pre_breakout || s.is_pullback)
+      );
+
+      // Score each Large/Mega-Cap stock by 1W / 2W / 1M persistent outperformance + stage high breakout
+      const scored = pool.map(s => {
+        const hasShort = typeof s.rs5 === "number" && typeof s.rs10 === "number" && typeof s.rs21 === "number";
+        const r5 = hasShort ? s.rs5 : null;
+        const r10 = hasShort ? s.rs10 : null;
+        const r21 = hasShort ? s.rs21 : null;
+        const beats3 = hasShort && r5 > 0 && r10 > 0 && r21 > 0;
+        const beats2 = hasShort && ((r5 > 0 ? 1 : 0) + (r10 > 0 ? 1 : 0) + (r21 > 0 ? 1 : 0) >= 2) && r21 > 0;
+        const isStageHi = (typeof s.stage_hi === "boolean")
+          ? s.stage_hi
+          : ((typeof s.hh55 === "number" && s.close >= s.hh55 * 0.99) || (typeof s.dist52 === "number" && s.dist52 <= 4.0));
+        const is52Hi = typeof s.dist52 === "number" && s.dist52 <= 3.0;
+
+        let rk = 0;
+        if (hasShort) {
+          rk = (r5 * 1.1) + (r10 * 1.2) + (r21 * 1.4) + (Number(s.rs60) || 0) * 0.25;
+          if (beats3) rk += 28;
+          else if (beats2) rk += 14;
+        } else {
+          rk = (Number(s.rs60) || 0) * 1.1 + (Number(s.rs120) || 0) * 0.4 + (Number(s.score_total) || 0) * 0.4;
+        }
+        if (is52Hi) rk += 18;
+        else if (isStageHi) rk += 12;
+        if ((s.mcap_b || 0) >= 200) rk += 4;
+        if ((s.cmf20 || 0) > 5) rk += 4;
+
+        return { s, hasShort, beats3, beats2, isStageHi, is52Hi, rk };
+      });
+
+      // Strict primary tier: persistent 1W/2W/1M outperformers near/at stage highs, then graceful fallback
+      const tier1 = scored.filter(x => x.beats3 && x.isStageHi).sort((a, b) => b.rk - a.rk);
+      const tier2 = scored.filter(x => !tier1.includes(x) && (x.beats3 || (x.beats2 && x.isStageHi))).sort((a, b) => b.rk - a.rk);
+      const tier3 = scored.filter(x => !tier1.includes(x) && !tier2.includes(x) && ((x.s.rs21 ?? x.s.rs60 ?? 0) > 0)).sort((a, b) => b.rk - a.rk);
+      const picks = [...tier1, ...tier2, ...tier3].slice(0, 6);
+
+      if (!picks.length) {
+        if (sumEl) sumEl.textContent = "目前大盤／超大盤暫無顯著持續跑贏領導股";
+        grid.innerHTML = `<div class="col-span-full py-4 text-center text-[var(--muted-foreground)]">目前市場處於防守整理期，暫無符合條件之大盤強勢領導股。</div>`;
+        return;
+      }
+
+      // Summarize dominant leadership sectors in 1 crisp sentence
+      const secCounts = {};
+      picks.forEach(x => {
+        const sec = (x.s.sector || "其他").replace(/^港股/, "");
+        secCounts[sec] = (secCounts[sec] || 0) + 1;
+      });
+      const topSecs = Object.entries(secCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0]).join(" / ");
+      const strictN = tier1.length;
+      if (sumEl) {
+        sumEl.innerHTML = strictN > 0
+          ? `共 <b class="text-[var(--foreground)]">${strictN}</b> 隻全線 1W/2W/1M 跑贏並創階段新高 · 領漲主線：<b class="text-[var(--foreground)]">${escHtml(topSecs)}</b>`
+          : `領漲主線集中於 <b class="text-[var(--foreground)]">${escHtml(topSecs)}</b>（點擊代號查看 K 線）`;
+      }
+
+      const fmtP = v => typeof v === "number" ? `<span class="font-mono font-bold ${v >= 0 ? "text-emerald-600" : "text-rose-600"}">${v >= 0 ? "+" : ""}${v.toFixed(1)}%</span>` : `<span class="text-[var(--muted-foreground)]">—</span>`;
+      const fmtCap = m => m >= 1000 ? `$${(m / 1000).toFixed(1)}T` : `$${Math.round(m)}B`;
+
+      grid.innerHTML = picks.map((x, idx) => {
+        const s = x.s;
+        const dispName = (typeof dsZh === "function" && dsZh(s.symbol)) || s.name || "";
+        const capLbl = (s.mcap_b || 0) >= 200 ? "超大盤" : "大盤";
+        const capCls = (s.mcap_b || 0) >= 200 ? "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300" : "bg-sky-500/15 text-sky-700 dark:text-sky-300";
+        const hiBadge = x.is52Hi
+          ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">🔥 創52週高</span>`
+          : x.isStageHi
+            ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold text-[10px]">⚡ 創階段新高</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] font-semibold text-[10px]">距高 -${Number(s.dist52 ?? 0).toFixed(1)}%</span>`;
+        const sec = (s.sector || "").replace(/^港股/, "");
+        const perfHtml = x.hasShort
+          ? `<div class="grid grid-cols-3 gap-1 pt-1.5 border-t border-[var(--border)]/60 text-[10.5px]">
+               <div><div class="text-[var(--muted-foreground)]">1週 / RS</div><div>${fmtP(s.ret5)} <span class="text-[9.5px] text-[var(--muted-foreground)]">(${s.rs5 >= 0 ? "+" : ""}${s.rs5.toFixed(1)})</span></div></div>
+               <div><div class="text-[var(--muted-foreground)]">2週 / RS</div><div>${fmtP(s.ret10)} <span class="text-[9.5px] text-[var(--muted-foreground)]">(${s.rs10 >= 0 ? "+" : ""}${s.rs10.toFixed(1)})</span></div></div>
+               <div><div class="text-[var(--muted-foreground)]">1月 / RS</div><div>${fmtP(s.ret21)} <span class="text-[9.5px] text-[var(--muted-foreground)]">(${s.rs21 >= 0 ? "+" : ""}${s.rs21.toFixed(1)})</span></div></div>
+             </div>`
+          : `<div class="flex items-center justify-between pt-1.5 border-t border-[var(--border)]/60 text-[10.5px]">
+               <span>RS60 ${fmtP(s.rs60)}</span><span>RS120 ${fmtP(s.rs120)}</span><span>評分 <b>${s.score_total ?? "—"}</b></span>
+             </div>`;
+        return `<div data-depsym="${escHtml(s.symbol)}" class="dep-sym-row rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] p-2.5 space-y-1.5 cursor-pointer transition-colors">
+          <div class="flex items-start justify-between gap-1.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">#${idx + 1}</span>
+                <span class="font-mono font-bold text-[var(--primary)]">${escHtml(s.symbol)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold ${capCls}">${capLbl} ${fmtCap(s.mcap_b)}</span>
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${escHtml(dispName)}${sec ? ` · ${escHtml(sec)}` : ""}</div>
+            </div>
+            <div class="text-right shrink-0 space-y-0.5">
+              ${hiBadge}
+              <div class="font-mono font-bold text-[11.5px] text-[var(--foreground)]">${typeof s.close === "number" ? s.close.toFixed(2) : "—"}</div>
+            </div>
+          </div>
+          ${perfHtml}
+        </div>`;
+      }).join("");
+      grid.querySelectorAll(".dep-sym-row").forEach(el => el.addEventListener("click", () => selectStock(el.dataset.depsym)));
     }
 
     let MODEL_PORTFOLIOS = null;
@@ -9468,8 +9596,57 @@
         if (simRes && simRes.ok) {
           LIVE_6STOCK_SIM = await simRes.json();
         }
+        if (SUMMARY?.live_6stock_sim) {
+          const emb = SUMMARY.live_6stock_sim;
+          if (!LIVE_6STOCK_SIM || (emb.us?.last_date || "") > (LIVE_6STOCK_SIM.us?.last_date || "") || (emb.hk?.last_date || "") > (LIVE_6STOCK_SIM.hk?.last_date || "")) {
+            LIVE_6STOCK_SIM = emb;
+          }
+        }
+        // Live mark-to-market safety net against latest SUMMARY closes so curves never lag by a day
+        if (LIVE_6STOCK_SIM && SUMMARY?.stocks) {
+          const symMap = Object.fromEntries(SUMMARY.stocks.map(s => [s.symbol, s]));
+          for (const [k, mCode, bSym] of [["us", "US", "SPY"], ["hk", "HK", "2800.HK"]]) {
+            const p = LIVE_6STOCK_SIM[k];
+            if (!p || !Array.isArray(p.holdings) || !p.holdings.length) continue;
+            const mktDt = SUMMARY.stocks.reduce((mx, s) => (!s.is_etf && s.mkt === mCode && s.date && s.date > mx ? s.date : mx), "");
+            if (mktDt && mktDt >= (p.last_date || "")) {
+              let inv = 0;
+              for (const h of p.holdings) {
+                const s = symMap[h.symbol];
+                const px = (s && typeof s.close === "number" && s.close > 0) ? s.close : h.cur_px;
+                h.cur_px = Number(px.toFixed(2));
+                h.pnl_pct = h.entry_px > 0 ? Number(((px / h.entry_px - 1) * 100).toFixed(2)) : 0;
+                inv += (Number(h.shares) || 0) * px;
+              }
+              const cash = Number(p.cash) || 0;
+              const nav = Number((cash + inv).toFixed(2));
+              const bRec = symMap[bSym];
+              const bPx = (bRec && typeof bRec.close === "number" && bRec.close > 0 && (!bRec.date || bRec.date >= (p.last_date || ""))) ? bRec.close : p.bench_cur_px;
+              const bStart = Number(p.bench_start_px) || bPx || 100;
+              const bNav = Number(((bPx / bStart) * 100).toFixed(2));
+              const curve = Array.isArray(p.curve) ? p.curve : [];
+              if (curve.length && curve[curve.length - 1][0] === mktDt) curve[curve.length - 1] = [mktDt, nav, bNav];
+              else curve.push([mktDt, nav, bNav]);
+              const prevNav = curve.length >= 2 ? curve[curve.length - 2][1] : 100;
+              p.last_date = mktDt;
+              p.nav = nav;
+              p.bench_cur_px = bPx;
+              p.total_ret_pct = Number((nav - 100).toFixed(2));
+              p.bench_ret_pct = Number((bNav - 100).toFixed(2));
+              p.day_ret_pct = prevNav > 0 ? Number(((nav / prevNav - 1) * 100).toFixed(2)) : 0;
+              p.gross_pct = Number((inv / Math.max(cash + inv, 1e-9) * 100).toFixed(1));
+              p.cash_pct = Number((cash / Math.max(cash + inv, 1e-9) * 100).toFixed(1));
+            }
+          }
+        }
         if (phRes && phRes.ok) {
           PICKS_HIST = await phRes.json();
+        }
+        if (SUMMARY?.picks_history) {
+          const eph = SUMMARY.picks_history;
+          if (!PICKS_HIST || (eph.us?.[0]?.date || "") > (PICKS_HIST.us?.[0]?.date || "") || (eph.hk?.[0]?.date || "") > (PICKS_HIST.hk?.[0]?.date || "")) {
+            PICKS_HIST = eph;
+          }
         }
         renderHeader();
         renderDailySummary();
