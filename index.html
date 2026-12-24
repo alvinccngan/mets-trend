@@ -669,10 +669,10 @@
         </div>
       </div>
 
-      <!-- 6 Headline Current Reading KPI Cards -->
-      <div id="mon-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 text-xs"></div>
+      <!-- 7 Headline Current Reading KPI Cards -->
+      <div id="mon-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2.5 text-xs"></div>
 
-      <!-- 6 Interactive Trend Charts (2-Column Responsive Grid) -->
+      <!-- 7 Interactive Trend Charts (2-Column Responsive Grid) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Chart 1: Market Breadth (% > 20/50/200MA) -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
@@ -731,7 +731,27 @@
           </div>
         </div>
 
-        <!-- Chart 4: VIX Volatility Index -->
+        <!-- Chart 4: 52-Week Net New Highs - New Lows (Net High-Low) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="mon-t-nethl" class="text-sm font-bold">🏔️ Net High-Low（52週新高 − 新低）</h3>
+              <div class="text-[11px] text-[var(--muted-foreground)]">持續 &gt; 0 為健康多頭擴張；由正轉負或指數創高但 Net H-L 萎縮代表領先轉弱</div>
+            </div>
+            <div id="mon-hud-nethl" class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]"></div>
+          </div>
+          <div class="relative w-full h-[230px] rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+            <canvas id="monCanvasNetHL" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-[var(--muted-foreground)]">
+            <span>▉ <strong style="color:#16a34a">淨新高 (&gt;0)</strong></span>
+            <span>▉ <strong style="color:#dc2626">淨新低 (&lt;0)</strong></span>
+            <span>━━ <strong style="color:#4f46e5">10日移動平均</strong></span>
+            <span>╌╌ 0 軸多空分界</span>
+          </div>
+        </div>
+
+        <!-- Chart 5: VIX Volatility Index -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -749,7 +769,7 @@
           </div>
         </div>
 
-        <!-- Chart 5: CNN Fear & Greed Index -->
+        <!-- Chart 6: CNN Fear & Greed Index -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -767,8 +787,8 @@
           </div>
         </div>
 
-        <!-- Chart 6: AAII Investor Sentiment Survey -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
+        <!-- Chart 7: AAII Investor Sentiment Survey (Full Width) -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-bold">🗳️ AAII 散戶情緒（每週）</h3>
@@ -4921,7 +4941,7 @@
     let activePage = "radar";   // "radar" | "monitor"
     let monScope = "SP500";     // "SP500" | "NDX" | "HSCI"
     let monRange = "6M";        // "3M" | "6M" | "1Y" | "2Y"
-    const monHover = { breadth: null, adline: null, adr: null, vix: null, cnn: null, aaii: null };
+    const monHover = { breadth: null, adline: null, adr: null, nethl: null, vix: null, cnn: null, aaii: null };
 
    const _vStrat = document.getElementById("view-strategy"); if (_vStrat) ["strategy-guide", "backtest-highlights", "live-portfolio"].forEach(id => { const el = document.getElementById(id); if (el) _vStrat.appendChild(el); });
     // 大市頁：風險橫額 → 市場闊度 → 宏觀
@@ -5033,6 +5053,8 @@
       document.getElementById("mon-t-breadth").textContent = `📊 ${scopeLbl} 市寬（企穩 20/50/200 日線比例）`;
       document.getElementById("mon-t-adline").textContent = `📈 ${scopeLbl} 騰落線 vs ${benchSym}`;
       document.getElementById("mon-t-adr").textContent = `⚖️ ${scopeLbl} 升跌比率（10 日）`;
+      const nethlTitleEl = document.getElementById("mon-t-nethl");
+      if (nethlTitleEl) nethlTitleEl.textContent = `🏔️ ${scopeLbl} Net High-Low（52週新高 − 新低）`;
       document.getElementById("mon-bench-leg").textContent = `${benchSym} 收市價（右軸）`;
 
       const brReg = br.pct50 == null ? "--"
@@ -5048,6 +5070,15 @@
         : br.adr10 >= 0.75 ? "🟡 偏弱整理"
         : "🔴 短線超賣 (<0.75)";
       const adrCol = br.adr10 >= 1.0 ? "--success" : br.adr10 >= 0.75 ? "--warning" : "--error";
+
+      const nhlVal = br.net_hl;
+      const nhlMa10 = br.net_hl_ma10;
+      const nhlReg = nhlMa10 == null ? "--"
+        : nhlMa10 >= 10 ? "🟢 多頭擴張"
+        : nhlMa10 >= 0 ? "🟡 溫和偏多"
+        : nhlMa10 >= -10 ? "🟠 偏弱收縮"
+        : "🔴 破底擴散";
+      const nhlCol = nhlVal == null ? "--foreground" : nhlVal > 0 ? "--success" : nhlVal < 0 ? "--error" : "--muted-foreground";
 
       const vixCol = vix.value == null ? "--foreground" : vix.value < 15 ? "--success" : vix.value < 20 ? "--primary" : vix.value < 30 ? "--warning" : "--error";
       const cnnCol = cnn.score == null ? "--foreground" : cnn.score <= 25 ? "--error" : cnn.score <= 45 ? "--warning" : cnn.score <= 55 ? "--muted-foreground" : "--success";
@@ -5077,6 +5108,14 @@
           badge: adrReg,
           sub1: `今日 升 ${br.adv ?? '--'} / 跌 ${br.dec ?? '--'} (${br.adv_pct ?? '--'}%)`,
           sub2: `單日 ADR ${br.adr_day ?? '--'}`,
+        },
+        {
+          title: `🏔️ Net High-Low (52W)`,
+          val: nhlVal != null ? `${nhlVal > 0 ? '+' : ''}${nhlVal}` : "--",
+          col: nhlCol,
+          badge: nhlReg,
+          sub1: `52週 新高 ${br.nh52 ?? '--'} / 新低 ${br.nl52 ?? '--'}`,
+          sub2: `10日均 ${nhlMa10 != null ? (nhlMa10 > 0 ? '+' : '') + nhlMa10.toFixed(1) : '--'}`,
         },
         {
           title: `⚡ VIX 恐慌指數`,
@@ -5353,6 +5392,91 @@
       bindMonitorHover("monCanvasAdr", "adr", () => sliceSeriesByRange(MARKET_MONITOR?.breadth?.[monScope]?.series || [], monRange).length, drawMonAdr);
     }
 
+    function drawMonNetHL() {
+      const brObj = MARKET_MONITOR?.breadth?.[monScope];
+      const rows = sliceSeriesByRange(brObj?.series || [], monRange).filter(r => r.length >= 11 && typeof r[10] === "number");
+      const env = setupCanvasCtx("monCanvasNetHL");
+      if (!env) return;
+      const { ctx, W, H } = env;
+      ctx.clearRect(0, 0, W, H);
+      const hudEl = document.getElementById("mon-hud-nethl");
+      if (!rows.length) {
+        ctx.fillStyle = cssVar("--muted-foreground", "#475569");
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Net High-Low 數據同步中…", W / 2, H / 2);
+        if (hudEl) hudEl.textContent = "等待數據更新";
+        return;
+      }
+
+      const pad = { top: 12, right: 44, bottom: 22, left: 10 };
+      const plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
+      const xOf = i => pad.left + (i / Math.max(rows.length - 1, 1)) * plotW;
+      const colMuted = cssVar("--muted-foreground", "#475569");
+      const colBorder = cssVar("--border", "#e2e8f0");
+
+      const vals = rows.map(r => r[10]);
+      const ma10s = rows.map(r => (typeof r[13] === "number" ? r[13] : r[10]));
+      const absMax = Math.max(10, ...vals.map(Math.abs), ...ma10s.map(Math.abs));
+      const yLim = Math.ceil(absMax * 1.12 / 5) * 5;
+      const yMin = -yLim, yMax = yLim;
+      const yOf = v => pad.top + (1 - (v - yMin) / (yMax - yMin)) * plotH;
+      const y0 = yOf(0);
+
+      ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+
+      // Horizontal gridlines & labels
+      for (const lv of [-yLim, -Math.round(yLim / 2), 0, Math.round(yLim / 2), yLim]) {
+        const py = yOf(lv);
+        ctx.save();
+        ctx.strokeStyle = lv === 0 ? colMuted : colBorder;
+        ctx.globalAlpha = lv === 0 ? 0.65 : 0.45;
+        if (lv === 0) ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(pad.left, py); ctx.lineTo(W - pad.right, py); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = colMuted; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(lv > 0 ? `+${lv}` : `${lv}`, W - pad.right + 4, py);
+      }
+      drawXAxisDates(ctx, rows, xOf, H, pad.bottom, colMuted);
+
+      // Net High-Low daily histogram bars
+      const bw = Math.max(1.5, plotW / rows.length * 0.68);
+      rows.forEach((r, i) => {
+        const v = r[10];
+        const yv = yOf(v);
+        ctx.fillStyle = v >= 0 ? "rgba(22,163,74,0.58)" : "rgba(220,38,38,0.58)";
+        if (v >= 0) ctx.fillRect(xOf(i) - bw / 2, yv, bw, Math.max(1, y0 - yv));
+        else ctx.fillRect(xOf(i) - bw / 2, y0, bw, Math.max(1, yv - y0));
+      });
+
+      // 10-day moving average trend line
+      ctx.save();
+      ctx.strokeStyle = "#4f46e5";
+      ctx.lineWidth = 2.1;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ma10s.forEach((v, i) => { const x = xOf(i), y = yOf(v); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+      ctx.stroke();
+      ctx.restore();
+
+      // Interactive hover crosshair & HUD
+      const hi = monHover.nethl != null ? Math.min(rows.length - 1, monHover.nethl) : rows.length - 1;
+      const r = rows[hi];
+      const vHi = r[10], nhHi = r[11] ?? 0, nlHi = r[12] ?? 0, maHi = ma10s[hi];
+      if (monHover.nethl != null) {
+        const hx = xOf(hi);
+        ctx.save(); ctx.strokeStyle = colMuted; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(hx, pad.top); ctx.lineTo(hx, pad.top + plotH); ctx.stroke(); ctx.restore();
+      }
+      ctx.fillStyle = "#4f46e5"; ctx.beginPath(); ctx.arc(xOf(hi), yOf(maHi), 3.5, 0, Math.PI * 2); ctx.fill();
+      if (hudEl) {
+        const cTxt = vHi >= 0 ? "#16a34a" : "#dc2626";
+        hudEl.innerHTML =
+          `<strong>${r[0]}</strong> · <span style="color:${cTxt}">淨新高 ${vHi >= 0 ? '+' : ''}${vHi}</span> (新高${nhHi}/新低${nlHi}) · <span style="color:#4f46e5">10日均 ${maHi >= 0 ? '+' : ''}${maHi.toFixed(1)}</span>`;
+      }
+      bindMonitorHover("monCanvasNetHL", "nethl", () => sliceSeriesByRange(MARKET_MONITOR?.breadth?.[monScope]?.series || [], monRange).filter(x => x.length >= 11 && typeof x[10] === "number").length, drawMonNetHL);
+    }
+
     function drawMonVix() {
       const rows = sliceSeriesByRange(MARKET_MONITOR?.vix?.series || [], monRange);
       const env = setupCanvasCtx("monCanvasVix");
@@ -5534,6 +5658,7 @@
       drawMonBreadth();
       drawMonAdLine();
       drawMonAdr();
+      drawMonNetHL();
       drawMonVix();
       drawMonCnn();
       drawMonAaii();
@@ -5541,7 +5666,7 @@
 
     document.querySelectorAll(".mon-scope-btn").forEach(b => b.addEventListener("click", () => {
       monScope = b.dataset.mscope;
-      monHover.breadth = monHover.adline = monHover.adr = null;
+      monHover.breadth = monHover.adline = monHover.adr = monHover.nethl = null;
       renderMarketMonitor();
     }));
     document.querySelectorAll(".mon-range-btn").forEach(b => b.addEventListener("click", () => {
