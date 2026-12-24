@@ -849,6 +849,11 @@
           <h2 class="text-base font-bold tracking-tight">🌡️ 今日大市</h2>
           <span id="ds-meta" class="text-[11px] font-mono text-[var(--muted-foreground)]">載入中…</span>
         </div>
+        <section aria-label="Follow Through Day" class="rounded-lg border border-[var(--border)] p-2.5 space-y-1">
+          <h3 class="font-bold">漲勢確立日 · Follow Through Day</h3>
+          <div id="ds-ftd" class="space-y-1"></div>
+          <small>大市 ETF 收市升至少 1.5%，成交量高於上日；反彈第 4–10 個交易日為典型窗口，高於 20 日均量為加強訊號。</small>
+        </section>
         <div id="ds-market-verdict" class="text-base sm:text-lg font-bold leading-snug"></div>
         <div class="flex flex-wrap items-center gap-1.5">
           <div id="ds-market-regime" class="flex flex-wrap items-center gap-1.5"></div>
@@ -1296,6 +1301,9 @@
         <!-- Lower Inspector: Checklist + 8-Year Signals Table -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
           <div class="xl:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
+            <h3 class="text-sm font-semibold">個股支持與阻力</h3>
+            <div id="stock-zones" class="space-y-1 text-xs"></div>
+            <p class="text-[11px] text-[var(--muted-foreground)]">按均線、未回補裂口、前頂底及日線估算成交密集區，顯示最接近收市價的區域。</p>
             <h3 id="chk-title" class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">訊號檢查表</h3>
             <div id="st-checklist" class="divide-y divide-[var(--border)] text-xs"></div>
           </div>
@@ -3289,6 +3297,7 @@
     function renderStockInspector(chart) {
       const info = getInfo(selectedSym);
       if (!info) return;
+      renderPriceZones(info);
       document.getElementById("chk-title").textContent = engine === "res"
         ? "⚡ 多指標共振即時檢查表"
         : "訊號檢查表";
@@ -6765,7 +6774,53 @@
     function dsMarketDate(arr, fallback) {
       return arr.reduce((m, s) => ((s.date || "") > m ? s.date : m), "") || fallback;
     }
+
+    function renderFollowThrough(market, snapshot) {
+      const root = document.getElementById("ds-ftd");
+      root.replaceChildren();
+      for (const [key, label] of [["us", "美股"], ["hk", "港股"]]) {
+        if (market !== "ALL" && market.toLowerCase() !== key) continue;
+        const d = snapshot?.[key];
+        const row = document.createElement("p");
+        root.append(row);
+        if (!d?.available) {
+          row.textContent = label + " · 暫無已收市數據";
+          continue;
+        }
+        const source = d.ftd_source || (d.state_zh?.startsWith("QQQ") ? "QQQ" : d.symbol);
+        const confirmed = d.ftd_confirmed && d.ftd_date;
+        let signal = "等待新一輪反彈";
+        if (confirmed) {
+          signal = (d.ftd_date === d.last_date ? "今日確認" : "已確認") + " · " + d.ftd_date +
+            "（第 " + d.ftd_day_num + " 日）升 " + d.ftd_gain + "%";
+          if (d.ftd_vol_ratio != null) signal += " · 成交量為20日均量 " + d.ftd_vol_ratio + " 倍";
+          if (d.ftd_day_num > 10) signal += " · 延後確認";
+        } else if (d.ftd_failed) signal = "上次訊號已失效";
+        else if (d.rally_day >= 1 && d.rally_day <= 10) signal = "反彈第 " + d.rally_day + " 日，待確認";
+        else if (d.rally_day > 10) signal = "已過第10日，未見典型確認";
+        row.textContent = label + " " + (confirmed ? source : d.symbol) + " · " + signal + " ｜ 資料日 " + d.last_date;
+      }
+    }
+
+    function renderPriceZones(info) {
+      const root = document.getElementById("stock-zones");
+      root.replaceChildren();
+      for (const [label, zone] of [["支持", info.conf_sup], ["阻力", info.conf_res]]) {
+        const row = document.createElement("p");
+        root.append(row);
+        if (!zone) {
+          row.textContent = label + " · 未識別";
+          continue;
+        }
+        const low = zone.lo ?? zone.px;
+        const high = zone.hi ?? zone.px;
+        const price = low === high ? String(low) : low + "–" + high;
+        row.textContent = label + " " + price + " ｜ 距收市價 " + zone.dist_pct + "% ｜ " + (zone.tags || []).join("、");
+      }
+    }
+
     function renderDailySummary() {
+      renderFollowThrough(DS_MKT, MACRO_MONITOR?.ftd);
       if (!SUMMARY || !SUMMARY.stocks) return;
       const mdAll = SUMMARY.meta.market_date;
       const c = SUMMARY.meta.counts || {};
