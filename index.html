@@ -333,16 +333,16 @@
         </div>
       </div>
 
-      <!-- 🏆 Row 3: Monthly 6-Stock Proven Simulation Portfolios (US & HK, Max 20% Cash) -->
+      <!-- 🏆 Row 3: Bi-Weekly On-Demand 6-Stock Proven Simulation Portfolios (US & HK, Max 20% Cash) -->
       <div id="dep-model-portfolios" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)] flex items-center gap-2">
               <span class="inline-block w-1 h-4 rounded-full bg-emerald-500"></span>
-              🏆 每月 6 股實證模擬組合（美股 US ＋ 港股 HK · 全程 80%–100% 滿倉）
+              🏆 雙週檢視 6 股實證模擬組合（美股 US ＋ 港股 HK · 全程 80%–100% 滿倉）
             </h2>
             <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">
-              自 2026-12-21 正式啟動每日實盤模擬追蹤 · 鎖定中／大／超大盤（≥ $10B）· 現金上限 20% · 逆波動 1.5 次方加權 · 每月首交易日自動換倉
+              自 2026-12-21 正式啟動每日實盤模擬追蹤 · 鎖定中／大／超大盤（≥ $10B）· 現金上限 20% · 逆波動 1.5 次方加權 · 每兩週檢視（如需要才換倉）
             </p>
           </div>
           <span id="mp-asof-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">載入模擬組合中...</span>
@@ -9466,8 +9466,10 @@
       if (badge) {
         const usDt = LIVE_6STOCK_SIM?.us?.last_date || SUMMARY?.meta?.market_date || "";
         const hkDt = LIVE_6STOCK_SIM?.hk?.last_date || "";
+        const nextRev = LIVE_6STOCK_SIM?.us?.next_rebal_date || LIVE_6STOCK_SIM?.hk?.next_rebal_date || "";
         const dtTxt = (hkDt && usDt && hkDt !== usDt) ? `港股 ${hkDt} · 美股 ${usDt}` : (hkDt || usDt);
-        badge.textContent = dtTxt ? `📅 實盤模擬更新至 ${dtTxt} · 每月首交易日自動調倉` : "📅 每月首交易日自動調倉";
+        const revTxt = nextRev ? `每兩週檢視（下次 ${nextRev} · 如需要才換倉）` : "每兩週檢視（如需要才換倉）";
+        badge.textContent = dtTxt ? `📅 實盤模擬更新至 ${dtTxt} · ${revTxt}` : `📅 ${revTxt}`;
       }
 
       const fmtCap = m => !m ? "" : (m >= 1000 ? `$${(m / 1000).toFixed(1)}T` : `$${Math.round(m)}B`);
@@ -9518,7 +9520,12 @@
         }
 
         if (foot && simState.regime_note) {
-          foot.textContent = `倉位開關：${simState.regime_note} · 上次調倉：${simState.last_rebal_ym}（每月首個交易日自動換倉並更新淨值）`;
+          const lastRev = simState.last_rebal_date || simState.inception_date || simState.last_rebal_ym || "";
+          const nextRev = simState.next_rebal_date || "";
+          const revInfo = nextRev
+            ? `上次檢視：${lastRev} · 下次檢視：${nextRev}（僅破位／派貨／跌出前10才換股，否則零成本維持原倉）`
+            : `上次檢視：${lastRev}（每兩週檢視，如需要才換倉）`;
+          foot.textContent = `倉位開關：${simState.regime_note} · ${revInfo}`;
         }
 
         if (tbody) {
@@ -9598,7 +9605,12 @@
         }
         if (SUMMARY?.live_6stock_sim) {
           const emb = SUMMARY.live_6stock_sim;
-          if (!LIVE_6STOCK_SIM || (emb.us?.last_date || "") > (LIVE_6STOCK_SIM.us?.last_date || "") || (emb.hk?.last_date || "") > (LIVE_6STOCK_SIM.hk?.last_date || "")) {
+          if (
+            !LIVE_6STOCK_SIM ||
+            (emb.us?.last_date || "") > (LIVE_6STOCK_SIM.us?.last_date || "") ||
+            (emb.hk?.last_date || "") > (LIVE_6STOCK_SIM.hk?.last_date || "") ||
+            (!LIVE_6STOCK_SIM.us?.next_rebal_date && emb.us?.next_rebal_date)
+          ) {
             LIVE_6STOCK_SIM = emb;
           }
         }
