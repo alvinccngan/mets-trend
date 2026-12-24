@@ -19,7 +19,7 @@
   "indices": [
    "NDX"
   ],
-  "mcap_b": 3522.14
+  "mcap_b": 3515.91
  },
  {
   "symbol": "GOOGL",
@@ -43,7 +43,7 @@
    "DJI",
    "NDX"
   ],
-  "mcap_b": 3407.95
+  "mcap_b": 3417.61
  },
  {
   "symbol": "NVDA",
@@ -200,7 +200,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 781.99
+  "mcap_b": 776.38
  },
  {
   "symbol": "XOM",
@@ -541,7 +541,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 267.49
+  "mcap_b": 267.48
  },
  {
   "symbol": "TMO",
@@ -609,6 +609,16 @@
   "mcap_b": 256.33
  },
  {
+  "symbol": "WFC",
+  "name": "Wells Fargo",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 238.38
+ },
+ {
   "symbol": "AMAT",
   "name": "Applied Materials",
   "sector": "Information Technology",
@@ -632,16 +642,6 @@
   "mcap_b": 235.25
  },
  {
-  "symbol": "WFC",
-  "name": "Wells Fargo",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 235.04
- },
- {
   "symbol": "LIN",
   "name": "Linde plc",
   "sector": "Materials",
@@ -650,7 +650,7 @@
    "SP500",
    "NDX"
   ],
-  "mcap_b": 230.72
+  "mcap_b": 231.7
  },
  {
   "symbol": "DIS",
@@ -749,7 +749,7 @@
    "SP500",
    "DJI"
   ],
-  "mcap_b": 201.36
+  "mcap_b": 202.87
  },
  {
   "symbol": "MCD",
@@ -909,7 +909,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 169.23
+  "mcap_b": 171.68
  },
  {
   "symbol": "3968.HK",
@@ -934,6 +934,16 @@
   "mcap_b": 166.48
  },
  {
+  "symbol": "SCHW",
+  "name": "Charles Schwab Corporation",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 164.54
+ },
+ {
   "symbol": "APP",
   "name": "AppLovin",
   "sector": "Communication Services",
@@ -945,14 +955,14 @@
   "mcap_b": 164.5
  },
  {
-  "symbol": "SCHW",
-  "name": "Charles Schwab Corporation",
-  "sector": "Financials",
+  "symbol": "T",
+  "name": "AT&amp;T",
+  "sector": "Communication Services",
   "mkt": "US",
   "indices": [
    "SP500"
   ],
-  "mcap_b": 163.54
+  "mcap_b": 162.89
  },
  {
   "symbol": "1088.HK",
@@ -965,16 +975,6 @@
    "HKMB"
   ],
   "mcap_b": 161.57
- },
- {
-  "symbol": "T",
-  "name": "AT&amp;T",
-  "sector": "Communication Services",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 161.34
  },
  {
   "symbol": "COP",
@@ -1018,16 +1018,6 @@
   "mcap_b": 150.76
  },
  {
-  "symbol": "ACN",
-  "name": "Accenture",
-  "sector": "Information Technology",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 150.22
- },
- {
   "symbol": "6288.HK",
   "name": "FAST RETAILING CO., LTD.Shs Unsponsored Hong Kong Depositary Receipt Repr 1/100th Sh",
   "sector": "非必需消費",
@@ -1061,16 +1051,6 @@
   "mcap_b": 146.51
  },
  {
-  "symbol": "LMT",
-  "name": "Lockheed Martin",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 143.35
- },
- {
   "symbol": "MRVL",
   "name": "Marvell Technology",
   "sector": "Information Technology",
@@ -1080,7 +1060,17 @@
    "NDX",
    "SOX"
   ],
-  "mcap_b": 141.86
+  "mcap_b": 144.53
+ },
+ {
+  "symbol": "LMT",
+  "name": "Lockheed Martin",
+  "sector": "Industrials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 143.35
  },
  {
   "symbol": "BX",
@@ -1136,6 +1126,18 @@
   "mcap_b": 137.73
  },
  {
+  "symbol": "2318.HK",
+  "name": "中國平安 (Ping An Insurance)",
+  "sector": "港股金融",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 136.01
+ },
+ {
   "symbol": "SPGI",
   "name": "S&amp;P Global",
   "sector": "Financials",
@@ -1157,18 +1159,6 @@
   "mcap_b": 135.74
  },
  {
-  "symbol": "2318.HK",
-  "name": "中國平安 (Ping An Insurance)",
-  "sector": "港股金融",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 133.99
- },
- {
   "symbol": "VRTX",
   "name": "Vertex Pharmaceuticals",
   "sector": "Health Care",
@@ -1178,6 +1168,16 @@
    "NDX"
   ],
   "mcap_b": 132.43
+ },
+ {
+  "symbol": "ACN",
+  "name": "Accenture",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 132.05
  },
  {
   "symbol": "PGR",
@@ -1271,7 +1271,7 @@
    "SP500",
    "NDX"
   ],
-  "mcap_b": 123.31
+  "mcap_b": 123.36
  },
  {
   "symbol": "CRM",
@@ -1326,16 +1326,6 @@
   "mcap_b": 120.17
  },
  {
-  "symbol": "XLK",
-  "name": "標普科技行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 115.21
- },
- {
   "symbol": "BMY",
   "name": "Bristol Myers Squibb",
   "sector": "Health Care",
@@ -1364,6 +1354,16 @@
    "SP500"
   ],
   "mcap_b": 114.41
+ },
+ {
+  "symbol": "XLK",
+  "name": "標普科技行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 113.3
  },
  {
   "symbol": "SYK",
@@ -1514,6 +1514,17 @@
   "mcap_b": 102.43
  },
  {
+  "symbol": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "mkt": "US",
+  "indices": [
+   "SP500",
+   "NDX"
+  ],
+  "mcap_b": 102.01
+ },
+ {
   "symbol": "CVS",
   "name": "CVS Health",
   "sector": "Health Care",
@@ -1524,15 +1535,14 @@
   "mcap_b": 101.51
  },
  {
-  "symbol": "MRNA",
-  "name": "Moderna",
-  "sector": "Health Care",
+  "symbol": "ICE",
+  "name": "Intercontinental Exchange",
+  "sector": "Financials",
   "mkt": "US",
   "indices": [
-   "SP500",
-   "NDX"
+   "SP500"
   ],
-  "mcap_b": 100.88
+  "mcap_b": 100.74
  },
  {
   "symbol": "MRSH",
@@ -1553,16 +1563,6 @@
    "SP500"
   ],
   "mcap_b": 100.18
- },
- {
-  "symbol": "ICE",
-  "name": "Intercontinental Exchange",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 99.95
  },
  {
   "symbol": "0386.HK",
@@ -1639,6 +1639,18 @@
   "mcap_b": 98.2
  },
  {
+  "symbol": "1299.HK",
+  "name": "友邦保險 (AIA Group Limited)",
+  "sector": "港股金融",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 97.15
+ },
+ {
   "symbol": "UPS",
   "name": "United Parcel Service",
   "sector": "Industrials",
@@ -1683,18 +1695,6 @@
   "mcap_b": 95.81
  },
  {
-  "symbol": "1299.HK",
-  "name": "友邦保險 (AIA Group Limited)",
-  "sector": "港股金融",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 95.29
- },
- {
   "symbol": "BNY",
   "name": "BNY Mellon",
   "sector": "Financials",
@@ -1715,6 +1715,16 @@
   "mcap_b": 95.0
  },
  {
+  "symbol": "GLW",
+  "name": "Corning Inc.",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 93.98
+ },
+ {
   "symbol": "MSI",
   "name": "Motorola Solutions",
   "sector": "Information Technology",
@@ -1722,7 +1732,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 93.64
+  "mcap_b": 93.34
  },
  {
   "symbol": "AMT",
@@ -1745,14 +1755,15 @@
   "mcap_b": 92.3
  },
  {
-  "symbol": "GLW",
-  "name": "Corning Inc.",
-  "sector": "Information Technology",
+  "symbol": "CSX",
+  "name": "CSX Corporation",
+  "sector": "Industrials",
   "mkt": "US",
   "indices": [
-   "SP500"
+   "SP500",
+   "NDX"
   ],
-  "mcap_b": 92.16
+  "mcap_b": 90.49
  },
  {
   "symbol": "EMR",
@@ -1795,17 +1806,6 @@
    "NDX"
   ],
   "mcap_b": 89.42
- },
- {
-  "symbol": "CSX",
-  "name": "CSX Corporation",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500",
-   "NDX"
-  ],
-  "mcap_b": 89.33
  },
  {
   "symbol": "TT",
@@ -1951,7 +1951,7 @@
    "SP500",
    "NDX"
   ],
-  "mcap_b": 80.32
+  "mcap_b": 80.38
  },
  {
   "symbol": "1211.HK",
@@ -2102,7 +2102,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 75.9
+  "mcap_b": 75.89
  },
  {
   "symbol": "RSG",
@@ -2199,6 +2199,29 @@
   "mcap_b": 72.48
  },
  {
+  "symbol": "FDX",
+  "name": "FedEx",
+  "sector": "Industrials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 72.47
+ },
+ {
+  "symbol": "9999.HK",
+  "name": "網易-S (NetEase)",
+  "sector": "港股工商科技",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSTECH",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 72.04
+ },
+ {
   "symbol": "VRT",
   "name": "Vertiv",
   "sector": "Industrials",
@@ -2226,16 +2249,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 71.57
- },
- {
-  "symbol": "FDX",
-  "name": "FedEx",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
   ],
   "mcap_b": 71.57
  },
@@ -2325,7 +2338,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 68.93
+  "mcap_b": 69.24
  },
  {
   "symbol": "AON",
@@ -2346,19 +2359,6 @@
    "SP500"
   ],
   "mcap_b": 68.71
- },
- {
-  "symbol": "9999.HK",
-  "name": "網易-S (NetEase)",
-  "sector": "港股工商科技",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSTECH",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 68.52
  },
  {
   "symbol": "SLB",
@@ -2435,6 +2435,16 @@
   "mcap_b": 67.44
  },
  {
+  "symbol": "GWW",
+  "name": "W. W. Grainger",
+  "sector": "Industrials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 66.77
+ },
+ {
   "symbol": "TRGP",
   "name": "Targa Resources",
   "sector": "Energy",
@@ -2454,16 +2464,6 @@
    "HKMB"
   ],
   "mcap_b": 66.47
- },
- {
-  "symbol": "GWW",
-  "name": "W. W. Grainger",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 66.07
  },
  {
   "symbol": "DLR",
@@ -2493,7 +2493,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 65.33
+  "mcap_b": 65.36
  },
  {
   "symbol": "ALL",
@@ -2640,6 +2640,16 @@
   "mcap_b": 58.78
  },
  {
+  "symbol": "D",
+  "name": "Dominion Energy",
+  "sector": "Utilities",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 58.61
+ },
+ {
   "symbol": "LITE",
   "name": "Lumentum",
   "sector": "Information Technology",
@@ -2659,16 +2669,6 @@
    "SP500"
   ],
   "mcap_b": 58.34
- },
- {
-  "symbol": "D",
-  "name": "Dominion Energy",
-  "sector": "Utilities",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 58.21
  },
  {
   "symbol": "0388.HK",
@@ -2721,7 +2721,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 56.91
+  "mcap_b": 57.01
  },
  {
   "symbol": "3690.HK",
@@ -2797,7 +2797,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 54.55
+  "mcap_b": 54.71
  },
  {
   "symbol": "2475.HK",
@@ -2831,6 +2831,17 @@
   "mcap_b": 53.3
  },
  {
+  "symbol": "2888.HK",
+  "name": "Standard Chartered PLC",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 52.96
+ },
+ {
   "symbol": "TLT",
   "name": "iShares 20年+美國國債 ETF",
   "sector": "債券/黃金ETF",
@@ -2859,17 +2870,6 @@
    "SP500"
   ],
   "mcap_b": 52.22
- },
- {
-  "symbol": "2888.HK",
-  "name": "Standard Chartered PLC",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 52.19
  },
  {
   "symbol": "OXY",
@@ -2962,7 +2962,27 @@
   "indices": [
    "NDX"
   ],
-  "mcap_b": 50.47
+  "mcap_b": 50.78
+ },
+ {
+  "symbol": "ETR",
+  "name": "Entergy",
+  "sector": "Utilities",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 50.37
+ },
+ {
+  "symbol": "F",
+  "name": "Ford Motor Company",
+  "sector": "Consumer Discretionary",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 50.27
  },
  {
   "symbol": "VST",
@@ -3007,24 +3027,14 @@
   "mcap_b": 50.0
  },
  {
-  "symbol": "F",
-  "name": "Ford Motor Company",
-  "sector": "Consumer Discretionary",
+  "symbol": "VTR",
+  "name": "Ventas",
+  "sector": "Real Estate",
   "mkt": "US",
   "indices": [
    "SP500"
   ],
-  "mcap_b": 49.99
- },
- {
-  "symbol": "ETR",
-  "name": "Entergy",
-  "sector": "Utilities",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 49.87
+  "mcap_b": 49.56
  },
  {
   "symbol": "XLF",
@@ -3034,17 +3044,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 49.86
- },
- {
-  "symbol": "VTR",
-  "name": "Ventas",
-  "sector": "Real Estate",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 49.56
+  "mcap_b": 49.53
  },
  {
   "symbol": "0267.HK",
@@ -3109,7 +3109,7 @@
    "SP500",
    "NDX"
   ],
-  "mcap_b": 48.31
+  "mcap_b": 48.07
  },
  {
   "symbol": "BKR",
@@ -3154,6 +3154,17 @@
   "mcap_b": 47.05
  },
  {
+  "symbol": "PYPL",
+  "name": "PayPal",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500",
+   "NDX"
+  ],
+  "mcap_b": 46.87
+ },
+ {
   "symbol": "CMG",
   "name": "Chipotle Mexican Grill",
   "sector": "Consumer Discretionary",
@@ -3191,18 +3202,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 46.3
- },
- {
-  "symbol": "PYPL",
-  "name": "PayPal",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500",
-   "NDX"
-  ],
-  "mcap_b": 46.2
+  "mcap_b": 46.4
  },
  {
   "symbol": "LYV",
@@ -3502,6 +3502,16 @@
   "mcap_b": 40.58
  },
  {
+  "symbol": "OKTA",
+  "name": "Okta, Inc.",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 40.43
+ },
+ {
   "symbol": "MLM",
   "name": "Martin Marietta Materials",
   "sector": "Materials",
@@ -3542,16 +3552,6 @@
   "mcap_b": 39.7
  },
  {
-  "symbol": "FOXA",
-  "name": "Fox Corporation (Class A)",
-  "sector": "Communication Services",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 39.7
- },
- {
   "symbol": "AIG",
   "name": "American International Group",
   "sector": "Financials",
@@ -3583,14 +3583,14 @@
   "mcap_b": 39.56
  },
  {
-  "symbol": "OKTA",
-  "name": "Okta, Inc.",
-  "sector": "Information Technology",
+  "symbol": "FOXA",
+  "name": "Fox Corporation (Class A)",
+  "sector": "Communication Services",
   "mkt": "US",
   "indices": [
    "SP500"
   ],
-  "mcap_b": 39.53
+  "mcap_b": 39.51
  },
  {
   "symbol": "PAYX",
@@ -3602,17 +3602,6 @@
    "NDX"
   ],
   "mcap_b": 39.45
- },
- {
-  "symbol": "WDAY",
-  "name": "Workday, Inc.",
-  "sector": "Information Technology",
-  "mkt": "US",
-  "indices": [
-   "SP500",
-   "NDX"
-  ],
-  "mcap_b": 39.34
  },
  {
   "symbol": "0016.HK",
@@ -3656,6 +3645,17 @@
    "SP500"
   ],
   "mcap_b": 38.89
+ },
+ {
+  "symbol": "WDAY",
+  "name": "Workday, Inc.",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "SP500",
+   "NDX"
+  ],
+  "mcap_b": 38.74
  },
  {
   "symbol": "RKLB",
@@ -3709,6 +3709,16 @@
   "mcap_b": 38.41
  },
  {
+  "symbol": "XLE",
+  "name": "標普能源行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 38.38
+ },
+ {
   "symbol": "WEC",
   "name": "WEC Energy Group",
   "sector": "Utilities",
@@ -3739,14 +3749,14 @@
   "mcap_b": 37.75
  },
  {
-  "symbol": "XLE",
-  "name": "標普能源行業 ETF",
-  "sector": "美股行業ETF",
+  "symbol": "PEG",
+  "name": "Public Service Enterprise Group",
+  "sector": "Utilities",
   "mkt": "US",
   "indices": [
-   "ETF"
+   "SP500"
   ],
-  "mcap_b": 37.62
+  "mcap_b": 37.4
  },
  {
   "symbol": "ALAB",
@@ -3758,16 +3768,6 @@
    "SOX"
   ],
   "mcap_b": 37.05
- },
- {
-  "symbol": "PEG",
-  "name": "Public Service Enterprise Group",
-  "sector": "Utilities",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 37.03
  },
  {
   "symbol": "2611.HK",
@@ -3793,6 +3793,16 @@
   "mcap_b": 36.38
  },
  {
+  "symbol": "VMC",
+  "name": "Vulcan Materials Company",
+  "sector": "Materials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 36.38
+ },
+ {
   "symbol": "GEHC",
   "name": "GE HealthCare",
   "sector": "Health Care",
@@ -3802,16 +3812,6 @@
    "NDX"
   ],
   "mcap_b": 35.75
- },
- {
-  "symbol": "VMC",
-  "name": "Vulcan Materials Company",
-  "sector": "Materials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 35.74
  },
  {
   "symbol": "ODFL",
@@ -3855,6 +3855,16 @@
    "SP500"
   ],
   "mcap_b": 35.06
+ },
+ {
+  "symbol": "UAL",
+  "name": "United Airlines Holdings",
+  "sector": "Industrials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 34.86
  },
  {
   "symbol": "HSY",
@@ -3908,16 +3918,6 @@
   "mcap_b": 34.16
  },
  {
-  "symbol": "UAL",
-  "name": "United Airlines Holdings",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 34.12
- },
- {
   "symbol": "RMD",
   "name": "ResMed",
   "sector": "Health Care",
@@ -3955,7 +3955,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 33.25
+  "mcap_b": 33.23
  },
  {
   "symbol": "9618.HK",
@@ -3969,6 +3969,16 @@
    "HKMB"
   ],
   "mcap_b": 33.14
+ },
+ {
+  "symbol": "EXR",
+  "name": "Extra Space Storage",
+  "sector": "Real Estate",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 32.92
  },
  {
   "symbol": "2714.HK",
@@ -3990,16 +4000,6 @@
    "SP500"
   ],
   "mcap_b": 32.73
- },
- {
-  "symbol": "EXR",
-  "name": "Extra Space Storage",
-  "sector": "Real Estate",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 32.62
  },
  {
   "symbol": "PCG",
@@ -4144,7 +4144,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 30.51
+  "mcap_b": 30.32
  },
  {
   "symbol": "VRSN",
@@ -4208,16 +4208,6 @@
   "mcap_b": 29.98
  },
  {
-  "symbol": "XLI",
-  "name": "標普工業行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 29.97
- },
- {
   "symbol": "0992.HK",
   "name": "聯想集團 (Lenovo)",
   "sector": "港股工商科技",
@@ -4242,6 +4232,26 @@
    "HKMB"
   ],
   "mcap_b": 29.84
+ },
+ {
+  "symbol": "XLI",
+  "name": "標普工業行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 29.82
+ },
+ {
+  "symbol": "CPAY",
+  "name": "Corpay",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 29.8
  },
  {
   "symbol": "DGX",
@@ -4274,16 +4284,6 @@
    "HKMB"
   ],
   "mcap_b": 29.7
- },
- {
-  "symbol": "CPAY",
-  "name": "Corpay",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 29.69
  },
  {
   "symbol": "CPRT",
@@ -4536,16 +4536,6 @@
   "mcap_b": 27.21
  },
  {
-  "symbol": "TWLO",
-  "name": "Twilio",
-  "sector": "Information Technology",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 27.1
- },
- {
   "symbol": "OTIS",
   "name": "Otis Worldwide",
   "sector": "Industrials",
@@ -4577,6 +4567,16 @@
   "mcap_b": 26.98
  },
  {
+  "symbol": "TWLO",
+  "name": "Twilio",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 26.97
+ },
+ {
   "symbol": "FISV",
   "name": "Fiserv",
   "sector": "Financials",
@@ -4596,7 +4596,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 26.83
+  "mcap_b": 26.84
  },
  {
   "symbol": "CNP",
@@ -4701,6 +4701,16 @@
   "mcap_b": 26.01
  },
  {
+  "symbol": "EXPD",
+  "name": "Expeditors International",
+  "sector": "Industrials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 26.0
+ },
+ {
   "symbol": "DOV",
   "name": "Dover Corporation",
   "sector": "Industrials",
@@ -4719,16 +4729,6 @@
    "NDX"
   ],
   "mcap_b": 25.94
- },
- {
-  "symbol": "EXPD",
-  "name": "Expeditors International",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 25.9
  },
  {
   "symbol": "ULTA",
@@ -4792,6 +4792,18 @@
   "mcap_b": 25.01
  },
  {
+  "symbol": "0066.HK",
+  "name": "港鐵公司 (MTR Corporation Ltd)",
+  "sector": "港股工商科技",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 24.88
+ },
+ {
   "symbol": "0002.HK",
   "name": "中電控股 (CLP Holdings Limited)",
   "sector": "港股公用",
@@ -4802,18 +4814,6 @@
    "HKMB"
   ],
   "mcap_b": 24.86
- },
- {
-  "symbol": "0066.HK",
-  "name": "港鐵公司 (MTR Corporation Ltd)",
-  "sector": "港股工商科技",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 24.79
  },
  {
   "symbol": "EIX",
@@ -4896,7 +4896,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 23.98
+  "mcap_b": 24.07
  },
  {
   "symbol": "9992.HK",
@@ -5004,6 +5004,16 @@
   "mcap_b": 23.07
  },
  {
+  "symbol": "XLY",
+  "name": "標普非必需消費 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 23.07
+ },
+ {
   "symbol": "6809.HK",
   "name": "Montage Technology Co., Ltd. Class H",
   "sector": "科技",
@@ -5015,14 +5025,14 @@
   "mcap_b": 22.96
  },
  {
-  "symbol": "XLY",
-  "name": "標普非必需消費 ETF",
-  "sector": "美股行業ETF",
+  "symbol": "NRG",
+  "name": "NRG Energy",
+  "sector": "Utilities",
   "mkt": "US",
   "indices": [
-   "ETF"
+   "SP500"
   ],
-  "mcap_b": 22.93
+  "mcap_b": 22.85
  },
  {
   "symbol": "Q",
@@ -5034,6 +5044,28 @@
    "SOX"
   ],
   "mcap_b": 22.84
+ },
+ {
+  "symbol": "XLU",
+  "name": "標普公用事業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 22.82
+ },
+ {
+  "symbol": "1113.HK",
+  "name": "長實集團 (CK Asset Holdings)",
+  "sector": "港股地產",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 22.81
  },
  {
   "symbol": "STZ",
@@ -5057,16 +5089,6 @@
   "mcap_b": 22.67
  },
  {
-  "symbol": "NRG",
-  "name": "NRG Energy",
-  "sector": "Utilities",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 22.64
- },
- {
   "symbol": "1171.HK",
   "name": "Yankuang Energy Group Company Limited Class H",
   "sector": "能源",
@@ -5078,28 +5100,6 @@
   "mcap_b": 22.59
  },
  {
-  "symbol": "XLU",
-  "name": "標普公用事業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 22.57
- },
- {
-  "symbol": "1113.HK",
-  "name": "長實集團 (CK Asset Holdings)",
-  "sector": "港股地產",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 22.54
- },
- {
   "symbol": "RL",
   "name": "Ralph Lauren Corporation",
   "sector": "Consumer Discretionary",
@@ -5108,17 +5108,6 @@
    "SP500"
   ],
   "mcap_b": 22.41
- },
- {
-  "symbol": "3986.HK",
-  "name": "GigaDevice Semiconductor Inc. Class H",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 22.39
  },
  {
   "symbol": "VTRS",
@@ -5248,6 +5237,17 @@
   "mcap_b": 21.81
  },
  {
+  "symbol": "3986.HK",
+  "name": "GigaDevice Semiconductor Inc. Class H",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 21.8
+ },
+ {
   "symbol": "3606.HK",
   "name": "Fuyao Glass Industry Group Co., Ltd. Class H",
   "sector": "非必需消費",
@@ -5364,6 +5364,16 @@
   "mcap_b": 20.81
  },
  {
+  "symbol": "PFG",
+  "name": "Principal Financial Group",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 20.8
+ },
+ {
   "symbol": "WSM",
   "name": "Williams-Sonoma, Inc.",
   "sector": "Consumer Discretionary",
@@ -5384,14 +5394,14 @@
   "mcap_b": 20.71
  },
  {
-  "symbol": "PFG",
-  "name": "Principal Financial Group",
+  "symbol": "RF",
+  "name": "Regions Financial Corporation",
   "sector": "Financials",
   "mkt": "US",
   "indices": [
    "SP500"
   ],
-  "mcap_b": 20.7
+  "mcap_b": 20.66
  },
  {
   "symbol": "1776.HK",
@@ -5403,16 +5413,6 @@
    "HKMB"
   ],
   "mcap_b": 20.63
- },
- {
-  "symbol": "RF",
-  "name": "Regions Financial Corporation",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 20.52
  },
  {
   "symbol": "PKG",
@@ -5548,6 +5548,17 @@
   "mcap_b": 19.65
  },
  {
+  "symbol": "0625.HK",
+  "name": "SHEIN Global Holdings Limited Class B",
+  "sector": "綜合",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 19.48
+ },
+ {
   "symbol": "0762.HK",
   "name": "中國聯通 (China Unicom)",
   "sector": "港股工商科技",
@@ -5558,17 +5569,6 @@
    "HKMB"
   ],
   "mcap_b": 19.39
- },
- {
-  "symbol": "0625.HK",
-  "name": "SHEIN Global Holdings Limited Class B",
-  "sector": "綜合",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 19.33
  },
  {
   "symbol": "BBY",
@@ -5622,6 +5622,16 @@
   "mcap_b": 19.12
  },
  {
+  "symbol": "KEY",
+  "name": "KeyCorp",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 19.06
+ },
+ {
   "symbol": "1801.HK",
   "name": "Innovent Biologics, Inc.",
   "sector": "醫療保健",
@@ -5671,16 +5681,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 18.9
- },
- {
-  "symbol": "KEY",
-  "name": "KeyCorp",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
   ],
   "mcap_b": 18.9
  },
@@ -5757,6 +5757,16 @@
   "mcap_b": 18.34
  },
  {
+  "symbol": "ROL",
+  "name": "Rollins, Inc.",
+  "sector": "Industrials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 18.31
+ },
+ {
   "symbol": "6613.HK",
   "name": "Lens Technology Co. Ltd. Class H",
   "sector": "非必需消費",
@@ -5775,7 +5785,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 18.25
+  "mcap_b": 18.26
  },
  {
   "symbol": "1972.HK",
@@ -5785,16 +5795,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 18.13
- },
- {
-  "symbol": "ROL",
-  "name": "Rollins, Inc.",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
   ],
   "mcap_b": 18.13
  },
@@ -5884,18 +5884,6 @@
   "mcap_b": 17.62
  },
  {
-  "symbol": "0027.HK",
-  "name": "銀河娛樂 (Galaxy Entertainment Group Ltd.)",
-  "sector": "港股工商科技",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 17.61
- },
- {
   "symbol": "6951.HK",
   "name": "Chaozhou Three-Circle (Group) Co., Ltd. Class H",
   "sector": "科技",
@@ -5916,6 +5904,18 @@
    "HKMB"
   ],
   "mcap_b": 17.44
+ },
+ {
+  "symbol": "0027.HK",
+  "name": "銀河娛樂 (Galaxy Entertainment Group Ltd.)",
+  "sector": "港股工商科技",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 17.36
  },
  {
   "symbol": "0003.HK",
@@ -6011,6 +6011,16 @@
   "mcap_b": 16.8
  },
  {
+  "symbol": "BALL",
+  "name": "Ball Corporation",
+  "sector": "Materials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 16.65
+ },
+ {
   "symbol": "GKOS",
   "name": "Glaukos Corp",
   "sector": "醫療保健",
@@ -6031,16 +6041,6 @@
   "mcap_b": 16.51
  },
  {
-  "symbol": "BALL",
-  "name": "Ball Corporation",
-  "sector": "Materials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 16.48
- },
- {
   "symbol": "HST",
   "name": "Host Hotels &amp; Resorts",
   "sector": "Real Estate",
@@ -6051,6 +6051,16 @@
   "mcap_b": 16.47
  },
  {
+  "symbol": "2800.HK",
+  "name": "盈富基金 (Tracker Fund)",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 16.45
+ },
+ {
   "symbol": "GPC",
   "name": "Genuine Parts Company",
   "sector": "Consumer Discretionary",
@@ -6059,16 +6069,6 @@
    "SP500"
   ],
   "mcap_b": 16.33
- },
- {
-  "symbol": "2800.HK",
-  "name": "盈富基金 (Tracker Fund)",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 16.26
  },
  {
   "symbol": "0019.HK",
@@ -6123,17 +6123,6 @@
   "mcap_b": 16.11
  },
  {
-  "symbol": "0902.HK",
-  "name": "Huaneng Power International, Inc. Class H",
-  "sector": "公用事業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 16.07
- },
- {
   "symbol": "CF",
   "name": "CF Industries",
   "sector": "Materials",
@@ -6166,6 +6155,17 @@
   "mcap_b": 15.99
  },
  {
+  "symbol": "0902.HK",
+  "name": "Huaneng Power International, Inc. Class H",
+  "sector": "公用事業",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 15.98
+ },
+ {
   "symbol": "BEN",
   "name": "Franklin Resources",
   "sector": "Financials",
@@ -6174,6 +6174,18 @@
    "SP500"
   ],
   "mcap_b": 15.97
+ },
+ {
+  "symbol": "2057.HK",
+  "name": "ZTO Express",
+  "sector": "港股工商科技",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 15.95
  },
  {
   "symbol": "9973.HK",
@@ -6197,26 +6209,14 @@
   "mcap_b": 15.69
  },
  {
-  "symbol": "2057.HK",
-  "name": "ZTO Express",
-  "sector": "港股工商科技",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 15.63
- },
- {
-  "symbol": "XLP",
-  "name": "標普必需消費 ETF",
-  "sector": "美股行業ETF",
+  "symbol": "IP",
+  "name": "International Paper",
+  "sector": "Materials",
   "mkt": "US",
   "indices": [
-   "ETF"
+   "SP500"
   ],
-  "mcap_b": 15.61
+  "mcap_b": 15.65
  },
  {
   "symbol": "1308.HK",
@@ -6230,16 +6230,6 @@
   "mcap_b": 15.43
  },
  {
-  "symbol": "IP",
-  "name": "International Paper",
-  "sector": "Materials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 15.32
- },
- {
   "symbol": "0688.HK",
   "name": "中國海外發展 (China Overseas Land & Investment Limited)",
   "sector": "港股地產",
@@ -6248,6 +6238,16 @@
    "HSI",
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 15.31
+ },
+ {
+  "symbol": "XLP",
+  "name": "標普必需消費 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
   ],
   "mcap_b": 15.31
  },
@@ -6304,17 +6304,6 @@
    "HKMB"
   ],
   "mcap_b": 15.09
- },
- {
-  "symbol": "6806.HK",
-  "name": "Shenwan Hongyuan Group Co., Ltd. Class H",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 15.08
  },
  {
   "symbol": "SOLV",
@@ -6379,6 +6368,17 @@
   "mcap_b": 14.99
  },
  {
+  "symbol": "6806.HK",
+  "name": "Shenwan Hongyuan Group Co., Ltd. Class H",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 14.98
+ },
+ {
   "symbol": "NWSA",
   "name": "News Corp (Class A)",
   "sector": "Communication Services",
@@ -6398,6 +6398,16 @@
    "HKMB"
   ],
   "mcap_b": 14.93
+ },
+ {
+  "symbol": "AIZ",
+  "name": "Assurant",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 14.91
  },
  {
   "symbol": "0501.HK",
@@ -6429,7 +6439,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 14.87
+  "mcap_b": 14.83
  },
  {
   "symbol": "1929.HK",
@@ -6442,16 +6452,6 @@
    "HKMB"
   ],
   "mcap_b": 14.82
- },
- {
-  "symbol": "AIZ",
-  "name": "Assurant",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 14.79
  },
  {
   "symbol": "EG",
@@ -6503,7 +6503,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 14.44
+  "mcap_b": 14.46
  },
  {
   "symbol": "MAA",
@@ -6516,6 +6516,16 @@
   "mcap_b": 14.08
  },
  {
+  "symbol": "APA",
+  "name": "APA Corporation",
+  "sector": "Energy",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 13.96
+ },
+ {
   "symbol": "TXT",
   "name": "Textron",
   "sector": "Industrials",
@@ -6524,16 +6534,6 @@
    "SP500"
   ],
   "mcap_b": 13.96
- },
- {
-  "symbol": "APA",
-  "name": "APA Corporation",
-  "sector": "Energy",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 13.89
  },
  {
   "symbol": "WY",
@@ -6587,6 +6587,17 @@
   "mcap_b": 13.66
  },
  {
+  "symbol": "0914.HK",
+  "name": "Anhui Conch Cement Company Limited Class H",
+  "sector": "原物料",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 13.54
+ },
+ {
   "symbol": "6990.HK",
   "name": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd. Class H",
   "sector": "醫療保健",
@@ -6614,17 +6625,6 @@
   "mkt": "HK",
   "indices": [
    "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 13.39
- },
- {
-  "symbol": "0914.HK",
-  "name": "Anhui Conch Cement Company Limited Class H",
-  "sector": "原物料",
-  "mkt": "HK",
-  "indices": [
    "HSCI",
    "HKMB"
   ],
@@ -6723,7 +6723,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 13.1
+  "mcap_b": 12.96
  },
  {
   "symbol": "0083.HK",
@@ -6780,6 +6780,18 @@
   "mcap_b": 12.83
  },
  {
+  "symbol": "1997.HK",
+  "name": "九龍倉置業 (Wharf Real Estate Investment Company Limited)",
+  "sector": "港股地產",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 12.81
+ },
+ {
   "symbol": "MKC",
   "name": "McCormick &amp; Company",
   "sector": "Consumer Staples",
@@ -6800,14 +6812,17 @@
   "mcap_b": 12.78
  },
  {
-  "symbol": "GDDY",
-  "name": "GoDaddy",
-  "sector": "Information Technology",
-  "mkt": "US",
+  "symbol": "2015.HK",
+  "name": "理想汽車-W (Li Auto)",
+  "sector": "港股工商科技",
+  "mkt": "HK",
   "indices": [
-   "SP500"
+   "HSI",
+   "HSTECH",
+   "HSCI",
+   "HKMB"
   ],
-  "mcap_b": 12.73
+  "mcap_b": 12.77
  },
  {
   "symbol": "BF-B",
@@ -6828,18 +6843,6 @@
    "SP500"
   ],
   "mcap_b": 12.68
- },
- {
-  "symbol": "1997.HK",
-  "name": "九龍倉置業 (Wharf Real Estate Investment Company Limited)",
-  "sector": "港股地產",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 12.62
  },
  {
   "symbol": "CSGP",
@@ -6863,19 +6866,6 @@
    "HKMB"
   ],
   "mcap_b": 12.6
- },
- {
-  "symbol": "2015.HK",
-  "name": "理想汽車-W (Li Auto)",
-  "sector": "港股工商科技",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSTECH",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 12.58
  },
  {
   "symbol": "0916.HK",
@@ -6906,7 +6896,7 @@
   "indices": [
    "SP500"
   ],
-  "mcap_b": 12.51
+  "mcap_b": 12.5
  },
  {
   "symbol": "3296.HK",
@@ -6918,6 +6908,16 @@
    "HKMB"
   ],
   "mcap_b": 12.48
+ },
+ {
+  "symbol": "GDDY",
+  "name": "GoDaddy",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 12.47
  },
  {
   "symbol": "2727.HK",
@@ -6955,17 +6955,6 @@
   "symbol": "3759.HK",
   "name": "Pharmaron Beijing Co., Ltd. Class H",
   "sector": "醫療保健",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 12.28
- },
- {
-  "symbol": "9980.HK",
-  "name": "Eastroc Beverage (Group) Co. Ltd. Class H",
-  "sector": "必需消費",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -7049,6 +7038,17 @@
   "mcap_b": 12.03
  },
  {
+  "symbol": "9980.HK",
+  "name": "Eastroc Beverage (Group) Co. Ltd. Class H",
+  "sector": "必需消費",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 11.99
+ },
+ {
   "symbol": "PNW",
   "name": "Pinnacle West Capital",
   "sector": "Utilities",
@@ -7080,6 +7080,17 @@
   "mcap_b": 11.68
  },
  {
+  "symbol": "3618.HK",
+  "name": "Chongqing Rural Commercial Bank Co. Ltd. Class H",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 11.63
+ },
+ {
   "symbol": "1209.HK",
   "name": "華潤萬象生活 (China Resources Mixc Lifestyle)",
   "sector": "港股地產",
@@ -7101,17 +7112,6 @@
    "HKMB"
   ],
   "mcap_b": 11.5
- },
- {
-  "symbol": "3618.HK",
-  "name": "Chongqing Rural Commercial Bank Co. Ltd. Class H",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 11.45
  },
  {
   "symbol": "0293.HK",
@@ -7190,17 +7190,6 @@
   "mcap_b": 11.14
  },
  {
-  "symbol": "1548.HK",
-  "name": "Genscript Biotech Corporation",
-  "sector": "醫療保健",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 11.13
- },
- {
   "symbol": "COO",
   "name": "Cooper Companies (The)",
   "sector": "Health Care",
@@ -7254,6 +7243,17 @@
   "mcap_b": 10.8
  },
  {
+  "symbol": "1548.HK",
+  "name": "Genscript Biotech Corporation",
+  "sector": "醫療保健",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 10.79
+ },
+ {
   "symbol": "2268.HK",
   "name": "WuXi XDC Cayman, Inc.",
   "sector": "工業",
@@ -7273,16 +7273,6 @@
    "HSI",
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 10.79
- },
- {
-  "symbol": "FDS",
-  "name": "FactSet",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
   ],
   "mcap_b": 10.79
  },
@@ -7315,6 +7305,16 @@
    "SP500"
   ],
   "mcap_b": 10.7
+ },
+ {
+  "symbol": "FDS",
+  "name": "FactSet",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 10.69
  },
  {
   "symbol": "HNGE",
@@ -7413,16 +7413,6 @@
   "mcap_b": 10.46
  },
  {
-  "symbol": "RIG",
-  "name": "Transocean Ltd.",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 10.42
- },
- {
   "symbol": "1876.HK",
   "name": "百威亞太 (Budweiser Brewing Company APAC)",
   "sector": "港股工商科技",
@@ -7432,7 +7422,17 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 10.4
+  "mcap_b": 10.42
+ },
+ {
+  "symbol": "RIG",
+  "name": "Transocean Ltd.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 10.42
  },
  {
   "symbol": "ALGN",
@@ -7614,6 +7614,16 @@
   "mcap_b": 9.8
  },
  {
+  "symbol": "LTH",
+  "name": "Life Time Group Holdings, Inc.",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 9.8
+ },
+ {
   "symbol": "0004.HK",
   "name": "Wharf (Holdings) Ltd.",
   "sector": "金融",
@@ -7680,16 +7690,6 @@
   "mcap_b": 9.68
  },
  {
-  "symbol": "LTH",
-  "name": "Life Time Group Holdings, Inc.",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 9.68
- },
- {
   "symbol": "ZETA",
   "name": "Zeta Global Holdings Corp. Class A",
   "sector": "科技",
@@ -7721,6 +7721,16 @@
   "mcap_b": 9.58
  },
  {
+  "symbol": "HSIC",
+  "name": "Henry Schein",
+  "sector": "Health Care",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 9.5
+ },
+ {
   "symbol": "FRT",
   "name": "Federal Realty Investment Trust",
   "sector": "Real Estate",
@@ -7729,16 +7739,6 @@
    "SP500"
   ],
   "mcap_b": 9.48
- },
- {
-  "symbol": "HSIC",
-  "name": "Henry Schein",
-  "sector": "Health Care",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 9.47
  },
  {
   "symbol": "9868.HK",
@@ -7858,6 +7858,16 @@
   "mcap_b": 8.75
  },
  {
+  "symbol": "XLRE",
+  "name": "標普房地產 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 8.6
+ },
+ {
   "symbol": "NAVN",
   "name": "Navan, Inc. Class A",
   "sector": "科技",
@@ -7866,16 +7876,6 @@
    "RUT"
   ],
   "mcap_b": 8.55
- },
- {
-  "symbol": "XLRE",
-  "name": "標普房地產 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 8.54
  },
  {
   "symbol": "TWST",
@@ -7985,17 +7985,6 @@
   "mcap_b": 8.32
  },
  {
-  "symbol": "6178.HK",
-  "name": "Everbright Securities Company Limited Class H",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 8.31
- },
- {
   "symbol": "1772.HK",
   "name": "Ganfeng Lithium Group Co., Ltd. Class H",
   "sector": "原物料",
@@ -8056,6 +8045,17 @@
    "HKMB"
   ],
   "mcap_b": 8.21
+ },
+ {
+  "symbol": "6178.HK",
+  "name": "Everbright Securities Company Limited Class H",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 8.19
  },
  {
   "symbol": "PACS",
@@ -8153,6 +8153,16 @@
   "mcap_b": 7.86
  },
  {
+  "symbol": "ANF",
+  "name": "Abercrombie & Fitch Co. Class A",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 7.86
+ },
+ {
   "symbol": "1157.HK",
   "name": "Zoomlion Heavy Industry Science & Technology Co. Ltd. Class H",
   "sector": "工業",
@@ -8175,6 +8185,17 @@
   "mcap_b": 7.81
  },
  {
+  "symbol": "0966.HK",
+  "name": "China Taiping Insurance Holdings Co., Ltd.",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 7.76
+ },
+ {
   "symbol": "9696.HK",
   "name": "Tianqi Lithium Corp. Class H",
   "sector": "原物料",
@@ -8193,7 +8214,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 7.73
+  "mcap_b": 7.74
  },
  {
   "symbol": "6862.HK",
@@ -8206,17 +8227,6 @@
    "HKMB"
   ],
   "mcap_b": 7.64
- },
- {
-  "symbol": "0966.HK",
-  "name": "China Taiping Insurance Holdings Co., Ltd.",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 7.62
  },
  {
   "symbol": "6821.HK",
@@ -8241,14 +8251,14 @@
   "mcap_b": 7.59
  },
  {
-  "symbol": "ANF",
-  "name": "Abercrombie & Fitch Co. Class A",
-  "sector": "非必需消費",
+  "symbol": "ZWS",
+  "name": "Zurn Elkay Water Solutions Corporation",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
   ],
-  "mcap_b": 7.57
+  "mcap_b": 7.58
  },
  {
   "symbol": "FCFS",
@@ -8333,16 +8343,6 @@
   "mcap_b": 7.48
  },
  {
-  "symbol": "ZWS",
-  "name": "Zurn Elkay Water Solutions Corporation",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 7.48
- },
- {
   "symbol": "KOD",
   "name": "Kodiak Sciences, Inc.",
   "sector": "醫療保健",
@@ -8351,6 +8351,16 @@
    "RUT"
   ],
   "mcap_b": 7.47
+ },
+ {
+  "symbol": "CVLT",
+  "name": "Commvault Systems, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 7.45
  },
  {
   "symbol": "6655.HK",
@@ -8384,16 +8394,6 @@
    "RUT"
   ],
   "mcap_b": 7.38
- },
- {
-  "symbol": "CVLT",
-  "name": "Commvault Systems, Inc.",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 7.36
  },
  {
   "symbol": "2208.HK",
@@ -8579,6 +8579,16 @@
   "mcap_b": 7.12
  },
  {
+  "symbol": "3033.HK",
+  "name": "南方恒生科技 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 7.11
+ },
+ {
   "symbol": "ESE",
   "name": "ESCO Technologies Inc.",
   "sector": "科技",
@@ -8597,7 +8607,17 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 7.05
+  "mcap_b": 7.06
+ },
+ {
+  "symbol": "CYTK",
+  "name": "Cytokinetics, Incorporated",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 7.04
  },
  {
   "symbol": "HUT",
@@ -8643,16 +8663,6 @@
   "mcap_b": 6.99
  },
  {
-  "symbol": "CYTK",
-  "name": "Cytokinetics, Incorporated",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 6.99
- },
- {
   "symbol": "SM",
   "name": "SM Energy Company",
   "sector": "能源",
@@ -8671,6 +8681,17 @@
    "RUT"
   ],
   "mcap_b": 6.98
+ },
+ {
+  "symbol": "0598.HK",
+  "name": "Sinotrans Ltd. Class H",
+  "sector": "工業",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 6.96
  },
  {
   "symbol": "XMTR",
@@ -8713,16 +8734,6 @@
   "mcap_b": 6.86
  },
  {
-  "symbol": "3033.HK",
-  "name": "南方恒生科技 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 6.85
- },
- {
   "symbol": "IDCC",
   "name": "InterDigital, Inc.",
   "sector": "科技",
@@ -8731,17 +8742,6 @@
    "RUT"
   ],
   "mcap_b": 6.83
- },
- {
-  "symbol": "0598.HK",
-  "name": "Sinotrans Ltd. Class H",
-  "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 6.82
  },
  {
   "symbol": "CGON",
@@ -8764,8 +8764,8 @@
   "mcap_b": 6.72
  },
  {
-  "symbol": "NE",
-  "name": "Noble Corporation PLC Class A",
+  "symbol": "TEX",
+  "name": "Terex Corporation",
   "sector": "工業",
   "mkt": "US",
   "indices": [
@@ -8774,9 +8774,9 @@
   "mcap_b": 6.71
  },
  {
-  "symbol": "TEX",
-  "name": "Terex Corporation",
-  "sector": "工業",
+  "symbol": "VLY",
+  "name": "Valley National Bancorp",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -8792,6 +8792,16 @@
    "RUT"
   ],
   "mcap_b": 6.69
+ },
+ {
+  "symbol": "RIOT",
+  "name": "Riot Platforms, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 6.68
  },
  {
   "symbol": "VCTR",
@@ -8814,14 +8824,14 @@
   "mcap_b": 6.64
  },
  {
-  "symbol": "VLY",
-  "name": "Valley National Bancorp",
-  "sector": "金融",
+  "symbol": "NE",
+  "name": "Noble Corporation PLC Class A",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
   ],
-  "mcap_b": 6.64
+  "mcap_b": 6.62
  },
  {
   "symbol": "CMC",
@@ -8880,16 +8890,6 @@
   "symbol": "MANE",
   "name": "Veradermics, Incorporated",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 6.47
- },
- {
-  "symbol": "RIOT",
-  "name": "Riot Platforms, Inc.",
-  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -9000,6 +9000,16 @@
   "mcap_b": 6.16
  },
  {
+  "symbol": "DNTH",
+  "name": "Dianthus Therapeutics, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 6.15
+ },
+ {
   "symbol": "2272.HK",
   "name": "Keytop Parking Inc. Class H",
   "sector": "科技",
@@ -9011,6 +9021,16 @@
   "mcap_b": 6.14
  },
  {
+  "symbol": "HAE",
+  "name": "Haemonetics Corporation",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 6.1
+ },
+ {
   "symbol": "3223.HK",
   "name": "Ingenic Semiconductor Co., Ltd Class H",
   "sector": "科技",
@@ -9018,16 +9038,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 6.08
- },
- {
-  "symbol": "HAE",
-  "name": "Haemonetics Corporation",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
   ],
   "mcap_b": 6.08
  },
@@ -9051,16 +9061,6 @@
    "RUT"
   ],
   "mcap_b": 6.03
- },
- {
-  "symbol": "DNTH",
-  "name": "Dianthus Therapeutics, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 6.02
  },
  {
   "symbol": "SIGI",
@@ -9104,17 +9104,6 @@
   "mcap_b": 5.98
  },
  {
-  "symbol": "6969.HK",
-  "name": "Smoore International Holdings Limited",
-  "sector": "必需消費",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 5.97
- },
- {
   "symbol": "SWX",
   "name": "Southwest Gas Holdings, Inc.",
   "sector": "公用事業",
@@ -9133,6 +9122,17 @@
    "RUT"
   ],
   "mcap_b": 5.94
+ },
+ {
+  "symbol": "6969.HK",
+  "name": "Smoore International Holdings Limited",
+  "sector": "必需消費",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 5.93
  },
  {
   "symbol": "SGHC",
@@ -9247,6 +9247,19 @@
   "mcap_b": 5.78
  },
  {
+  "symbol": "0241.HK",
+  "name": "阿里健康 (Alibaba Health)",
+  "sector": "港股工商科技",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSTECH",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 5.77
+ },
+ {
   "symbol": "MMED",
   "name": "MiniMed Group, Inc.",
   "sector": "醫療保健",
@@ -9257,15 +9270,12 @@
   "mcap_b": 5.76
  },
  {
-  "symbol": "0241.HK",
-  "name": "阿里健康 (Alibaba Health)",
-  "sector": "港股工商科技",
-  "mkt": "HK",
+  "symbol": "CON",
+  "name": "Concentra Group Holdings Parent, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
   "indices": [
-   "HSI",
-   "HSTECH",
-   "HSCI",
-   "HKMB"
+   "RUT"
   ],
   "mcap_b": 5.75
  },
@@ -9321,6 +9331,16 @@
   "mcap_b": 5.7
  },
  {
+  "symbol": "ESNT",
+  "name": "Essent Group Ltd.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 5.68
+ },
+ {
   "symbol": "LFST",
   "name": "Lifestance Health Group, Inc.",
   "sector": "醫療保健",
@@ -9329,26 +9349,6 @@
    "RUT"
   ],
   "mcap_b": 5.67
- },
- {
-  "symbol": "CON",
-  "name": "Concentra Group Holdings Parent, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 5.66
- },
- {
-  "symbol": "ESNT",
-  "name": "Essent Group Ltd.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 5.66
  },
  {
   "symbol": "ACT",
@@ -9382,6 +9382,16 @@
   "mcap_b": 5.62
  },
  {
+  "symbol": "NPO",
+  "name": "Enpro Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 5.6
+ },
+ {
   "symbol": "PECO",
   "name": "Phillips Edison & Company, Inc.",
   "sector": "金融",
@@ -9410,16 +9420,6 @@
    "RUT"
   ],
   "mcap_b": 5.57
- },
- {
-  "symbol": "NPO",
-  "name": "Enpro Inc.",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 5.55
  },
  {
   "symbol": "SRRK",
@@ -9453,17 +9453,6 @@
   "mcap_b": 5.43
  },
  {
-  "symbol": "2018.HK",
-  "name": "AAC Technologies Holdings Inc.",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 5.42
- },
- {
   "symbol": "2799.HK",
   "name": "China CITIC Financial Asset Management Co., Ltd. Class H",
   "sector": "金融",
@@ -9484,7 +9473,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 5.41
+  "mcap_b": 5.38
  },
  {
   "symbol": "IBP",
@@ -9620,6 +9609,16 @@
   "mcap_b": 5.29
  },
  {
+  "symbol": "RUSHA",
+  "name": "Rush Enterprises, Inc. Class A",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 5.28
+ },
+ {
   "symbol": "RUSHB",
   "name": "Rush Enterprises, Inc. Class B",
   "sector": "非必需消費",
@@ -9633,6 +9632,17 @@
   "symbol": "0392.HK",
   "name": "Beijing Enterprises Holdings Limited",
   "sector": "公用事業",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 5.27
+ },
+ {
+  "symbol": "2018.HK",
+  "name": "AAC Technologies Holdings Inc.",
+  "sector": "科技",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -9738,6 +9748,16 @@
   "mcap_b": 5.19
  },
  {
+  "symbol": "XENE",
+  "name": "Xenon Pharmaceuticals Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 5.19
+ },
+ {
   "symbol": "GBCI",
   "name": "Glacier Bancorp, Inc.",
   "sector": "金融",
@@ -9758,16 +9778,6 @@
   "mcap_b": 5.15
  },
  {
-  "symbol": "RUSHA",
-  "name": "Rush Enterprises, Inc. Class A",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 5.15
- },
- {
   "symbol": "0023.HK",
   "name": "Bank of East Asia Ltd.",
   "sector": "金融",
@@ -9775,6 +9785,17 @@
   "indices": [
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 5.14
+ },
+ {
+  "symbol": "6800.HK",
+  "name": "Rayson HI-TECH(SZ) Co., Ltd. Class H",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HKMB",
+   "HSCI"
   ],
   "mcap_b": 5.14
  },
@@ -9862,6 +9883,16 @@
   "mcap_b": 5.1
  },
  {
+  "symbol": "HRI",
+  "name": "Herc Holdings, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 5.07
+ },
+ {
   "symbol": "HOMB",
   "name": "Home BancShares, Inc.",
   "sector": "金融",
@@ -9872,14 +9903,14 @@
   "mcap_b": 5.06
  },
  {
-  "symbol": "XENE",
-  "name": "Xenon Pharmaceuticals Inc.",
-  "sector": "醫療保健",
+  "symbol": "GPGI",
+  "name": "GPGI, Inc. Class A",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
   ],
-  "mcap_b": 5.05
+  "mcap_b": 5.03
  },
  {
   "symbol": "6963.HK",
@@ -9922,16 +9953,6 @@
    "HKMB"
   ],
   "mcap_b": 5.01
- },
- {
-  "symbol": "GPGI",
-  "name": "GPGI, Inc. Class A",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 5.0
  },
  {
   "symbol": "MIR",
@@ -10056,16 +10077,6 @@
   "mcap_b": 4.91
  },
  {
-  "symbol": "HRI",
-  "name": "Herc Holdings, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.9
- },
- {
   "symbol": "1258.HK",
   "name": "China Nonferrous Mining Corp. Ltd.",
   "sector": "原物料",
@@ -10086,6 +10097,16 @@
    "HKMB"
   ],
   "mcap_b": 4.89
+ },
+ {
+  "symbol": "SSRM",
+  "name": "SSR Mining Inc",
+  "sector": "原物料",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 4.86
  },
  {
   "symbol": "0008.HK",
@@ -10161,6 +10182,16 @@
   "mcap_b": 4.8
  },
  {
+  "symbol": "KRG",
+  "name": "Kite Realty Group Trust",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 4.79
+ },
+ {
   "symbol": "0921.HK",
   "name": "Hisense Home Appliances Group Co. Ltd. Class H",
   "sector": "非必需消費",
@@ -10175,16 +10206,6 @@
   "symbol": "HASI",
   "name": "HA Sustainable Infrastructure Capital, Inc.",
   "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.78
- },
- {
-  "symbol": "SSRM",
-  "name": "SSR Mining Inc",
-  "sector": "原物料",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -10235,16 +10256,6 @@
   "mcap_b": 4.76
  },
  {
-  "symbol": "KRG",
-  "name": "Kite Realty Group Trust",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.76
- },
- {
   "symbol": "GOLF",
   "name": "Acushnet Holdings Corp.",
   "sector": "非必需消費",
@@ -10282,6 +10293,16 @@
   "indices": [
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 4.71
+ },
+ {
+  "symbol": "CNO",
+  "name": "CNO Financial Group, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 4.71
  },
@@ -10327,6 +10348,16 @@
   "mcap_b": 4.69
  },
  {
+  "symbol": "SR",
+  "name": "Spire Inc.",
+  "sector": "公用事業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 4.69
+ },
+ {
   "symbol": "0220.HK",
   "name": "Uni-President China Holdings Ltd.",
   "sector": "必需消費",
@@ -10349,9 +10380,9 @@
   "mcap_b": 4.68
  },
  {
-  "symbol": "RDN",
-  "name": "Radian Group Inc.",
-  "sector": "金融",
+  "symbol": "GHC",
+  "name": "Graham Holdings Co. Class B",
+  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -10359,9 +10390,9 @@
   "mcap_b": 4.68
  },
  {
-  "symbol": "SR",
-  "name": "Spire Inc.",
-  "sector": "公用事業",
+  "symbol": "RDN",
+  "name": "Radian Group Inc.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -10420,39 +10451,9 @@
   "mcap_b": 4.65
  },
  {
-  "symbol": "CNO",
-  "name": "CNO Financial Group, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.65
- },
- {
   "symbol": "COGT",
   "name": "Cogent Biosciences, Inc.",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.64
- },
- {
-  "symbol": "GHC",
-  "name": "Graham Holdings Co. Class B",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.64
- },
- {
-  "symbol": "LAUR",
-  "name": "Laureate Education, Inc.",
-  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -10502,17 +10503,6 @@
   "mcap_b": 4.6
  },
  {
-  "symbol": "6800.HK",
-  "name": "Rayson HI-TECH(SZ) Co., Ltd. Class H",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HKMB",
-   "HSCI"
-  ],
-  "mcap_b": 4.6
- },
- {
   "symbol": "3347.HK",
   "name": "Hangzhou Tigermed Consulting Co., Ltd. Class H",
   "sector": "醫療保健",
@@ -10554,6 +10544,16 @@
   "mcap_b": 4.56
  },
  {
+  "symbol": "LAUR",
+  "name": "Laureate Education, Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 4.56
+ },
+ {
   "symbol": "PLMR",
   "name": "Palomar Holdings, Inc.",
   "sector": "金融",
@@ -10562,6 +10562,16 @@
    "RUT"
   ],
   "mcap_b": 4.56
+ },
+ {
+  "symbol": "CNK",
+  "name": "Cinemark Holdings, Inc.",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 4.55
  },
  {
   "symbol": "GEO",
@@ -10627,6 +10637,16 @@
   "mcap_b": 4.54
  },
  {
+  "symbol": "SNEX",
+  "name": "StoneX Group Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 4.53
+ },
+ {
   "symbol": "1385.HK",
   "name": "Shanghai Fudan Microelectronics Group Co., Ltd. Class H",
   "sector": "科技",
@@ -10669,19 +10689,19 @@
   "mcap_b": 4.5
  },
  {
-  "symbol": "AIR",
-  "name": "AAR CORP.",
+  "symbol": "MXL",
+  "name": "MaxLinear, Inc.",
   "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
   ],
-  "mcap_b": 4.48
+  "mcap_b": 4.5
  },
  {
-  "symbol": "SNEX",
-  "name": "StoneX Group Inc.",
-  "sector": "金融",
+  "symbol": "AIR",
+  "name": "AAR CORP.",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -10696,16 +10716,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 4.47
- },
- {
-  "symbol": "CNK",
-  "name": "Cinemark Holdings, Inc.",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
   ],
   "mcap_b": 4.47
  },
@@ -10761,16 +10771,6 @@
   "mcap_b": 4.42
  },
  {
-  "symbol": "MXL",
-  "name": "MaxLinear, Inc.",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.41
- },
- {
   "symbol": "OPLN",
   "name": "OPENLANE, Inc.",
   "sector": "科技",
@@ -10801,14 +10801,16 @@
   "mcap_b": 4.4
  },
  {
-  "symbol": "KWEB",
-  "name": "KraneShares 中概互聯網 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "US",
+  "symbol": "0868.HK",
+  "name": "信義玻璃 (Xinyi Glass)",
+  "sector": "港股工商科技",
+  "mkt": "HK",
   "indices": [
-   "ETF"
+   "HSI",
+   "HSCI",
+   "HKMB"
   ],
-  "mcap_b": 4.39
+  "mcap_b": 4.38
  },
  {
   "symbol": "2880.HK",
@@ -10824,6 +10826,16 @@
  {
   "symbol": "ACIW",
   "name": "ACI Worldwide, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 4.37
+ },
+ {
+  "symbol": "MTRN",
+  "name": "Materion Corporation",
   "sector": "科技",
   "mkt": "US",
   "indices": [
@@ -10863,33 +10875,22 @@
   "mcap_b": 4.36
  },
  {
-  "symbol": "MTRN",
-  "name": "Materion Corporation",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.35
- },
- {
-  "symbol": "1033.HK",
-  "name": "Sinopec Oilfield Service Corporation Class H",
-  "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 4.34
- },
- {
   "symbol": "CDNA",
   "name": "CareDx, Inc.",
   "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
+  ],
+  "mcap_b": 4.34
+ },
+ {
+  "symbol": "KWEB",
+  "name": "KraneShares 中概互聯網 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
   ],
   "mcap_b": 4.34
  },
@@ -10905,16 +10906,15 @@
   "mcap_b": 4.33
  },
  {
-  "symbol": "0868.HK",
-  "name": "信義玻璃 (Xinyi Glass)",
-  "sector": "港股工商科技",
+  "symbol": "1033.HK",
+  "name": "Sinopec Oilfield Service Corporation Class H",
+  "sector": "工業",
   "mkt": "HK",
   "indices": [
-   "HSI",
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 4.3
+  "mcap_b": 4.31
  },
  {
   "symbol": "2331.HK",
@@ -10955,6 +10955,16 @@
   "mkt": "US",
   "indices": [
    "RUT"
+  ],
+  "mcap_b": 4.28
+ },
+ {
+  "symbol": "BUG",
+  "name": "Global X 網路安全 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
   ],
   "mcap_b": 4.28
  },
@@ -11062,6 +11072,16 @@
   "mcap_b": 4.21
  },
  {
+  "symbol": "DHT",
+  "name": "DHT Holdings, Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 4.2
+ },
+ {
   "symbol": "CRGY",
   "name": "Crescent Energy Company Class A",
   "sector": "能源",
@@ -11070,16 +11090,6 @@
    "RUT"
   ],
   "mcap_b": 4.19
- },
- {
-  "symbol": "DHT",
-  "name": "DHT Holdings, Inc.",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 4.18
  },
  {
   "symbol": "PTEN",
@@ -11141,16 +11151,6 @@
    "RUT"
   ],
   "mcap_b": 4.14
- },
- {
-  "symbol": "BUG",
-  "name": "Global X 網路安全 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 4.13
  },
  {
   "symbol": "ZGN",
@@ -11265,6 +11265,18 @@
   "mcap_b": 4.04
  },
  {
+  "symbol": "0101.HK",
+  "name": "恒隆地產 (Hang Lung Properties Limited)",
+  "sector": "港股地產",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 4.03
+ },
+ {
   "symbol": "NNI",
   "name": "Nelnet, Inc. Class A",
   "sector": "金融",
@@ -11314,18 +11326,6 @@
    "RUT"
   ],
   "mcap_b": 4.0
- },
- {
-  "symbol": "0101.HK",
-  "name": "恒隆地產 (Hang Lung Properties Limited)",
-  "sector": "港股地產",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 3.99
  },
  {
   "symbol": "2648.HK",
@@ -11503,6 +11503,16 @@
   "mcap_b": 3.87
  },
  {
+  "symbol": "HTFL",
+  "name": "HeartFlow, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.86
+ },
+ {
   "symbol": "MSGE",
   "name": "Madison Square Garden Entertainment Corp.",
   "sector": "非必需消費",
@@ -11583,6 +11593,16 @@
   "mcap_b": 3.8
  },
  {
+  "symbol": "BATRK",
+  "name": "Atlanta Braves Holdings Inc Class C",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.8
+ },
+ {
   "symbol": "AZZ",
   "name": "AZZ Inc.",
   "sector": "原物料",
@@ -11625,9 +11645,9 @@
   "mcap_b": 3.78
  },
  {
-  "symbol": "HTFL",
-  "name": "HeartFlow, Inc.",
-  "sector": "科技",
+  "symbol": "FULT",
+  "name": "Fulton Financial Corporation",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -11666,29 +11686,9 @@
   "mcap_b": 3.76
  },
  {
-  "symbol": "FULT",
-  "name": "Fulton Financial Corporation",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.76
- },
- {
   "symbol": "AVNT",
   "name": "Avient Corporation",
   "sector": "原物料",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.75
- },
- {
-  "symbol": "BATRK",
-  "name": "Atlanta Braves Holdings Inc Class C",
-  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -11811,6 +11811,16 @@
   "mcap_b": 3.7
  },
  {
+  "symbol": "DLO",
+  "name": "DLocal Limited Class A",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.7
+ },
+ {
   "symbol": "0486.HK",
   "name": "United Company RUSAL international PJSC",
   "sector": "原物料",
@@ -11893,6 +11903,16 @@
   "mcap_b": 3.65
  },
  {
+  "symbol": "UCB",
+  "name": "United Community Banks, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.65
+ },
+ {
   "symbol": "1788.HK",
   "name": "Guotai Junan International Holdings Limited",
   "sector": "金融",
@@ -11904,9 +11924,9 @@
   "mcap_b": 3.64
  },
  {
-  "symbol": "DLO",
-  "name": "DLocal Limited Class A",
-  "sector": "科技",
+  "symbol": "CRC",
+  "name": "California Resources Corp",
+  "sector": "能源",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -11924,9 +11944,9 @@
   "mcap_b": 3.63
  },
  {
-  "symbol": "CRC",
-  "name": "California Resources Corp",
-  "sector": "能源",
+  "symbol": "FFIN",
+  "name": "First Financial Bankshares Inc",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -11985,16 +12005,6 @@
   "mcap_b": 3.59
  },
  {
-  "symbol": "UCB",
-  "name": "United Community Banks, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.59
- },
- {
   "symbol": "0338.HK",
   "name": "Sinopec Shanghai Petrochemical Co. Ltd. Class H",
   "sector": "能源",
@@ -12027,16 +12037,6 @@
   "mcap_b": 3.58
  },
  {
-  "symbol": "FFIN",
-  "name": "First Financial Bankshares Inc",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.58
- },
- {
   "symbol": "1585.HK",
   "name": "Yadea Group Holdings Ltd.",
   "sector": "非必需消費",
@@ -12051,17 +12051,6 @@
   "symbol": "1797.HK",
   "name": "East Buy Holding Limited",
   "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 3.57
- },
- {
-  "symbol": "1989.HK",
-  "name": "Delton Technology (Guangzhou) Inc. Class H",
-  "sector": "科技",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -12237,9 +12226,9 @@
   "mcap_b": 3.5
  },
  {
-  "symbol": "1877.HK",
-  "name": "Shanghai Junshi Biosciences Co., Ltd. Class H",
-  "sector": "醫療保健",
+  "symbol": "0631.HK",
+  "name": "Sany Heavy Equipment International Holdings Co., Ltd.",
+  "sector": "工業",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -12371,6 +12360,27 @@
   "mcap_b": 3.43
  },
  {
+  "symbol": "VGNT",
+  "name": "Versigent PLC",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.43
+ },
+ {
+  "symbol": "1877.HK",
+  "name": "Shanghai Junshi Biosciences Co., Ltd. Class H",
+  "sector": "醫療保健",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 3.42
+ },
+ {
   "symbol": "CVBF",
   "name": "CVB Financial Corp.",
   "sector": "金融",
@@ -12394,6 +12404,17 @@
   "symbol": "0552.HK",
   "name": "China Communications Services Corp. Ltd. Class H",
   "sector": "工業",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 3.38
+ },
+ {
+  "symbol": "1989.HK",
+  "name": "Delton Technology (Guangzhou) Inc. Class H",
+  "sector": "科技",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -12442,15 +12463,14 @@
   "mcap_b": 3.38
  },
  {
-  "symbol": "3360.HK",
-  "name": "Far East Horizon Limited",
-  "sector": "金融",
-  "mkt": "HK",
+  "symbol": "AMC",
+  "name": "AMC Entertainment Holdings, Inc. Class A",
+  "sector": "非必需消費",
+  "mkt": "US",
   "indices": [
-   "HSCI",
-   "HKMB"
+   "RUT"
   ],
-  "mcap_b": 3.36
+  "mcap_b": 3.37
  },
  {
   "symbol": "UNF",
@@ -12463,9 +12483,20 @@
   "mcap_b": 3.36
  },
  {
-  "symbol": "VGNT",
-  "name": "Versigent PLC",
-  "sector": "工業",
+  "symbol": "3360.HK",
+  "name": "Far East Horizon Limited",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 3.34
+ },
+ {
+  "symbol": "FSLY",
+  "name": "Fastly, Inc. Class A",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -12503,16 +12534,6 @@
   "mcap_b": 3.31
  },
  {
-  "symbol": "FSLY",
-  "name": "Fastly, Inc. Class A",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.3
- },
- {
   "symbol": "PLSE",
   "name": "Pulse Biosciences, Inc.",
   "sector": "醫療保健",
@@ -12541,6 +12562,16 @@
    "HSI",
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 3.29
+ },
+ {
+  "symbol": "ACAD",
+  "name": "ACADIA Pharmaceuticals Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 3.29
  },
@@ -12602,16 +12633,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 3.27
- },
- {
-  "symbol": "AMC",
-  "name": "AMC Entertainment Holdings, Inc. Class A",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
   ],
   "mcap_b": 3.27
  },
@@ -12746,6 +12767,16 @@
   "mcap_b": 3.22
  },
  {
+  "symbol": "VCEL",
+  "name": "Vericel Corporation",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.22
+ },
+ {
   "symbol": "0956.HK",
   "name": "China Suntien Green Energy Corporation Limited Class H",
   "sector": "公用事業",
@@ -12753,6 +12784,16 @@
   "indices": [
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 3.21
+ },
+ {
+  "symbol": "ATRO",
+  "name": "Astronics Corporation",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 3.21
  },
@@ -12775,27 +12816,6 @@
    "RUT"
   ],
   "mcap_b": 3.2
- },
- {
-  "symbol": "0631.HK",
-  "name": "Sany Heavy Equipment International Holdings Co., Ltd.",
-  "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 3.19
- },
- {
-  "symbol": "ATRO",
-  "name": "Astronics Corporation",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.19
  },
  {
   "symbol": "CWK",
@@ -12859,16 +12879,6 @@
   "mcap_b": 3.17
  },
  {
-  "symbol": "INTA",
-  "name": "Intapp, Inc.",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.17
- },
- {
   "symbol": "GRND",
   "name": "Grindr Inc.",
   "sector": "科技",
@@ -12882,16 +12892,6 @@
   "symbol": "HIW",
   "name": "Highwoods Properties, Inc.",
   "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.16
- },
- {
-  "symbol": "VCEL",
-  "name": "Vericel Corporation",
-  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -12990,16 +12990,6 @@
   "mcap_b": 3.11
  },
  {
-  "symbol": "ACAD",
-  "name": "ACADIA Pharmaceuticals Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.11
- },
- {
   "symbol": "0525.HK",
   "name": "Guangshen Railway Company Limited Class H",
   "sector": "工業",
@@ -13007,6 +12997,16 @@
   "indices": [
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 3.1
+ },
+ {
+  "symbol": "INTA",
+  "name": "Intapp, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 3.1
  },
@@ -13035,16 +13035,6 @@
   "symbol": "CXT",
   "name": "Crane NXT, Co.",
   "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 3.09
- },
- {
-  "symbol": "GPI",
-  "name": "Group 1 Automotive, Inc.",
-  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -13096,6 +13086,16 @@
   "mcap_b": 3.07
  },
  {
+  "symbol": "GPI",
+  "name": "Group 1 Automotive, Inc.",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.06
+ },
+ {
   "symbol": "OTTR",
   "name": "Otter Tail Corporation",
   "sector": "公用事業",
@@ -13104,17 +13104,6 @@
    "RUT"
   ],
   "mcap_b": 3.06
- },
- {
-  "symbol": "0290.HK",
-  "name": "GoFintech Quantum Innovation Limited",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 3.05
  },
  {
   "symbol": "ACLS",
@@ -13198,6 +13187,16 @@
   "mcap_b": 3.02
  },
  {
+  "symbol": "KLIC",
+  "name": "Kulicke & Soffa Industries, Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.02
+ },
+ {
   "symbol": "MZTI",
   "name": "Marzetti Company",
   "sector": "必需消費",
@@ -13208,9 +13207,30 @@
   "mcap_b": 3.02
  },
  {
+  "symbol": "0290.HK",
+  "name": "GoFintech Quantum Innovation Limited",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 3.01
+ },
+ {
   "symbol": "KNF",
   "name": "Knife River Corporation",
   "sector": "原物料",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 3.01
+ },
+ {
+  "symbol": "MGRC",
+  "name": "McGrath RentCorp",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -13312,16 +13332,6 @@
   "mcap_b": 2.98
  },
  {
-  "symbol": "KLIC",
-  "name": "Kulicke & Soffa Industries, Inc.",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.98
- },
- {
   "symbol": "NIC",
   "name": "Nicolet Bankshares, Inc.",
   "sector": "金融",
@@ -13370,16 +13380,6 @@
    "RUT"
   ],
   "mcap_b": 2.97
- },
- {
-  "symbol": "MGRC",
-  "name": "McGrath RentCorp",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.96
  },
  {
   "symbol": "TDC",
@@ -13433,17 +13433,6 @@
   "mcap_b": 2.93
  },
  {
-  "symbol": "2400.HK",
-  "name": "XD, Inc.",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 2.91
- },
- {
   "symbol": "CSTM",
   "name": "Constellium SE Class A",
   "sector": "原物料",
@@ -13452,16 +13441,6 @@
    "RUT"
   ],
   "mcap_b": 2.91
- },
- {
-  "symbol": "AVAH",
-  "name": "Aveanna Healthcare Holdings Inc",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.9
  },
  {
   "symbol": "IOVA",
@@ -13596,6 +13575,17 @@
   "mcap_b": 2.86
  },
  {
+  "symbol": "2400.HK",
+  "name": "XD, Inc.",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 2.86
+ },
+ {
   "symbol": "3277.HK",
   "name": "Gpixel Changchun Microelectronics Inc Class H",
   "sector": "科技",
@@ -13607,9 +13597,9 @@
   "mcap_b": 2.86
  },
  {
-  "symbol": "HURN",
-  "name": "Huron Consulting Group Inc.",
-  "sector": "工業",
+  "symbol": "AVAH",
+  "name": "Aveanna Healthcare Holdings Inc",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -13675,6 +13665,17 @@
   "indices": [
    "RUT"
   ],
+  "mcap_b": 2.85
+ },
+ {
+  "symbol": "2518.HK",
+  "name": "Autohome Inc. Class A",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
   "mcap_b": 2.84
  },
  {
@@ -13692,6 +13693,16 @@
   "symbol": "CXW",
   "name": "CoreCivic, Inc.",
   "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.83
+ },
+ {
+  "symbol": "PRK",
+  "name": "Park National Corporation",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -13752,6 +13763,16 @@
   "mcap_b": 2.81
  },
  {
+  "symbol": "HURN",
+  "name": "Huron Consulting Group Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.81
+ },
+ {
   "symbol": "NMIH",
   "name": "NMI Holdings, Inc.",
   "sector": "金融",
@@ -13762,25 +13783,14 @@
   "mcap_b": 2.81
  },
  {
-  "symbol": "PRK",
-  "name": "Park National Corporation",
-  "sector": "金融",
+  "symbol": "NTCT",
+  "name": "NetScout Systems, Inc.",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
   ],
   "mcap_b": 2.81
- },
- {
-  "symbol": "2162.HK",
-  "name": "Keymed Biosciences, Inc.",
-  "sector": "醫療保健",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 2.8
  },
  {
   "symbol": "SKWD",
@@ -13796,17 +13806,6 @@
   "symbol": "2315.HK",
   "name": "Biocytogen Pharmaceuticals (Beijing) Co. Ltd. Class H",
   "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 2.79
- },
- {
-  "symbol": "2518.HK",
-  "name": "Autohome Inc. Class A",
-  "sector": "科技",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -13877,16 +13876,6 @@
   "mcap_b": 2.78
  },
  {
-  "symbol": "NTCT",
-  "name": "NetScout Systems, Inc.",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.78
- },
- {
   "symbol": "ONDS",
   "name": "Ondas Inc.",
   "sector": "科技",
@@ -13905,6 +13894,17 @@
    "RUT"
   ],
   "mcap_b": 2.78
+ },
+ {
+  "symbol": "2162.HK",
+  "name": "Keymed Biosciences, Inc.",
+  "sector": "醫療保健",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 2.77
  },
  {
   "symbol": "TNET",
@@ -13937,6 +13937,16 @@
   "mcap_b": 2.75
  },
  {
+  "symbol": "AKR",
+  "name": "Acadia Realty Trust",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.75
+ },
+ {
   "symbol": "IMAX",
   "name": "IMAX Corporation",
   "sector": "非必需消費",
@@ -13955,16 +13965,6 @@
    "RUT"
   ],
   "mcap_b": 2.75
- },
- {
-  "symbol": "AKR",
-  "name": "Acadia Realty Trust",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.73
  },
  {
   "symbol": "2602.HK",
@@ -14113,6 +14113,16 @@
   "mcap_b": 2.66
  },
  {
+  "symbol": "SBCF",
+  "name": "Seacoast Banking Corporation of Florida",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.66
+ },
+ {
   "symbol": "HTO",
   "name": "H2O America",
   "sector": "公用事業",
@@ -14126,16 +14136,6 @@
   "symbol": "LIND",
   "name": "Lindblad Expeditions Holdings, Inc.",
   "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.65
- },
- {
-  "symbol": "PRCH",
-  "name": "Porch Group, Inc.",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -14184,16 +14184,6 @@
   "mcap_b": 2.64
  },
  {
-  "symbol": "SBCF",
-  "name": "Seacoast Banking Corporation of Florida",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.64
- },
- {
   "symbol": "0142.HK",
   "name": "First Pacific Co. Ltd.",
   "sector": "必需消費",
@@ -14201,6 +14191,16 @@
   "indices": [
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 2.63
+ },
+ {
+  "symbol": "PRCH",
+  "name": "Porch Group, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 2.63
  },
@@ -14226,16 +14226,6 @@
   "mcap_b": 2.62
  },
  {
-  "symbol": "IDYA",
-  "name": "IDEAYA Biosciences, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.62
- },
- {
   "symbol": "0780.HK",
   "name": "Tongcheng Travel Holdings Limited",
   "sector": "非必需消費",
@@ -14250,6 +14240,16 @@
   "symbol": "BKU",
   "name": "BankUnited, Inc.",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.61
+ },
+ {
+  "symbol": "IDYA",
+  "name": "IDEAYA Biosciences, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -14894,16 +14894,6 @@
   "mcap_b": 2.37
  },
  {
-  "symbol": "LUNR",
-  "name": "Intuitive Machines, Inc. Class A",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.37
- },
- {
   "symbol": "NEO",
   "name": "NeoGenomics, Inc.",
   "sector": "醫療保健",
@@ -14935,15 +14925,14 @@
   "mcap_b": 2.36
  },
  {
-  "symbol": "3696.HK",
-  "name": "InSilico Medicine Cayman TopCo",
-  "sector": "醫療保健",
-  "mkt": "HK",
+  "symbol": "LUNR",
+  "name": "Intuitive Machines, Inc. Class A",
+  "sector": "科技",
+  "mkt": "US",
   "indices": [
-   "HSCI",
-   "HKMB"
+   "RUT"
   ],
-  "mcap_b": 2.36
+  "mcap_b": 2.35
  },
  {
   "symbol": "PENN",
@@ -14977,9 +14966,9 @@
   "mcap_b": 2.34
  },
  {
-  "symbol": "WLY",
-  "name": "John Wiley & Sons, Inc. Class A",
-  "sector": "非必需消費",
+  "symbol": "SMA",
+  "name": "SmartStop Self Storage REIT, Inc.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -15001,16 +14990,6 @@
   "symbol": "NEOG",
   "name": "Neogen Corp",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.33
- },
- {
-  "symbol": "SMA",
-  "name": "SmartStop Self Storage REIT, Inc.",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -15049,9 +15028,9 @@
   "mcap_b": 2.31
  },
  {
-  "symbol": "DXC",
-  "name": "DXC Technology Co.",
-  "sector": "科技",
+  "symbol": "NBTB",
+  "name": "NBT Bancorp Inc.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -15059,9 +15038,9 @@
   "mcap_b": 2.31
  },
  {
-  "symbol": "NBTB",
-  "name": "NBT Bancorp Inc.",
-  "sector": "金融",
+  "symbol": "WLY",
+  "name": "John Wiley & Sons, Inc. Class A",
+  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -15119,6 +15098,17 @@
   "mcap_b": 2.3
  },
  {
+  "symbol": "2698.HK",
+  "name": "Softcare Limited",
+  "sector": "必需消費",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 2.29
+ },
+ {
   "symbol": "ALGT",
   "name": "Allegiant Travel Company",
   "sector": "工業",
@@ -15147,6 +15137,17 @@
    "RUT"
   ],
   "mcap_b": 2.29
+ },
+ {
+  "symbol": "3696.HK",
+  "name": "InSilico Medicine Cayman TopCo",
+  "sector": "醫療保健",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 2.28
  },
  {
   "symbol": "DCO",
@@ -15230,17 +15231,6 @@
   "mcap_b": 2.25
  },
  {
-  "symbol": "2698.HK",
-  "name": "Softcare Limited",
-  "sector": "必需消費",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 2.24
- },
- {
   "symbol": "PEB",
   "name": "Pebblebrook Hotel Trust",
   "sector": "金融",
@@ -15276,16 +15266,6 @@
   "symbol": "HCI",
   "name": "HCI Group, Inc.",
   "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.23
- },
- {
-  "symbol": "MD",
-  "name": "Pediatrix Medical Group, Inc.",
-  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -15365,6 +15345,16 @@
   "mcap_b": 2.21
  },
  {
+  "symbol": "MD",
+  "name": "Pediatrix Medical Group, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.21
+ },
+ {
   "symbol": "ATEX",
   "name": "Anterix Inc.",
   "sector": "通訊服務",
@@ -15405,17 +15395,6 @@
   "mcap_b": 2.2
  },
  {
-  "symbol": "1066.HK",
-  "name": "Shandong Weigao Group Medical Polymer Co. Ltd. Class H",
-  "sector": "醫療保健",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 2.19
- },
- {
   "symbol": "1879.HK",
   "name": "Shanghai Xizhi Technology Co., Ltd Class H",
   "sector": "科技",
@@ -15430,6 +15409,16 @@
   "symbol": "ADUS",
   "name": "Addus HomeCare Corporation",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.19
+ },
+ {
+  "symbol": "DXC",
+  "name": "DXC Technology Co.",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -15528,16 +15517,6 @@
   "mcap_b": 2.17
  },
  {
-  "symbol": "CLOV",
-  "name": "Clover Health Investments Corp. Class A",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.17
- },
- {
   "symbol": "PAGS",
   "name": "PagSeguro Digital Ltd. Class A",
   "sector": "工業",
@@ -15569,6 +15548,16 @@
   "mcap_b": 2.16
  },
  {
+  "symbol": "CLOV",
+  "name": "Clover Health Investments Corp. Class A",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.16
+ },
+ {
   "symbol": "NOG",
   "name": "Northern Oil and Gas, Inc.",
   "sector": "能源",
@@ -15587,6 +15576,17 @@
    "RUT"
   ],
   "mcap_b": 2.16
+ },
+ {
+  "symbol": "1066.HK",
+  "name": "Shandong Weigao Group Medical Polymer Co. Ltd. Class H",
+  "sector": "醫療保健",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 2.15
  },
  {
   "symbol": "1686.HK",
@@ -15614,6 +15614,16 @@
   "symbol": "BULL",
   "name": "Webull Corporation",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.15
+ },
+ {
+  "symbol": "LBRT",
+  "name": "Liberty Energy, Inc. Class A",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -15744,16 +15754,6 @@
   "mcap_b": 2.11
  },
  {
-  "symbol": "CNXN",
-  "name": "PC Connection, Inc.",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.1
- },
- {
   "symbol": "NESR",
   "name": "National Energy Services Reunited Corp.",
   "sector": "工業",
@@ -15786,6 +15786,16 @@
  {
   "symbol": "BLKB",
   "name": "Blackbaud, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.09
+ },
+ {
+  "symbol": "CNXN",
+  "name": "PC Connection, Inc.",
   "sector": "科技",
   "mkt": "US",
   "indices": [
@@ -15869,6 +15879,17 @@
   "mcap_b": 2.06
  },
  {
+  "symbol": "6088.HK",
+  "name": "FIT Hon Teng Limited",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 2.06
+ },
+ {
   "symbol": "BRBR",
   "name": "BellRing Brands, Inc.",
   "sector": "必需消費",
@@ -15929,38 +15950,6 @@
   "mcap_b": 2.06
  },
  {
-  "symbol": "6088.HK",
-  "name": "FIT Hon Teng Limited",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 2.05
- },
- {
-  "symbol": "6651.HK",
-  "name": "Beijing 51WORLD Digital Twin Technology Co., Ltd. Class H",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 2.05
- },
- {
-  "symbol": "LBRT",
-  "name": "Liberty Energy, Inc. Class A",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.04
- },
- {
   "symbol": "MAN",
   "name": "ManpowerGroup Inc.",
   "sector": "工業",
@@ -16009,6 +15998,17 @@
    "RUT"
   ],
   "mcap_b": 2.03
+ },
+ {
+  "symbol": "3899.HK",
+  "name": "CIMC Enric Holdings Limited",
+  "sector": "工業",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 2.02
  },
  {
   "symbol": "BKE",
@@ -16146,17 +16146,6 @@
   "mcap_b": 1.99
  },
  {
-  "symbol": "9900.HK",
-  "name": "Hong Kong Zcloud Technology Construction Limited",
-  "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HKMB",
-   "HSCI"
-  ],
-  "mcap_b": 1.99
- },
- {
   "symbol": "CENT",
   "name": "Central Garden & Pet Company",
   "sector": "必需消費",
@@ -16273,6 +16262,17 @@
   "mcap_b": 1.96
  },
  {
+  "symbol": "6651.HK",
+  "name": "Beijing 51WORLD Digital Twin Technology Co., Ltd. Class H",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 1.96
+ },
+ {
   "symbol": "ADEA",
   "name": "Adeia Inc.",
   "sector": "科技",
@@ -16293,9 +16293,20 @@
   "mcap_b": 1.96
  },
  {
-  "symbol": "3899.HK",
-  "name": "CIMC Enric Holdings Limited",
+  "symbol": "0038.HK",
+  "name": "First Tractor Co., Ltd. Class H",
   "sector": "工業",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 1.95
+ },
+ {
+  "symbol": "0512.HK",
+  "name": "Grand Pharmaceutical Group Limited",
+  "sector": "醫療保健",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -16398,6 +16409,17 @@
   "mcap_b": 1.93
  },
  {
+  "symbol": "3355.HK",
+  "name": "FS.COM Limited Class H",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 1.93
+ },
+ {
   "symbol": "BCC",
   "name": "Boise Cascade Co.",
   "sector": "工業",
@@ -16439,17 +16461,6 @@
   "mcap_b": 1.92
  },
  {
-  "symbol": "3355.HK",
-  "name": "FS.COM Limited Class H",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 1.92
- },
- {
   "symbol": "RARE",
   "name": "Ultragenyx Pharmaceutical, Inc.",
   "sector": "醫療保健",
@@ -16468,28 +16479,6 @@
    "RUT"
   ],
   "mcap_b": 1.92
- },
- {
-  "symbol": "0038.HK",
-  "name": "First Tractor Co., Ltd. Class H",
-  "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 1.91
- },
- {
-  "symbol": "0512.HK",
-  "name": "Grand Pharmaceutical Group Limited",
-  "sector": "醫療保健",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 1.91
  },
  {
   "symbol": "NVTS",
@@ -16636,6 +16625,17 @@
   "mcap_b": 1.87
  },
  {
+  "symbol": "9900.HK",
+  "name": "Hong Kong Zcloud Technology Construction Limited",
+  "sector": "工業",
+  "mkt": "HK",
+  "indices": [
+   "HKMB",
+   "HSCI"
+  ],
+  "mcap_b": 1.86
+ },
+ {
   "symbol": "IOSP",
   "name": "Innospec Inc.",
   "sector": "原物料",
@@ -16779,16 +16779,6 @@
   "mcap_b": 1.84
  },
  {
-  "symbol": "UPBD",
-  "name": "Upbound Group, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.84
- },
- {
   "symbol": "0639.HK",
   "name": "Shougang Fushan Resources Group Limited",
   "sector": "能源",
@@ -16818,6 +16808,16 @@
   "indices": [
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 1.83
+ },
+ {
+  "symbol": "BCRX",
+  "name": "BioCryst Pharmaceuticals, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 1.83
  },
@@ -16874,16 +16874,6 @@
   "mcap_b": 1.82
  },
  {
-  "symbol": "BCRX",
-  "name": "BioCryst Pharmaceuticals, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.82
- },
- {
   "symbol": "MAZE",
   "name": "Maze Therapeutics, Inc.",
   "sector": "醫療保健",
@@ -16892,16 +16882,6 @@
    "RUT"
   ],
   "mcap_b": 1.82
- },
- {
-  "symbol": "AGIO",
-  "name": "Agios Pharmaceuticals, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.81
  },
  {
   "symbol": "BLX",
@@ -16924,6 +16904,16 @@
   "mcap_b": 1.81
  },
  {
+  "symbol": "SAH",
+  "name": "Sonic Automotive, Inc. Class A",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.81
+ },
+ {
   "symbol": "SDGR",
   "name": "Schrodinger, Inc.",
   "sector": "科技",
@@ -16936,6 +16926,16 @@
  {
   "symbol": "SRCE",
   "name": "1st Source Corporation",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.81
+ },
+ {
+  "symbol": "TBBK",
+  "name": "Bancorp Inc",
   "sector": "金融",
   "mkt": "US",
   "indices": [
@@ -16974,6 +16974,17 @@
   "mcap_b": 1.81
  },
  {
+  "symbol": "2507.HK",
+  "name": "Cirrus Aircraft Limited",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 1.8
+ },
+ {
   "symbol": "3877.HK",
   "name": "CSSC (Hong Kong) Shipping Company Limited",
   "sector": "工業",
@@ -16992,6 +17003,16 @@
   "indices": [
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 1.8
+ },
+ {
+  "symbol": "AGIO",
+  "name": "Agios Pharmaceuticals, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 1.8
  },
@@ -17016,16 +17037,6 @@
   "mcap_b": 1.8
  },
  {
-  "symbol": "SAH",
-  "name": "Sonic Automotive, Inc. Class A",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.8
- },
- {
   "symbol": "UPST",
   "name": "Upstart Holdings, Inc.",
   "sector": "金融",
@@ -17039,17 +17050,6 @@
   "symbol": "0579.HK",
   "name": "Beijing Jingneng Clean Energy Co., Ltd. Class H",
   "sector": "公用事業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 1.79
- },
- {
-  "symbol": "2507.HK",
-  "name": "Cirrus Aircraft Limited",
-  "sector": "科技",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -17080,16 +17080,6 @@
  {
   "symbol": "RLJ",
   "name": "RLJ Lodging Trust",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.79
- },
- {
-  "symbol": "TBBK",
-  "name": "Bancorp Inc",
   "sector": "金融",
   "mkt": "US",
   "indices": [
@@ -17230,6 +17220,16 @@
   "mcap_b": 1.76
  },
  {
+  "symbol": "UPBD",
+  "name": "Upbound Group, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.76
+ },
+ {
   "symbol": "WAFD",
   "name": "WaFd, Inc.",
   "sector": "金融",
@@ -17323,16 +17323,6 @@
   "mcap_b": 1.74
  },
  {
-  "symbol": "ALG",
-  "name": "Alamo Group Inc.",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.74
- },
- {
   "symbol": "CHCO",
   "name": "City Holding Company",
   "sector": "金融",
@@ -17356,6 +17346,16 @@
   "symbol": "LMAT",
   "name": "LeMaitre Vascular, Inc.",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.74
+ },
+ {
+  "symbol": "UUUU",
+  "name": "Energy Fuels Inc.",
+  "sector": "原物料",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -17417,6 +17417,16 @@
   "mcap_b": 1.73
  },
  {
+  "symbol": "ALG",
+  "name": "Alamo Group Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.73
+ },
+ {
   "symbol": "CTS",
   "name": "CTS Corporation",
   "sector": "科技",
@@ -17460,6 +17470,16 @@
   "symbol": "HCSG",
   "name": "Healthcare Services Group, Inc.",
   "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.73
+ },
+ {
+  "symbol": "NRIX",
+  "name": "Nurix Therapeutics, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -17582,16 +17602,6 @@
   "mcap_b": 1.71
  },
  {
-  "symbol": "NRIX",
-  "name": "Nurix Therapeutics, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.7
- },
- {
   "symbol": "0901.HK",
   "name": "Shenzhen SDMC Technology Co., Ltd. Class H",
   "sector": "科技",
@@ -17610,6 +17620,16 @@
   "indices": [
    "HSCI",
    "HKMB"
+  ],
+  "mcap_b": 1.69
+ },
+ {
+  "symbol": "CMRE",
+  "name": "Costamare Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
   ],
   "mcap_b": 1.69
  },
@@ -17654,6 +17674,16 @@
   "mcap_b": 1.68
  },
  {
+  "symbol": "VIR",
+  "name": "Vir Biotechnology, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.68
+ },
+ {
   "symbol": "2691.HK",
   "name": "Nanhua Futures Co., Ltd. Class H",
   "sector": "金融",
@@ -17662,7 +17692,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 1.67
+  "mcap_b": 1.66
  },
  {
   "symbol": "CC",
@@ -17675,9 +17705,19 @@
   "mcap_b": 1.66
  },
  {
-  "symbol": "CMRE",
-  "name": "Costamare Inc.",
-  "sector": "工業",
+  "symbol": "DEI",
+  "name": "Douglas Emmett, Inc",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.66
+ },
+ {
+  "symbol": "WD",
+  "name": "Walker & Dunlop, Inc.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -17716,26 +17756,6 @@
   "mcap_b": 1.65
  },
  {
-  "symbol": "VIR",
-  "name": "Vir Biotechnology, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.65
- },
- {
-  "symbol": "WD",
-  "name": "Walker & Dunlop, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.65
- },
- {
   "symbol": "ZBIO",
   "name": "Zenas BioPharma, Inc.",
   "sector": "醫療保健",
@@ -17767,9 +17787,9 @@
   "mcap_b": 1.64
  },
  {
-  "symbol": "DEI",
-  "name": "Douglas Emmett, Inc",
-  "sector": "金融",
+  "symbol": "IMNM",
+  "name": "Immunome, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -17777,9 +17797,9 @@
   "mcap_b": 1.64
  },
  {
-  "symbol": "IMNM",
-  "name": "Immunome, Inc.",
-  "sector": "醫療保健",
+  "symbol": "LEU",
+  "name": "Centrus Energy Corp. Class A",
+  "sector": "原物料",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -17870,16 +17890,6 @@
   "mcap_b": 1.61
  },
  {
-  "symbol": "UUUU",
-  "name": "Energy Fuels Inc.",
-  "sector": "原物料",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.61
- },
- {
   "symbol": "0179.HK",
   "name": "Johnson Electric Holdings Limited",
   "sector": "工業",
@@ -17909,16 +17919,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 1.6
- },
- {
-  "symbol": "ARLO",
-  "name": "Arlo Technologies, Inc.",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
   ],
   "mcap_b": 1.6
  },
@@ -17963,16 +17963,6 @@
   "mcap_b": 1.59
  },
  {
-  "symbol": "LEU",
-  "name": "Centrus Energy Corp. Class A",
-  "sector": "原物料",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.59
- },
- {
   "symbol": "NSP",
   "name": "Insperity, Inc.",
   "sector": "工業",
@@ -17994,6 +17984,16 @@
   "mcap_b": 1.58
  },
  {
+  "symbol": "SPB",
+  "name": "Spectrum Brands Holdings, Inc.",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.58
+ },
+ {
   "symbol": "2009.HK",
   "name": "BBMG Corporation Class H",
   "sector": "原物料",
@@ -18005,8 +18005,8 @@
   "mcap_b": 1.57
  },
  {
-  "symbol": "RDW",
-  "name": "Redwire Corp",
+  "symbol": "ARLO",
+  "name": "Arlo Technologies, Inc.",
   "sector": "科技",
   "mkt": "US",
   "indices": [
@@ -18015,9 +18015,9 @@
   "mcap_b": 1.57
  },
  {
-  "symbol": "SPB",
-  "name": "Spectrum Brands Holdings, Inc.",
-  "sector": "非必需消費",
+  "symbol": "RDW",
+  "name": "Redwire Corp",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -18159,16 +18159,6 @@
   "mcap_b": 1.53
  },
  {
-  "symbol": "NVCR",
-  "name": "NovoCure Ltd.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.53
- },
- {
   "symbol": "SAFT",
   "name": "Safety Insurance Group, Inc.",
   "sector": "金融",
@@ -18241,6 +18231,16 @@
   "mcap_b": 1.51
  },
  {
+  "symbol": "NVCR",
+  "name": "NovoCure Ltd.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.51
+ },
+ {
   "symbol": "PAX",
   "name": "Patria Investments Ltd. Class A",
   "sector": "金融",
@@ -18249,6 +18249,17 @@
    "RUT"
   ],
   "mcap_b": 1.51
+ },
+ {
+  "symbol": "1578.HK",
+  "name": "Bank of Tianjin Co., Ltd. Class H",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 1.5
  },
  {
   "symbol": "2068.HK",
@@ -18312,17 +18323,6 @@
    "RUT"
   ],
   "mcap_b": 1.5
- },
- {
-  "symbol": "1578.HK",
-  "name": "Bank of Tianjin Co., Ltd. Class H",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 1.49
  },
  {
   "symbol": "2630.HK",
@@ -18448,6 +18448,16 @@
   "mcap_b": 1.48
  },
  {
+  "symbol": "EYE",
+  "name": "National Vision Holdings, Inc.",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.48
+ },
+ {
   "symbol": "PDFS",
   "name": "PDF Solutions, Inc.",
   "sector": "科技",
@@ -18461,6 +18471,16 @@
   "symbol": "SLVM",
   "name": "Sylvamo Corporation",
   "sector": "原物料",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.48
+ },
+ {
+  "symbol": "SRPT",
+  "name": "Sarepta Therapeutics, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -18488,9 +18508,9 @@
   "mcap_b": 1.47
  },
  {
-  "symbol": "EYE",
-  "name": "National Vision Holdings, Inc.",
-  "sector": "非必需消費",
+  "symbol": "DCOM",
+  "name": "Dime Commercial Bancshares, Inc.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -18519,28 +18539,8 @@
   "mcap_b": 1.46
  },
  {
-  "symbol": "DCOM",
-  "name": "Dime Commercial Bancshares, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.46
- },
- {
   "symbol": "HROW",
   "name": "Harrow, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.46
- },
- {
-  "symbol": "URGN",
-  "name": "UroGen Pharma Ltd.",
   "sector": "醫療保健",
   "mkt": "US",
   "indices": [
@@ -18582,6 +18582,17 @@
  {
   "symbol": "0697.HK",
   "name": "Shoucheng Holdings Ltd.",
+  "sector": "非必需消費",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 1.45
+ },
+ {
+  "symbol": "1060.HK",
+  "name": "Damai Entertainment Holdings Limited",
   "sector": "非必需消費",
   "mkt": "HK",
   "indices": [
@@ -18634,6 +18645,16 @@
  {
   "symbol": "PAHC",
   "name": "Phibro Animal Health Corporation Class A",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.45
+ },
+ {
+  "symbol": "URGN",
+  "name": "UroGen Pharma Ltd.",
   "sector": "醫療保健",
   "mkt": "US",
   "indices": [
@@ -18726,31 +18747,9 @@
   "mcap_b": 1.43
  },
  {
-  "symbol": "1060.HK",
-  "name": "Damai Entertainment Holdings Limited",
-  "sector": "非必需消費",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 1.43
- },
- {
   "symbol": "1083.HK",
   "name": "Towngas Smart Energy Company Limited",
   "sector": "公用事業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 1.43
- },
- {
-  "symbol": "9636.HK",
-  "name": "JF SmartInvest Holdings Ltd",
-  "sector": "金融",
   "mkt": "HK",
   "indices": [
    "HSCI",
@@ -18852,6 +18851,28 @@
   "mcap_b": 1.42
  },
  {
+  "symbol": "3752.HK",
+  "name": "Rokae (Shandong) Robotics Group Inc. Class H",
+  "sector": "工業",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 1.42
+ },
+ {
+  "symbol": "9636.HK",
+  "name": "JF SmartInvest Holdings Ltd",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 1.42
+ },
+ {
   "symbol": "ANDE",
   "name": "Andersons, Inc.",
   "sector": "工業",
@@ -18892,9 +18913,9 @@
   "mcap_b": 1.42
  },
  {
-  "symbol": "SRPT",
-  "name": "Sarepta Therapeutics, Inc.",
-  "sector": "醫療保健",
+  "symbol": "RHLD",
+  "name": "Resolute Holdings Management, Inc.",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -18910,17 +18931,6 @@
    "RUT"
   ],
   "mcap_b": 1.42
- },
- {
-  "symbol": "3752.HK",
-  "name": "Rokae (Shandong) Robotics Group Inc. Class H",
-  "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 1.41
  },
  {
   "symbol": "3928.HK",
@@ -18998,16 +19008,6 @@
   "symbol": "KMTS",
   "name": "Kestra Medical Technologies Ltd.",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.4
- },
- {
-  "symbol": "RHLD",
-  "name": "Resolute Holdings Management, Inc.",
-  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -19224,16 +19224,6 @@
   "mcap_b": 1.36
  },
  {
-  "symbol": "HOPE",
-  "name": "Hope Bancorp, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.36
- },
- {
   "symbol": "MNKD",
   "name": "MannKind Corporation",
   "sector": "醫療保健",
@@ -19246,6 +19236,16 @@
  {
   "symbol": "GNL",
   "name": "Global Net Lease Inc",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.35
+ },
+ {
+  "symbol": "HOPE",
+  "name": "Hope Bancorp, Inc.",
   "sector": "金融",
   "mkt": "US",
   "indices": [
@@ -19267,6 +19267,16 @@
   "symbol": "RAPP",
   "name": "Rapport Therapeutics, Inc.",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.35
+ },
+ {
+  "symbol": "TRS",
+  "name": "TriMas Corporation",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -19296,6 +19306,28 @@
   "mcap_b": 1.34
  },
  {
+  "symbol": "2025.HK",
+  "name": "Ruifeng Power Group Co., Ltd.",
+  "sector": "工業",
+  "mkt": "HK",
+  "indices": [
+   "HKMB",
+   "HSCI"
+  ],
+  "mcap_b": 1.34
+ },
+ {
+  "symbol": "2556.HK",
+  "name": "Marketingforce Management Ltd",
+  "sector": "工業",
+  "mkt": "HK",
+  "indices": [
+   "HKMB",
+   "HSCI"
+  ],
+  "mcap_b": 1.34
+ },
+ {
   "symbol": "9615.HK",
   "name": "Mech-Mind Robotics Technologies Co., Ltd. Class H",
   "sector": "科技",
@@ -19310,16 +19342,6 @@
   "symbol": "NTLA",
   "name": "Intellia Therapeutics, Inc.",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.34
- },
- {
-  "symbol": "TRS",
-  "name": "TriMas Corporation",
-  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -19369,20 +19391,9 @@
   "mcap_b": 1.33
  },
  {
-  "symbol": "2025.HK",
-  "name": "Ruifeng Power Group Co., Ltd.",
+  "symbol": "0934.HK",
+  "name": "Sinopec Kantons Holdings Limited",
   "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HKMB",
-   "HSCI"
-  ],
-  "mcap_b": 1.32
- },
- {
-  "symbol": "2026.HK",
-  "name": "Pony AI Inc. Class A",
-  "sector": "科技",
   "mkt": "HK",
   "indices": [
    "HKMB",
@@ -19511,17 +19522,6 @@
    "RUT"
   ],
   "mcap_b": 1.31
- },
- {
-  "symbol": "0934.HK",
-  "name": "Sinopec Kantons Holdings Limited",
-  "sector": "工業",
-  "mkt": "HK",
-  "indices": [
-   "HKMB",
-   "HSCI"
-  ],
-  "mcap_b": 1.3
  },
  {
   "symbol": "1368.HK",
@@ -19701,6 +19701,16 @@
   "mcap_b": 1.29
  },
  {
+  "symbol": "TH",
+  "name": "Target Hospitality Corp.",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.29
+ },
+ {
   "symbol": "TSHA",
   "name": "Taysha Gene Therapies, Inc.",
   "sector": "醫療保健",
@@ -19731,6 +19741,16 @@
   "mcap_b": 1.28
  },
  {
+  "symbol": "CRSR",
+  "name": "Corsair Gaming, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.27
+ },
+ {
   "symbol": "LKFN",
   "name": "Lakeland Financial Corporation",
   "sector": "金融",
@@ -19744,16 +19764,6 @@
   "symbol": "ALX",
   "name": "Alexander's, Inc.",
   "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.26
- },
- {
-  "symbol": "CRSR",
-  "name": "Corsair Gaming, Inc.",
-  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -19811,29 +19821,9 @@
   "mcap_b": 1.25
  },
  {
-  "symbol": "TH",
-  "name": "Target Hospitality Corp.",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.25
- },
- {
   "symbol": "TNC",
   "name": "Tennant Company",
   "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.25
- },
- {
-  "symbol": "UFCS",
-  "name": "United Fire Group, Inc.",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -19961,6 +19951,16 @@
   "mcap_b": 1.23
  },
  {
+  "symbol": "UFCS",
+  "name": "United Fire Group, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.23
+ },
+ {
   "symbol": "UVE",
   "name": "Universal Insurance Holdings, Inc.",
   "sector": "金融",
@@ -20001,9 +20001,9 @@
   "mcap_b": 1.22
  },
  {
-  "symbol": "HLIT",
-  "name": "Harmonic Inc.",
-  "sector": "科技",
+  "symbol": "PNTG",
+  "name": "Pennant Group Inc",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -20034,6 +20034,16 @@
   "symbol": "VOR",
   "name": "Vor Biopharma, Inc.",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.22
+ },
+ {
+  "symbol": "WABC",
+  "name": "Westamerica Bancorporation",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -20081,9 +20091,9 @@
   "mcap_b": 1.21
  },
  {
-  "symbol": "PNTG",
-  "name": "Pennant Group Inc",
-  "sector": "醫療保健",
+  "symbol": "HLIT",
+  "name": "Harmonic Inc.",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -20093,16 +20103,6 @@
  {
   "symbol": "TMP",
   "name": "Tompkins Financial Corporation",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.21
- },
- {
-  "symbol": "WABC",
-  "name": "Westamerica Bancorporation",
   "sector": "金融",
   "mkt": "US",
   "indices": [
@@ -20221,6 +20221,16 @@
   "mcap_b": 1.19
  },
  {
+  "symbol": "BKV",
+  "name": "BKV Corporation",
+  "sector": "能源",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.19
+ },
+ {
   "symbol": "BLBD",
   "name": "Blue Bird Corporation",
   "sector": "非必需消費",
@@ -20261,16 +20271,6 @@
   "mcap_b": 1.19
  },
  {
-  "symbol": "BKV",
-  "name": "BKV Corporation",
-  "sector": "能源",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.18
- },
- {
   "symbol": "AMPX",
   "name": "Amprius Technologies Inc",
   "sector": "工業",
@@ -20294,6 +20294,16 @@
   "symbol": "JBIO",
   "name": "Jade Biosciences, Inc.",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.17
+ },
+ {
+  "symbol": "WLDN",
+  "name": "Willdan Group, Inc.",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -20361,19 +20371,19 @@
   "mcap_b": 1.16
  },
  {
-  "symbol": "WLDN",
-  "name": "Willdan Group, Inc.",
-  "sector": "工業",
+  "symbol": "HBT",
+  "name": "HBT Financial, Inc.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
   ],
-  "mcap_b": 1.16
+  "mcap_b": 1.15
  },
  {
-  "symbol": "HBT",
-  "name": "HBT Financial, Inc.",
-  "sector": "金融",
+  "symbol": "OMER",
+  "name": "Omeros Corporation",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -20389,16 +20399,6 @@
    "RUT"
   ],
   "mcap_b": 1.15
- },
- {
-  "symbol": "OMER",
-  "name": "Omeros Corporation",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.14
  },
  {
   "symbol": "SHLS",
@@ -20474,6 +20474,16 @@
   "symbol": "FMBH",
   "name": "First Mid Bancshares, Inc.",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.12
+ },
+ {
+  "symbol": "PLAB",
+  "name": "Photronics, Inc.",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -20571,16 +20581,6 @@
   "mcap_b": 1.1
  },
  {
-  "symbol": "PLAB",
-  "name": "Photronics, Inc.",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.1
- },
- {
   "symbol": "PUBM",
   "name": "PubMatic, Inc. Class A",
   "sector": "科技",
@@ -20604,16 +20604,6 @@
   "symbol": "GIII",
   "name": "G-III Apparel Group, Ltd.",
   "sector": "必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.09
- },
- {
-  "symbol": "GO",
-  "name": "Grocery Outlet Holding Corp.",
-  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -20654,6 +20644,26 @@
   "symbol": "GNK",
   "name": "Genco Shipping & Trading Ltd",
   "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.08
+ },
+ {
+  "symbol": "GO",
+  "name": "Grocery Outlet Holding Corp.",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.08
+ },
+ {
+  "symbol": "IART",
+  "name": "Integra LifeSciences Holdings Corporation",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -20831,16 +20841,6 @@
   "mcap_b": 1.05
  },
  {
-  "symbol": "IART",
-  "name": "Integra LifeSciences Holdings Corporation",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.04
- },
- {
   "symbol": "OSBC",
   "name": "Old Second Bancorp, Inc.",
   "sector": "金融",
@@ -21011,16 +21011,6 @@
   "mcap_b": 0.99
  },
  {
-  "symbol": "EVER",
-  "name": "EverQuote, Inc. Class A",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.99
- },
- {
   "symbol": "MCB",
   "name": "Metropolitan Bank Holding Corp.",
   "sector": "金融",
@@ -21093,6 +21083,16 @@
  {
   "symbol": "APPS",
   "name": "Digital Turbine, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.97
+ },
+ {
+  "symbol": "EVER",
+  "name": "EverQuote, Inc. Class A",
   "sector": "科技",
   "mkt": "US",
   "indices": [
@@ -21194,16 +21194,6 @@
   "symbol": "MRTN",
   "name": "Marten Transport, Ltd.",
   "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.95
- },
- {
-  "symbol": "VISN",
-  "name": "Vistance Networks, Inc.",
-  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -21341,6 +21331,16 @@
   "mcap_b": 0.93
  },
  {
+  "symbol": "VISN",
+  "name": "Vistance Networks, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.93
+ },
+ {
   "symbol": "FUN",
   "name": "Six Flags Entertainment Corporation",
   "sector": "非必需消費",
@@ -21379,16 +21379,6 @@
    "RUT"
   ],
   "mcap_b": 0.92
- },
- {
-  "symbol": "BLMN",
-  "name": "Bloomin' Brands, Inc.",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.91
  },
  {
   "symbol": "FSBC",
@@ -21531,9 +21521,9 @@
   "mcap_b": 0.9
  },
  {
-  "symbol": "GPRE",
-  "name": "Green Plains Inc.",
-  "sector": "原物料",
+  "symbol": "BLMN",
+  "name": "Bloomin' Brands, Inc.",
+  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -21601,6 +21591,16 @@
   "mcap_b": 0.88
  },
  {
+  "symbol": "LZB",
+  "name": "La-Z-Boy Incorporated",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.88
+ },
+ {
   "symbol": "PSTL",
   "name": "Postal Realty Trust, Inc. Class A",
   "sector": "金融",
@@ -21661,16 +21661,6 @@
   "mcap_b": 0.87
  },
  {
-  "symbol": "LZB",
-  "name": "La-Z-Boy Incorporated",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.87
- },
- {
   "symbol": "MTW",
   "name": "Manitowoc Company, Inc.",
   "sector": "工業",
@@ -21711,16 +21701,6 @@
   "mcap_b": 0.87
  },
  {
-  "symbol": "APEI",
-  "name": "American Public Education, Inc.",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.86
- },
- {
   "symbol": "ASTE",
   "name": "Astec Industries, Inc.",
   "sector": "工業",
@@ -21754,6 +21734,16 @@
   "symbol": "EQBK",
   "name": "Equity Bancshares, Inc. Class A",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.86
+ },
+ {
+  "symbol": "GPRE",
+  "name": "Green Plains Inc.",
+  "sector": "原物料",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -21809,6 +21799,26 @@
    "RUT"
   ],
   "mcap_b": 0.86
+ },
+ {
+  "symbol": "WINA",
+  "name": "Winmark Corporation",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.86
+ },
+ {
+  "symbol": "APEI",
+  "name": "American Public Education, Inc.",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.85
  },
  {
   "symbol": "BTDR",
@@ -21991,14 +22001,14 @@
   "mcap_b": 0.84
  },
  {
-  "symbol": "WINA",
-  "name": "Winmark Corporation",
-  "sector": "非必需消費",
+  "symbol": "CPF",
+  "name": "Central Pacific Financial Corp.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
   ],
-  "mcap_b": 0.84
+  "mcap_b": 0.83
  },
  {
   "symbol": "INN",
@@ -22009,16 +22019,6 @@
    "RUT"
   ],
   "mcap_b": 0.83
- },
- {
-  "symbol": "CPF",
-  "name": "Central Pacific Financial Corp.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.82
  },
  {
   "symbol": "IBEX",
@@ -22041,9 +22041,29 @@
   "mcap_b": 0.82
  },
  {
+  "symbol": "NBBK",
+  "name": "NB Bancorp, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.82
+ },
+ {
   "symbol": "PWP",
   "name": "Perella Weinberg Partners Class A",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.82
+ },
+ {
+  "symbol": "SANA",
+  "name": "Sana Biotechnology, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -22111,19 +22131,9 @@
   "mcap_b": 0.81
  },
  {
-  "symbol": "NBBK",
-  "name": "NB Bancorp, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.81
- },
- {
-  "symbol": "SANA",
-  "name": "Sana Biotechnology, Inc.",
-  "sector": "醫療保健",
+  "symbol": "WEST",
+  "name": "Westrock Coffee Company",
+  "sector": "必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -22194,16 +22204,6 @@
   "symbol": "REPX",
   "name": "Riley Exploration Permian Inc",
   "sector": "能源",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.8
- },
- {
-  "symbol": "WEST",
-  "name": "Westrock Coffee Company",
-  "sector": "必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -22331,6 +22331,16 @@
   "mcap_b": 0.77
  },
  {
+  "symbol": "ONT",
+  "name": "Onterris, Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.77
+ },
+ {
   "symbol": "TRON",
   "name": "Tron Inc.",
   "sector": "非必需消費",
@@ -22374,16 +22384,6 @@
   "symbol": "MGTX",
   "name": "MeiraGTx Holdings Plc",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.76
- },
- {
-  "symbol": "ONT",
-  "name": "Onterris, Inc.",
-  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -22471,6 +22471,16 @@
   "mcap_b": 0.75
  },
  {
+  "symbol": "PRME",
+  "name": "Prime Medicine, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.75
+ },
+ {
   "symbol": "AESI",
   "name": "Atlas Energy Solutions Inc.",
   "sector": "工業",
@@ -22531,9 +22541,9 @@
   "mcap_b": 0.74
  },
  {
-  "symbol": "PRME",
-  "name": "Prime Medicine, Inc.",
-  "sector": "醫療保健",
+  "symbol": "ROCK",
+  "name": "Gibraltar Industries, Inc.",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -22544,16 +22554,6 @@
   "symbol": "CARL",
   "name": "Carlsmed, Inc.",
   "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.73
- },
- {
-  "symbol": "ROCK",
-  "name": "Gibraltar Industries, Inc.",
-  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -22591,6 +22591,16 @@
   "mcap_b": 0.72
  },
  {
+  "symbol": "JBGS",
+  "name": "JBG SMITH Properties",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.72
+ },
+ {
   "symbol": "KRT",
   "name": "Karat Packaging, Inc.",
   "sector": "原物料",
@@ -22611,8 +22621,8 @@
   "mcap_b": 0.72
  },
  {
-  "symbol": "SNDX",
-  "name": "Syndax Pharmaceuticals Inc",
+  "symbol": "RIGL",
+  "name": "Rigel Pharmaceuticals, Inc.",
   "sector": "醫療保健",
   "mkt": "US",
   "indices": [
@@ -22621,9 +22631,9 @@
   "mcap_b": 0.72
  },
  {
-  "symbol": "YEXT",
-  "name": "Yext, Inc.",
-  "sector": "科技",
+  "symbol": "SNDX",
+  "name": "Syndax Pharmaceuticals Inc",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -22691,16 +22701,6 @@
   "mcap_b": 0.71
  },
  {
-  "symbol": "RIGL",
-  "name": "Rigel Pharmaceuticals, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.71
- },
- {
   "symbol": "SGMT",
   "name": "Sagimet Biosciences Inc. Class A",
   "sector": "醫療保健",
@@ -22723,6 +22723,16 @@
  {
   "symbol": "EIG",
   "name": "Employers Holdings, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.7
+ },
+ {
+  "symbol": "FCBC",
+  "name": "First Community Bankshares Inc",
   "sector": "金融",
   "mkt": "US",
   "indices": [
@@ -22754,16 +22764,6 @@
   "symbol": "INR",
   "name": "Infinity Natural Resources, Inc. Class A",
   "sector": "能源",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.7
- },
- {
-  "symbol": "JBGS",
-  "name": "JBG SMITH Properties",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -22804,16 +22804,6 @@
   "symbol": "DAKT",
   "name": "Daktronics, Inc.",
   "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.69
- },
- {
-  "symbol": "FCBC",
-  "name": "First Community Bankshares Inc",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -23041,6 +23031,16 @@
   "mcap_b": 0.67
  },
  {
+  "symbol": "YEXT",
+  "name": "Yext, Inc.",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.67
+ },
+ {
   "symbol": "CLYM",
   "name": "Climb Bio, Inc.",
   "sector": "醫療保健",
@@ -23103,6 +23103,16 @@
  {
   "symbol": "BLZE",
   "name": "Backblaze, Inc. Class A",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.65
+ },
+ {
+  "symbol": "BW",
+  "name": "Babcock & Wilcox Enterprises Inc",
   "sector": "科技",
   "mkt": "US",
   "indices": [
@@ -23241,6 +23251,16 @@
   "mcap_b": 0.64
  },
  {
+  "symbol": "ACDC",
+  "name": "ProFrac Holding Corp. Class A",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.63
+ },
+ {
   "symbol": "BCAL",
   "name": "California BanCorp",
   "sector": "金融",
@@ -23321,26 +23341,6 @@
   "mcap_b": 0.63
  },
  {
-  "symbol": "ACDC",
-  "name": "ProFrac Holding Corp. Class A",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.62
- },
- {
-  "symbol": "AROW",
-  "name": "Arrow Financial Corporation",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.62
- },
- {
   "symbol": "FBYD",
   "name": "Falcon's Beyond Global, Inc. Class A",
   "sector": "工業",
@@ -23391,9 +23391,9 @@
   "mcap_b": 0.62
  },
  {
-  "symbol": "BW",
-  "name": "Babcock & Wilcox Enterprises Inc",
-  "sector": "科技",
+  "symbol": "AROW",
+  "name": "Arrow Financial Corporation",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -23591,6 +23591,16 @@
   "mcap_b": 0.59
  },
  {
+  "symbol": "MATV",
+  "name": "Mativ Holdings, Inc.",
+  "sector": "原物料",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.59
+ },
+ {
   "symbol": "MATW",
   "name": "Matthews International Corporation Class A",
   "sector": "工業",
@@ -23693,16 +23703,6 @@
  {
   "symbol": "KOP",
   "name": "Koppers Holdings Inc.",
-  "sector": "原物料",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.58
- },
- {
-  "symbol": "MATV",
-  "name": "Mativ Holdings, Inc.",
   "sector": "原物料",
   "mkt": "US",
   "indices": [
@@ -23911,16 +23911,6 @@
   "mcap_b": 0.56
  },
  {
-  "symbol": "ODD",
-  "name": "ODDITY Tech Ltd. Class A",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.56
- },
- {
   "symbol": "OFRM",
   "name": "Once Upon a Farm, PBC",
   "sector": "必需消費",
@@ -23951,16 +23941,6 @@
   "mcap_b": 0.56
  },
  {
-  "symbol": "AVBP",
-  "name": "ArriVent BioPharma, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.55
- },
- {
   "symbol": "BSVN",
   "name": "Bank7 Corp.",
   "sector": "金融",
@@ -23981,9 +23961,9 @@
   "mcap_b": 0.55
  },
  {
-  "symbol": "GRPN",
-  "name": "Groupon, Inc.",
-  "sector": "非必需消費",
+  "symbol": "ODD",
+  "name": "ODDITY Tech Ltd. Class A",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -24021,6 +24001,16 @@
   "mcap_b": 0.55
  },
  {
+  "symbol": "AVBP",
+  "name": "ArriVent BioPharma, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.54
+ },
+ {
   "symbol": "EOSE",
   "name": "Eos Energy Enterprises, Inc. Class A",
   "sector": "工業",
@@ -24034,6 +24024,16 @@
   "symbol": "FBIZ",
   "name": "First Business Financial Services, Inc.",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.54
+ },
+ {
+  "symbol": "GRPN",
+  "name": "Groupon, Inc.",
+  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -24221,9 +24221,9 @@
   "mcap_b": 0.52
  },
  {
-  "symbol": "RXT",
-  "name": "Rackspace Technology, Inc.",
-  "sector": "科技",
+  "symbol": "PACB",
+  "name": "Pacific Biosciences of California, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -24331,8 +24331,8 @@
   "mcap_b": 0.51
  },
  {
-  "symbol": "NRDS",
-  "name": "NerdWallet, Inc. Class A",
+  "symbol": "RXT",
+  "name": "Rackspace Technology, Inc.",
   "sector": "科技",
   "mkt": "US",
   "indices": [
@@ -24349,16 +24349,6 @@
    "RUT"
   ],
   "mcap_b": 0.51
- },
- {
-  "symbol": "BWFG",
-  "name": "Bankwell Financial Group, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.5
  },
  {
   "symbol": "CERS",
@@ -24383,16 +24373,6 @@
  {
   "symbol": "EOLS",
   "name": "Evolus, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.5
- },
- {
-  "symbol": "PACB",
-  "name": "Pacific Biosciences of California, Inc.",
   "sector": "醫療保健",
   "mkt": "US",
   "indices": [
@@ -24461,6 +24441,16 @@
   "mcap_b": 0.49
  },
  {
+  "symbol": "BWFG",
+  "name": "Bankwell Financial Group, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.49
+ },
+ {
   "symbol": "FBRT",
   "name": "Franklin BSP Realty Trust, Inc.",
   "sector": "金融",
@@ -24483,6 +24473,16 @@
  {
   "symbol": "LPTH",
   "name": "LightPath Technologies, Inc. Class A",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.49
+ },
+ {
+  "symbol": "NRDS",
+  "name": "NerdWallet, Inc. Class A",
   "sector": "科技",
   "mkt": "US",
   "indices": [
@@ -24661,6 +24661,16 @@
   "mcap_b": 0.48
  },
  {
+  "symbol": "TITN",
+  "name": "Titan Machinery Inc.",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.48
+ },
+ {
   "symbol": "ASMB",
   "name": "Assembly Biosciences, Inc.",
   "sector": "醫療保健",
@@ -24691,6 +24701,16 @@
   "mcap_b": 0.47
  },
  {
+  "symbol": "GSM",
+  "name": "Ferroglobe PLC",
+  "sector": "原物料",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.47
+ },
+ {
   "symbol": "HNRG",
   "name": "Hallador Energy Co",
   "sector": "公用事業",
@@ -24704,16 +24724,6 @@
   "symbol": "LYEL",
   "name": "Lyell Immunopharma, Inc.",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.47
- },
- {
-  "symbol": "MNTN",
-  "name": "MNTN, Inc Class A",
-  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -24744,16 +24754,6 @@
   "symbol": "PDLB",
   "name": "Ponce Financial Group Inc",
   "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.47
- },
- {
-  "symbol": "TITN",
-  "name": "Titan Machinery Inc.",
-  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -24871,6 +24871,16 @@
   "mcap_b": 0.46
  },
  {
+  "symbol": "MNTN",
+  "name": "MNTN, Inc Class A",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.46
+ },
+ {
   "symbol": "NRIM",
   "name": "Northrim BanCorp, Inc.",
   "sector": "金融",
@@ -24954,16 +24964,6 @@
   "symbol": "EVH",
   "name": "Evolent Health Inc Class A",
   "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.45
- },
- {
-  "symbol": "GSM",
-  "name": "Ferroglobe PLC",
-  "sector": "原物料",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -25101,16 +25101,6 @@
   "mcap_b": 0.44
  },
  {
-  "symbol": "UAMY",
-  "name": "United States Antimony Corporation",
-  "sector": "原物料",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.44
- },
- {
   "symbol": "ASPI",
   "name": "ASP Isotopes, Inc.",
   "sector": "工業",
@@ -25124,16 +25114,6 @@
   "symbol": "AVTX",
   "name": "Avalo Therapeutics Inc",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.43
- },
- {
-  "symbol": "CTEV",
-  "name": "Claritev Corporation Class A",
-  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -25234,6 +25214,16 @@
   "symbol": "ADAM",
   "name": "Adamas Trust, Inc.",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.42
+ },
+ {
+  "symbol": "CTEV",
+  "name": "Claritev Corporation Class A",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -25421,16 +25411,6 @@
   "mcap_b": 0.41
  },
  {
-  "symbol": "FPI",
-  "name": "Farmland Partners Inc",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.41
- },
- {
   "symbol": "ILPT",
   "name": "Industrial Logistics Properties Trust",
   "sector": "金融",
@@ -25551,6 +25531,16 @@
   "mcap_b": 0.4
  },
  {
+  "symbol": "FPI",
+  "name": "Farmland Partners Inc",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.4
+ },
+ {
   "symbol": "FSTR",
   "name": "L. B. Foster Company",
   "sector": "工業",
@@ -25604,6 +25594,16 @@
   "symbol": "PBYI",
   "name": "Puma Biotechnology, Inc.",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.4
+ },
+ {
+  "symbol": "UAMY",
+  "name": "United States Antimony Corporation",
+  "sector": "原物料",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -25841,16 +25841,6 @@
   "mcap_b": 0.37
  },
  {
-  "symbol": "CTNM",
-  "name": "Contineum Therapeutics, Inc. Class A",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.37
- },
- {
   "symbol": "NL",
   "name": "NLI Holdings, Inc.",
   "sector": "工業",
@@ -25924,6 +25914,16 @@
   "symbol": "CMCL",
   "name": "Caledonia Mining Corporation PLC",
   "sector": "原物料",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.36
+ },
+ {
+  "symbol": "CTNM",
+  "name": "Contineum Therapeutics, Inc. Class A",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -26401,16 +26401,6 @@
   "mcap_b": 0.33
  },
  {
-  "symbol": "DTIL",
-  "name": "Precision BioSciences, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.33
- },
- {
   "symbol": "KYTX",
   "name": "Kyverna Therapeutics, Inc.",
   "sector": "醫療保健",
@@ -26494,6 +26484,16 @@
   "symbol": "CAL",
   "name": "Caleres, Inc.",
   "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.32
+ },
+ {
+  "symbol": "CSIQ",
+  "name": "Canadian Solar Inc.",
+  "sector": "科技",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -26711,6 +26711,16 @@
   "mcap_b": 0.3
  },
  {
+  "symbol": "DTIL",
+  "name": "Precision BioSciences, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.3
+ },
+ {
   "symbol": "FSBW",
   "name": "FS Bancorp, Inc.",
   "sector": "金融",
@@ -26901,16 +26911,6 @@
   "mcap_b": 0.29
  },
  {
-  "symbol": "CSIQ",
-  "name": "Canadian Solar Inc.",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.29
- },
- {
   "symbol": "EIKN",
   "name": "Eikon Therapeutics, Inc.",
   "sector": "醫療保健",
@@ -27004,16 +27004,6 @@
   "symbol": "OPTX",
   "name": "Syntec Optics Holdings, Inc. Class A",
   "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.29
- },
- {
-  "symbol": "RWT",
-  "name": "Redwood Trust, Inc.",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -27144,6 +27134,16 @@
   "symbol": "OCGN",
   "name": "Ocugen Inc",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.28
+ },
+ {
+  "symbol": "RWT",
+  "name": "Redwood Trust, Inc.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -27331,6 +27331,16 @@
   "mcap_b": 0.27
  },
  {
+  "symbol": "PPIH",
+  "name": "Perma-Pipe International Holdings Inc",
+  "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.27
+ },
+ {
   "symbol": "RNGR",
   "name": "Ranger Energy Services, Inc. Class A",
   "sector": "工業",
@@ -27451,9 +27461,9 @@
   "mcap_b": 0.26
  },
  {
-  "symbol": "LXEO",
-  "name": "Lexeo Therapeutics, Inc.",
-  "sector": "醫療保健",
+  "symbol": "LCNB",
+  "name": "LCNB Corp.",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -27461,9 +27471,9 @@
   "mcap_b": 0.26
  },
  {
-  "symbol": "PPIH",
-  "name": "Perma-Pipe International Holdings Inc",
-  "sector": "工業",
+  "symbol": "LXEO",
+  "name": "Lexeo Therapeutics, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -27584,16 +27594,6 @@
   "symbol": "KRUS",
   "name": "Kura Sushi USA, Inc. Class A",
   "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.25
- },
- {
-  "symbol": "LCNB",
-  "name": "LCNB Corp.",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -28021,26 +28021,6 @@
   "mcap_b": 0.23
  },
  {
-  "symbol": "ALTO",
-  "name": "Alto Ingredients, Inc.",
-  "sector": "原物料",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.22
- },
- {
-  "symbol": "ANGI",
-  "name": "Angi Inc Class A",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.22
- },
- {
   "symbol": "BRT",
   "name": "BRT Apartments Corp",
   "sector": "金融",
@@ -28054,6 +28034,16 @@
   "symbol": "CLPT",
   "name": "ClearPoint Neuro, Inc.",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.22
+ },
+ {
+  "symbol": "DBI",
+  "name": "Designer Brands Inc. Class A",
+  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -28141,9 +28131,9 @@
   "mcap_b": 0.21
  },
  {
-  "symbol": "ANTX",
-  "name": "AN2 Therapeutics, Inc.",
-  "sector": "醫療保健",
+  "symbol": "ALTO",
+  "name": "Alto Ingredients, Inc.",
+  "sector": "原物料",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -28151,9 +28141,19 @@
   "mcap_b": 0.21
  },
  {
-  "symbol": "CCOI",
-  "name": "Cogent Communications Holdings Inc",
-  "sector": "通訊服務",
+  "symbol": "ANGI",
+  "name": "Angi Inc Class A",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.21
+ },
+ {
+  "symbol": "ANTX",
+  "name": "AN2 Therapeutics, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -28301,6 +28301,16 @@
   "mcap_b": 0.2
  },
  {
+  "symbol": "CCOI",
+  "name": "Cogent Communications Holdings Inc",
+  "sector": "通訊服務",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.2
+ },
+ {
   "symbol": "CFBK",
   "name": "CF Bankshares Inc",
   "sector": "金融",
@@ -28313,6 +28323,16 @@
  {
   "symbol": "CYH",
   "name": "Community Health Systems, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.2
+ },
+ {
+  "symbol": "ELMD",
+  "name": "Electromed, Inc.",
   "sector": "醫療保健",
   "mkt": "US",
   "indices": [
@@ -28464,26 +28484,6 @@
   "symbol": "CZWI",
   "name": "Citizens Community Bancorp, Inc.",
   "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.19
- },
- {
-  "symbol": "DBI",
-  "name": "Designer Brands Inc. Class A",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.19
- },
- {
-  "symbol": "ELMD",
-  "name": "Electromed, Inc.",
-  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -28871,6 +28871,16 @@
   "mcap_b": 0.17
  },
  {
+  "symbol": "AP",
+  "name": "Ampco-Pittsburgh Corporation",
+  "sector": "原物料",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.16
+ },
+ {
   "symbol": "BVFL",
   "name": "BV Financial, Inc.",
   "sector": "金融",
@@ -28981,16 +28991,6 @@
   "mcap_b": 0.16
  },
  {
-  "symbol": "LEE",
-  "name": "Lee Enterprises, Incorporated",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.16
- },
- {
   "symbol": "NCMI",
   "name": "National CineMedia, Inc.",
   "sector": "工業",
@@ -29054,16 +29054,6 @@
   "symbol": "ALXO",
   "name": "ALX Oncology Holdings, Inc.",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.15
- },
- {
-  "symbol": "AP",
-  "name": "Ampco-Pittsburgh Corporation",
-  "sector": "原物料",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -29153,6 +29143,16 @@
  {
   "symbol": "LCUT",
   "name": "Lifetime Brands Incorporated",
+  "sector": "非必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.15
+ },
+ {
+  "symbol": "LEE",
+  "name": "Lee Enterprises, Incorporated",
   "sector": "非必需消費",
   "mkt": "US",
   "indices": [
@@ -29254,16 +29254,6 @@
   "symbol": "AMPY",
   "name": "Amplify Energy Corp.",
   "sector": "能源",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.14
- },
- {
-  "symbol": "DOUG",
-  "name": "Douglas Elliman Inc.",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -29413,6 +29403,16 @@
  {
   "symbol": "BHR",
   "name": "Braemar Hotels & Resorts, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.13
+ },
+ {
+  "symbol": "DOUG",
+  "name": "Douglas Elliman Inc.",
   "sector": "金融",
   "mkt": "US",
   "indices": [
@@ -29831,16 +29831,6 @@
   "mcap_b": 0.1
  },
  {
-  "symbol": "DMRC",
-  "name": "Digimarc Corporation",
-  "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.1
- },
- {
   "symbol": "DUOT",
   "name": "Duos Technologies Group Inc",
   "sector": "科技",
@@ -30011,6 +30001,16 @@
   "mcap_b": 0.09
  },
  {
+  "symbol": "DMRC",
+  "name": "Digimarc Corporation",
+  "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.09
+ },
+ {
   "symbol": "FLWS",
   "name": "1-800-FLOWERS.COM, Inc. Class A",
   "sector": "非必需消費",
@@ -30034,6 +30034,16 @@
   "symbol": "LENZ",
   "name": "LENZ Therapeutics, Inc.",
   "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.09
+ },
+ {
+  "symbol": "LOVE",
+  "name": "Lovesac Company",
+  "sector": "非必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -30131,26 +30141,6 @@
   "mcap_b": 0.08
  },
  {
-  "symbol": "LODE",
-  "name": "Comstock Inc.",
-  "sector": "工業",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.08
- },
- {
-  "symbol": "LOVE",
-  "name": "Lovesac Company",
-  "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.08
- },
- {
   "symbol": "ORGO",
   "name": "Organogenesis Holdings, Inc. Class A",
   "sector": "醫療保健",
@@ -30211,6 +30201,16 @@
   "mcap_b": 0.07
  },
  {
+  "symbol": "AVXL",
+  "name": "Anavex Life Sciences Corp.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.07
+ },
+ {
   "symbol": "BDTX",
   "name": "Black Diamond Therapeutics, Inc.",
   "sector": "醫療保健",
@@ -30224,6 +30224,16 @@
   "symbol": "BNAI",
   "name": "Brand Engagement Network Inc.",
   "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.07
+ },
+ {
+  "symbol": "LODE",
+  "name": "Comstock Inc.",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -30274,16 +30284,6 @@
   "symbol": "AMTX",
   "name": "Aemetis, Inc.",
   "sector": "原物料",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.06
- },
- {
-  "symbol": "AVXL",
-  "name": "Anavex Life Sciences Corp.",
-  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
