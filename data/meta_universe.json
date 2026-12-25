@@ -274,7 +274,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 471.73
+  "mcap_b": 476.08
  },
  {
   "symbol": "COST",
@@ -521,17 +521,6 @@
   "mcap_b": 268.37
  },
  {
-  "symbol": "CAT",
-  "name": "Caterpillar Inc.",
-  "sector": "Industrials",
-  "mkt": "US",
-  "indices": [
-   "SP500",
-   "DJI"
-  ],
-  "mcap_b": 268.33
- },
- {
   "symbol": "0005.HK",
   "name": "滙豐控股 (HSBC Holdings plc)",
   "sector": "港股金融",
@@ -541,7 +530,18 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 267.48
+  "mcap_b": 268.34
+ },
+ {
+  "symbol": "CAT",
+  "name": "Caterpillar Inc.",
+  "sector": "Industrials",
+  "mkt": "US",
+  "indices": [
+   "SP500",
+   "DJI"
+  ],
+  "mcap_b": 268.33
  },
  {
   "symbol": "TMO",
@@ -671,7 +671,7 @@
   "indices": [
    "NDX"
   ],
-  "mcap_b": 229.32
+  "mcap_b": 229.65
  },
  {
   "symbol": "LRCX",
@@ -1073,6 +1073,16 @@
   "mcap_b": 143.35
  },
  {
+  "symbol": "IBKR",
+  "name": "Interactive Brokers",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 140.99
+ },
+ {
   "symbol": "BX",
   "name": "Blackstone Inc.",
   "sector": "Financials",
@@ -1093,16 +1103,6 @@
    "HKMB"
   ],
   "mcap_b": 139.87
- },
- {
-  "symbol": "IBKR",
-  "name": "Interactive Brokers",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 139.73
  },
  {
   "symbol": "STX",
@@ -1305,16 +1305,6 @@
   "mcap_b": 120.32
  },
  {
-  "symbol": "GLD",
-  "name": "SPDR 黃金信託 ETF",
-  "sector": "債券/黃金ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 120.24
- },
- {
   "symbol": "SBUX",
   "name": "Starbucks",
   "sector": "Consumer Discretionary",
@@ -1324,6 +1314,16 @@
    "NDX"
   ],
   "mcap_b": 120.17
+ },
+ {
+  "symbol": "GLD",
+  "name": "SPDR 黃金信託 ETF",
+  "sector": "債券/黃金ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 119.38
  },
  {
   "symbol": "BMY",
@@ -2422,7 +2422,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 67.55
+  "mcap_b": 67.67
  },
  {
   "symbol": "BSX",
@@ -2839,7 +2839,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 52.96
+  "mcap_b": 53.13
  },
  {
   "symbol": "TLT",
@@ -3318,6 +3318,16 @@
   "mcap_b": 44.37
  },
  {
+  "symbol": "FER",
+  "name": "Ferrovial N.V. Ordinary Shares",
+  "sector": "Information Technology",
+  "mkt": "US",
+  "indices": [
+   "NDX"
+  ],
+  "mcap_b": 44.25
+ },
+ {
   "symbol": "ROP",
   "name": "Roper Technologies",
   "sector": "Information Technology",
@@ -3339,16 +3349,6 @@
   "mcap_b": 44.22
  },
  {
-  "symbol": "FER",
-  "name": "Ferrovial N.V. Ordinary Shares",
-  "sector": "Information Technology",
-  "mkt": "US",
-  "indices": [
-   "NDX"
-  ],
-  "mcap_b": 44.15
- },
- {
   "symbol": "1276.HK",
   "name": "Jiangsu Hengrui Pharmaceuticals Co., Ltd. Class H",
   "sector": "醫療保健",
@@ -3367,7 +3367,7 @@
   "indices": [
    "NDX"
   ],
-  "mcap_b": 43.7
+  "mcap_b": 43.76
  },
  {
   "symbol": "RKT",
@@ -3668,16 +3668,6 @@
   "mcap_b": 38.71
  },
  {
-  "symbol": "SOXX",
-  "name": "iShares 費城半導體 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 38.61
- },
- {
   "symbol": "SYY",
   "name": "Sysco",
   "sector": "Consumer Staples",
@@ -3707,6 +3697,16 @@
    "HKMB"
   ],
   "mcap_b": 38.41
+ },
+ {
+  "symbol": "SOXX",
+  "name": "iShares 費城半導體 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 38.4
  },
  {
   "symbol": "XLE",
@@ -4221,6 +4221,17 @@
   "mcap_b": 29.87
  },
  {
+  "symbol": "2378.HK",
+  "name": "Prudential plc",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 29.85
+ },
+ {
   "symbol": "6690.HK",
   "name": "海爾智家 (Haier)",
   "sector": "港股工商科技",
@@ -4262,17 +4273,6 @@
    "SP500"
   ],
   "mcap_b": 29.76
- },
- {
-  "symbol": "2378.HK",
-  "name": "Prudential plc",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 29.75
  },
  {
   "symbol": "3288.HK",
@@ -5847,7 +5847,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 17.83
+  "mcap_b": 17.84
  },
  {
   "symbol": "0006.HK",
@@ -6058,7 +6058,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 16.45
+  "mcap_b": 16.44
  },
  {
   "symbol": "GPC",
@@ -6747,16 +6747,6 @@
   "mcap_b": 12.93
  },
  {
-  "symbol": "IGV",
-  "name": "iShares 北美軟件 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 12.9
- },
- {
   "symbol": "1138.HK",
   "name": "COSCO SHIPPING Energy Transportation Co., Ltd. Class H",
   "sector": "工業",
@@ -6823,6 +6813,16 @@
    "HKMB"
   ],
   "mcap_b": 12.77
+ },
+ {
+  "symbol": "IGV",
+  "name": "iShares 北美軟件 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 12.73
  },
  {
   "symbol": "BF-B",
@@ -11603,6 +11603,17 @@
   "mcap_b": 3.8
  },
  {
+  "symbol": "0486.HK",
+  "name": "United Company RUSAL international PJSC",
+  "sector": "原物料",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 3.79
+ },
+ {
   "symbol": "AZZ",
   "name": "AZZ Inc.",
   "sector": "原物料",
@@ -11819,17 +11830,6 @@
    "RUT"
   ],
   "mcap_b": 3.7
- },
- {
-  "symbol": "0486.HK",
-  "name": "United Company RUSAL international PJSC",
-  "sector": "原物料",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 3.69
  },
  {
   "symbol": "1199.HK",
@@ -12657,6 +12657,16 @@
   "mcap_b": 3.27
  },
  {
+  "symbol": "FXI",
+  "name": "iShares 中國大型股 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 3.25
+ },
+ {
   "symbol": "GEF",
   "name": "Greif Inc Class A",
   "sector": "原物料",
@@ -12735,16 +12745,6 @@
    "RUT"
   ],
   "mcap_b": 3.24
- },
- {
-  "symbol": "FXI",
-  "name": "iShares 中國大型股 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 3.22
  },
  {
   "symbol": "INDB",
@@ -16146,26 +16146,6 @@
   "mcap_b": 1.99
  },
  {
-  "symbol": "CENT",
-  "name": "Central Garden & Pet Company",
-  "sector": "必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.99
- },
- {
-  "symbol": "CENTA",
-  "name": "Central Garden & Pet Company Class A",
-  "sector": "必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.99
- },
- {
   "symbol": "LILA",
   "name": "Liberty Latin America Ltd. Class A",
   "sector": "通訊服務",
@@ -16276,6 +16256,26 @@
   "symbol": "ADEA",
   "name": "Adeia Inc.",
   "sector": "科技",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.96
+ },
+ {
+  "symbol": "CENT",
+  "name": "Central Garden & Pet Company",
+  "sector": "必需消費",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.96
+ },
+ {
+  "symbol": "CENTA",
+  "name": "Central Garden & Pet Company Class A",
+  "sector": "必需消費",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -18623,16 +18623,6 @@
   "mcap_b": 1.45
  },
  {
-  "symbol": "GSHD",
-  "name": "Goosehead Insurance, Inc. Class A",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.45
- },
- {
   "symbol": "OMCL",
   "name": "Omnicell, Inc.",
   "sector": "科技",
@@ -18719,6 +18709,16 @@
   "symbol": "CRAI",
   "name": "CRA International, Inc.",
   "sector": "工業",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.44
+ },
+ {
+  "symbol": "GSHD",
+  "name": "Goosehead Insurance, Inc. Class A",
+  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
