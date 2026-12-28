@@ -3329,16 +3329,6 @@
   "mcap_b": 44.78
  },
  {
-  "symbol": "ED",
-  "name": "Consolidated Edison",
-  "sector": "Utilities",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 44.54
- },
- {
   "symbol": "RKT",
   "name": "Rocket Companies",
   "sector": "Financials",
@@ -3387,6 +3377,16 @@
    "NDX"
   ],
   "mcap_b": 44.17
+ },
+ {
+  "symbol": "ED",
+  "name": "Consolidated Edison",
+  "sector": "Utilities",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 43.83
  },
  {
   "symbol": "EBAY",
@@ -6061,16 +6061,6 @@
   "mcap_b": 16.48
  },
  {
-  "symbol": "2800.HK",
-  "name": "盈富基金 (Tracker Fund)",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 16.44
- },
- {
   "symbol": "HST",
   "name": "Host Hotels &amp; Resorts",
   "sector": "Real Estate",
@@ -6079,6 +6069,16 @@
    "SP500"
   ],
   "mcap_b": 16.44
+ },
+ {
+  "symbol": "2800.HK",
+  "name": "盈富基金 (Tracker Fund)",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 16.31
  },
  {
   "symbol": "INVH",
@@ -6420,6 +6420,16 @@
   "mcap_b": 14.93
  },
  {
+  "symbol": "KYMR",
+  "name": "Kymera Therapeutics, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 14.87
+ },
+ {
   "symbol": "0753.HK",
   "name": "Air China Limited Class H",
   "sector": "工業",
@@ -6713,16 +6723,6 @@
    "HKMB"
   ],
   "mcap_b": 13.24
- },
- {
-  "symbol": "KYMR",
-  "name": "Kymera Therapeutics, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 13.08
  },
  {
   "symbol": "1138.HK",
@@ -15374,6 +15374,16 @@
   "mcap_b": 2.21
  },
  {
+  "symbol": "SLS",
+  "name": "SELLAS Life Sciences Group, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.21
+ },
+ {
   "symbol": "VECO",
   "name": "Veeco Instruments Inc.",
   "sector": "科技",
@@ -15799,16 +15809,6 @@
   "symbol": "BLKB",
   "name": "Blackbaud, Inc.",
   "sector": "科技",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 2.1
- },
- {
-  "symbol": "SLS",
-  "name": "SELLAS Life Sciences Group, Inc.",
-  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -23830,6 +23830,16 @@
   "mcap_b": 0.57
  },
  {
+  "symbol": "FVR",
+  "name": "FrontView REIT, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.57
+ },
+ {
   "symbol": "CARE",
   "name": "Carter Bankshares, Inc.",
   "sector": "金融",
@@ -23863,16 +23873,6 @@
   "symbol": "DSGN",
   "name": "Design Therapeutics, Inc.",
   "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.56
- },
- {
-  "symbol": "FVR",
-  "name": "FrontView REIT, Inc.",
-  "sector": "金融",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -24033,6 +24033,16 @@
   "symbol": "BWB",
   "name": "Bridgewater Bancshares, Inc.",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.54
+ },
+ {
+  "symbol": "DMAC",
+  "name": "DiaMedica Therapeutics Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -24993,16 +25003,6 @@
   "symbol": "DIN",
   "name": "Dine Brands Global, Inc.",
   "sector": "非必需消費",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.45
- },
- {
-  "symbol": "DMAC",
-  "name": "DiaMedica Therapeutics Inc.",
-  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
