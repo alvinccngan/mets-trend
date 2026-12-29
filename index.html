@@ -581,7 +581,7 @@
         <div id="br-note" class="text-[10.5px] text-[var(--muted-foreground)]"></div>
       </div>
     </div>
-    <div id="sector-momentum-wrap" class="pt-2.5 mt-2 border-t border-[var(--border)] space-y-2.5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-[var(--foreground)]">🔥 板塊動能（2 週 · 1 月 · 3 月）</div><button id="btn-sector-mom" type="button" class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收合</button></div><div id="sector-momentum-body" class="grid grid-cols-1 lg:grid-cols-2 gap-3"><div id="sec-mom-us" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇺🇸 美股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div><div id="sec-mom-hk" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇭🇰 港股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div></div><div id="sec-mom-commentary" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/70 p-2.5 text-[11.5px] leading-relaxed space-y-1 text-[var(--foreground)] hidden"></div></div></section>
+    <div id="sector-momentum-wrap" class="pt-2.5 mt-2 border-t border-[var(--border)] space-y-2.5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-[var(--foreground)]">🔥 板塊動能（1 週 · 2 週 · 1 月 · 3 月）</div><button id="btn-sector-mom" type="button" class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收合</button></div><div id="sector-momentum-body" class="grid grid-cols-1 lg:grid-cols-2 gap-3"><div id="sec-mom-us" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇺🇸 美股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div><div id="sec-mom-hk" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-2.5 text-xs"><div class="font-bold mb-1.5">🇭🇰 港股細分板塊動能</div><div class="text-[var(--muted-foreground)]">載入中...</div></div></div><div id="sec-mom-commentary" class="rounded-lg border border-[var(--border)] bg-[var(--background)]/70 p-2.5 text-[11.5px] leading-relaxed space-y-1 text-[var(--foreground)] hidden"></div></div></section>
 
     <!-- Header -->
     <header class="hidden">
@@ -747,7 +747,13 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 id="mon-t-nethl" class="text-sm font-bold">🏔️ Net High-Low（52週新高 − 新低）</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 id="mon-t-nethl" class="text-sm font-bold">🏔️ 紐交所 NYSE Net High-Low（52週新高 − 新低）</h3>
+                <div id="mon-nhl-src-bar" class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 text-[10.5px]">
+                  <button data-nhlsrc="NYSE" class="mon-nhlsrc-btn px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer">🏛️ 紐交所 NYSE</button>
+                  <button data-nhlsrc="SCOPE" class="mon-nhlsrc-btn px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer">📊 成分股</button>
+                </div>
+              </div>
               <div class="text-[11px] text-[var(--muted-foreground)]">持續 &gt; 0 為健康多頭擴張；由正轉負或指數創高但 Net H-L 萎縮代表領先轉弱</div>
             </div>
             <div id="mon-hud-nethl" class="text-[11px] font-mono tabular-nums text-[var(--muted-foreground)]"></div>
@@ -4954,6 +4960,7 @@
     let activePage = "radar";   // "radar" | "monitor"
     let monScope = "SP500";     // "SP500" | "NDX" | "HSCI"
     let monRange = "6M";        // "3M" | "6M" | "1Y" | "2Y"
+    let monNetHlSrc = "NYSE";   // "NYSE" | "SCOPE"
     const monHover = { breadth: null, adline: null, adr: null, nethl: null, vix: null, cnn: null, aaii: null };
 
    const _vStrat = document.getElementById("view-strategy"); if (_vStrat) ["strategy-guide", "backtest-highlights", "live-portfolio"].forEach(id => { const el = document.getElementById(id); if (el) _vStrat.appendChild(el); });
@@ -5055,6 +5062,14 @@
 
       const brObj = MARKET_MONITOR.breadth?.[monScope] || MARKET_MONITOR.breadth?.SP500 || {};
       const br = brObj.latest || {};
+      const nyseNhlObj = MARKET_MONITOR.nyse_net_hl || {};
+      const hasNyse = Array.isArray(nyseNhlObj.series) && nyseNhlObj.series.length > 0;
+      const useNyseNhl = hasNyse && monNetHlSrc === "NYSE";
+      document.querySelectorAll(".mon-nhlsrc-btn").forEach(b => {
+        const on = b.dataset.nhlsrc === (useNyseNhl ? "NYSE" : "SCOPE");
+        b.style.background = on ? "var(--primary)" : "transparent";
+        b.style.color = on ? "var(--primary-foreground)" : "var(--foreground)";
+      });
       const vix = MARKET_MONITOR.vix?.latest || {};
       const cnn = (MARKET_MONITOR.cnn || MARKET_MONITOR.cnn_fear_greed)?.latest || {};
       const aaii = MARKET_MONITOR.aaii?.latest || {};
@@ -5067,7 +5082,11 @@
       document.getElementById("mon-t-adline").textContent = `📈 ${scopeLbl} 騰落線 vs ${benchSym}`;
       document.getElementById("mon-t-adr").textContent = `⚖️ ${scopeLbl} 升跌比率（10 日）`;
       const nethlTitleEl = document.getElementById("mon-t-nethl");
-      if (nethlTitleEl) nethlTitleEl.textContent = `🏔️ ${scopeLbl} Net High-Low（52週新高 − 新低）`;
+      if (nethlTitleEl) {
+        nethlTitleEl.textContent = useNyseNhl
+          ? `🏔️ 紐交所 NYSE Net High-Low（52週新高 − 新低）`
+          : `🏔️ ${scopeLbl} Net High-Low（52週新高 − 新低）`;
+      }
       document.getElementById("mon-bench-leg").textContent = `${benchSym} 收市價（右軸）`;
 
       const brReg = br.pct50 == null ? "--"
@@ -5084,12 +5103,13 @@
         : "🔴 短線超賣 (<0.75)";
       const adrCol = br.adr10 >= 1.0 ? "--success" : br.adr10 >= 0.75 ? "--warning" : "--error";
 
-      const nhlVal = br.net_hl;
-      const nhlMa10 = br.net_hl_ma10;
+      const nhlSrc = useNyseNhl ? (nyseNhlObj.latest || {}) : br;
+      const nhlVal = nhlSrc.net_hl;
+      const nhlMa10 = nhlSrc.net_hl_ma10;
       const nhlReg = nhlMa10 == null ? "--"
-        : nhlMa10 >= 10 ? "🟢 多頭擴張"
+        : nhlMa10 >= (useNyseNhl ? 20 : 10) ? "🟢 多頭擴張"
         : nhlMa10 >= 0 ? "🟡 溫和偏多"
-        : nhlMa10 >= -10 ? "🟠 偏弱收縮"
+        : nhlMa10 >= (useNyseNhl ? -20 : -10) ? "🟠 偏弱收縮"
         : "🔴 破底擴散";
       const nhlCol = nhlVal == null ? "--foreground" : nhlVal > 0 ? "--success" : nhlVal < 0 ? "--error" : "--muted-foreground";
 
@@ -5123,12 +5143,12 @@
           sub2: `單日 ADR ${br.adr_day ?? '--'}`,
         },
         {
-          title: `🏔️ Net High-Low (52W)`,
+          title: useNyseNhl ? `🏛️ 紐交所 Net H-L (52W)` : `🏔️ Net High-Low (${scopeLbl.split(' ')[0]})`,
           val: nhlVal != null ? `${nhlVal > 0 ? '+' : ''}${nhlVal}` : "--",
           col: nhlCol,
           badge: nhlReg,
-          sub1: `52週 新高 ${br.nh52 ?? '--'} / 新低 ${br.nl52 ?? '--'}`,
-          sub2: `10日均 ${nhlMa10 != null ? (nhlMa10 > 0 ? '+' : '') + nhlMa10.toFixed(1) : '--'}`,
+          sub1: `52週 新高 ${nhlSrc.nh52 ?? '--'} / 新低 ${nhlSrc.nl52 ?? '--'}`,
+          sub2: `10日均 ${nhlMa10 != null ? (nhlMa10 > 0 ? '+' : '') + nhlMa10.toFixed(1) : '--'}${useNyseNhl && br.net_hl != null ? ` · ${scopeLbl.split(' ')[0]} ${br.net_hl > 0 ? '+' : ''}${br.net_hl}` : ''}`,
         },
         {
           title: `⚡ VIX 恐慌指數`,
@@ -5405,9 +5425,24 @@
       bindMonitorHover("monCanvasAdr", "adr", () => sliceSeriesByRange(MARKET_MONITOR?.breadth?.[monScope]?.series || [], monRange).length, drawMonAdr);
     }
 
+    function _getNetHlRows() {
+      const nyseArr = MARKET_MONITOR?.nyse_net_hl?.series || [];
+      if (monNetHlSrc === "NYSE" && nyseArr.length) {
+        return sliceSeriesByRange(nyseArr, monRange).map(r => ({
+          d: r[0], v: r[1], nh: r[2] ?? 0, nl: r[3] ?? 0, ma10: typeof r[4] === "number" ? r[4] : r[1], bf: null, isNyse: true
+        }));
+      }
+      const brObj = MARKET_MONITOR?.breadth?.[monScope];
+      return sliceSeriesByRange(brObj?.series || [], monRange)
+        .filter(r => r.length >= 11 && typeof r[10] === "number")
+        .map(r => ({
+          d: r[0], v: r[10], nh: r[11] ?? 0, nl: r[12] ?? 0, ma10: typeof r[13] === "number" ? r[13] : r[10], bf: r[9], isNyse: false
+        }));
+    }
+
     function drawMonNetHL() {
       const brObj = MARKET_MONITOR?.breadth?.[monScope];
-      const rows = sliceSeriesByRange(brObj?.series || [], monRange).filter(r => r.length >= 11 && typeof r[10] === "number");
+      const rows = _getNetHlRows();
       const env = setupCanvasCtx("monCanvasNetHL");
       if (!env) return;
       const { ctx, W, H } = env;
@@ -5422,13 +5457,15 @@
         return;
       }
 
-      // Resolve benchmark overlay series (S&P 500 ^GSPC for SP500, HSI ^HSI for HSCI, QQQ for NDX)
+      const isNyse = rows[0].isNyse;
+      // Resolve benchmark overlay series (S&P 500 ^GSPC for NYSE & SP500, HSI ^HSI for HSCI, QQQ for NDX)
       let benchLabel = "標普500";
       let idxMap = null;
-      if (monScope === "SP500") {
+      if (isNyse || monScope === "SP500") {
         benchLabel = "標普500";
         const usSer = MACRO_MONITOR?.regime_3y?.us?.series || [];
         if (usSer.length) idxMap = Object.fromEntries(usSer.map(p => [p[0], p[1]]));
+        else if (BENCH_CLOSES?.SPY?.length) idxMap = Object.fromEntries(BENCH_CLOSES.SPY.map(p => [p[0], p[1]]));
       } else if (monScope === "HSCI") {
         benchLabel = "恒生指數";
         const hkSer = MACRO_MONITOR?.regime_3y?.hk?.series || [];
@@ -5440,20 +5477,20 @@
       if (legEl) legEl.textContent = `${benchLabel}（右軸）`;
 
       const benchVals = rows.map(r => {
-        const v = idxMap && Number.isFinite(idxMap[r[0]]) ? idxMap[r[0]] : r[9];
+        const v = idxMap && Number.isFinite(idxMap[r.d]) ? idxMap[r.d] : r.bf;
         return Number.isFinite(v) ? Number(v) : null;
       });
       const validBench = benchVals.filter(v => v !== null);
 
-      const pad = { top: 12, right: 54, bottom: 22, left: 38 };
+      const pad = { top: 12, right: 54, bottom: 22, left: 42 };
       const plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
       const xOf = i => pad.left + (i / Math.max(rows.length - 1, 1)) * plotW;
       const colMuted = cssVar("--muted-foreground", "#475569");
       const colBorder = cssVar("--border", "#e2e8f0");
 
       // Auto-adjusted asymmetric Left Y-axis for Net High-Low (always includes 0, fitted tightly to visible range)
-      const vals = rows.map(r => r[10]);
-      const ma10s = rows.map(r => (typeof r[13] === "number" ? r[13] : r[10]));
+      const vals = rows.map(r => r.v);
+      const ma10s = rows.map(r => r.ma10);
       const rawMin = Math.min(0, ...vals, ...ma10s);
       const rawMax = Math.max(0, ...vals, ...ma10s);
       const rawSpan = Math.max(8, rawMax - rawMin);
@@ -5503,12 +5540,12 @@
       ctx.beginPath(); ctx.moveTo(pad.left, y0); ctx.lineTo(W - pad.right, y0); ctx.stroke();
       ctx.restore();
 
-      drawXAxisDates(ctx, rows, xOf, H, pad.bottom, colMuted);
+      drawXAxisDates(ctx, rows.map(r => [r.d]), xOf, H, pad.bottom, colMuted);
 
       // Net High-Low daily histogram bars
       const bw = Math.max(1.5, plotW / rows.length * 0.68);
       rows.forEach((r, i) => {
-        const v = r[10];
+        const v = r.v;
         const yv = yOf(v);
         ctx.fillStyle = v >= 0 ? "rgba(22,163,74,0.52)" : "rgba(220,38,38,0.52)";
         if (v >= 0) ctx.fillRect(xOf(i) - bw / 2, yv, bw, Math.max(1, y0 - yv));
@@ -5545,7 +5582,7 @@
       // Interactive hover crosshair & HUD
       const hi = monHover.nethl != null ? Math.min(rows.length - 1, monHover.nethl) : rows.length - 1;
       const r = rows[hi];
-      const vHi = r[10], nhHi = r[11] ?? 0, nlHi = r[12] ?? 0, maHi = ma10s[hi], bHi = benchVals[hi];
+      const vHi = r.v, nhHi = r.nh, nlHi = r.nl, maHi = r.ma10, bHi = benchVals[hi];
       if (monHover.nethl != null) {
         const hx = xOf(hi);
         ctx.save(); ctx.strokeStyle = colMuted; ctx.setLineDash([3, 3]);
@@ -5557,11 +5594,12 @@
       }
       if (hudEl) {
         const cTxt = vHi >= 0 ? "#16a34a" : "#dc2626";
+        const srcTag = isNyse ? "NYSE " : "";
         const bTxt = bHi !== null ? ` · <span style="color:#d97706">${benchLabel} ${bHi >= 1000 ? bHi.toLocaleString(undefined, { maximumFractionDigits: 1 }) : bHi.toFixed(2)}</span>` : "";
         hudEl.innerHTML =
-          `<strong>${r[0]}</strong> · <span style="color:${cTxt}">淨新高 ${vHi >= 0 ? '+' : ''}${vHi}</span> (${nhHi}/${nlHi}) · <span style="color:#4f46e5">10日均 ${maHi >= 0 ? '+' : ''}${maHi.toFixed(1)}</span>${bTxt}`;
+          `<strong>${r.d}</strong> · <span style="color:${cTxt}">${srcTag}淨新高 ${vHi >= 0 ? '+' : ''}${vHi}</span> (${nhHi}/${nlHi}) · <span style="color:#4f46e5">10日均 ${maHi >= 0 ? '+' : ''}${maHi.toFixed(1)}</span>${bTxt}`;
       }
-      bindMonitorHover("monCanvasNetHL", "nethl", () => sliceSeriesByRange(MARKET_MONITOR?.breadth?.[monScope]?.series || [], monRange).filter(x => x.length >= 11 && typeof x[10] === "number").length, drawMonNetHL, 38, 54);
+      bindMonitorHover("monCanvasNetHL", "nethl", () => _getNetHlRows().length, drawMonNetHL, 42, 54);
     }
 
     function drawMonVix() {
@@ -5753,7 +5791,13 @@
 
     document.querySelectorAll(".mon-scope-btn").forEach(b => b.addEventListener("click", () => {
       monScope = b.dataset.mscope;
+      monNetHlSrc = (monScope === "HSCI") ? "SCOPE" : "NYSE";
       monHover.breadth = monHover.adline = monHover.adr = monHover.nethl = null;
+      renderMarketMonitor();
+    }));
+    document.querySelectorAll(".mon-nhlsrc-btn").forEach(b => b.addEventListener("click", () => {
+      monNetHlSrc = b.dataset.nhlsrc;
+      monHover.nethl = null;
       renderMarketMonitor();
     }));
     document.querySelectorAll(".mon-range-btn").forEach(b => b.addEventListener("click", () => {
@@ -8252,7 +8296,7 @@
       if (banner && F) { const worst = (F.us.tone === "off" || F.hk.tone === "off") ? "off" : (F.us.tone === "on" && F.hk.tone === "on") ? "on" : "warn"; banner.style.borderColor = toneStyle(worst).bd; }
       if (SUMMARY && SUMMARY.stocks) renderMarketOverview();
     }
-    async function fetchChartReturns(sym) { try { const v = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : ""; const res = await fetch("./data/charts/" + encodeURIComponent(sym) + ".json" + v); if (!res.ok) return [null, null, null]; const data = await res.json(); const allC = (data.preC || []).concat((data.bars || []).map(b => b[4])).filter(x => Number.isFinite(x)); const n = allC.length; if (n < 2) return [null, null, null]; const c0 = allC[n - 1]; const calc = d => (n > d && allC[n - 1 - d] !== 0) ? ((c0 - allC[n - 1 - d]) / allC[n - 1 - d]) * 100 : null; return [calc(10), calc(21), calc(63)]; } catch (_) { return [null, null, null]; } }
+    async function fetchChartReturns(sym) { try { const v = typeof SUMMARY !== "undefined" && (SUMMARY?.meta?.built_utc || SUMMARY?.meta?.market_date) ? "?v=" + encodeURIComponent(SUMMARY.meta.built_utc || SUMMARY.meta.market_date) : ""; const res = await fetch("./data/charts/" + encodeURIComponent(sym) + ".json" + v); if (!res.ok) return [null, null, null, null]; const data = await res.json(); const allC = (data.preC || []).concat((data.bars || []).map(b => b[4])).filter(x => Number.isFinite(x)); const n = allC.length; if (n < 2) return [null, null, null, null]; const c0 = allC[n - 1]; const calc = d => (n > d && allC[n - 1 - d] !== 0) ? ((c0 - allC[n - 1 - d]) / allC[n - 1 - d]) * 100 : null; return [calc(5), calc(10), calc(21), calc(63)]; } catch (_) { return [null, null, null, null]; } }
     async function renderSectorMomentum() {
       const btn = document.getElementById("btn-sector-mom"), body = document.getElementById("sector-momentum-body");
       if (btn && body && !btn.dataset.bound) {
@@ -8266,8 +8310,8 @@
       }
       const US_SECS = [["XLK","科技"],["SOXX","半導體"],["IGV","軟件"],["XLF","金融"],["XLV","醫療保健"],["XLE","能源"],["XLI","工業"],["XLY","非必需消費"],["XLP","必需消費"],["XLU","公用事業"],["XLB","原材料"],["XLRE","房地產"],["XLC","通訊服務"]];
       const usRows = await Promise.all(US_SECS.map(async ([sym, name]) => {
-        const [r2w, r1m, r3m] = await fetchChartReturns(sym);
-        return { sym, name, r2w, r1m, r3m, clickSym: sym, outliers: [] };
+        const [r1w, r2w, r1m, r3m] = await fetchChartReturns(sym);
+        return { sym, name, r1w, r2w, r1m, r3m, clickSym: sym, outliers: [] };
       }));
       const HSICS_OVERRIDE = {
         "0700.HK":"資訊科技業","9988.HK":"資訊科技業","0981.HK":"資訊科技業","1810.HK":"資訊科技業","9999.HK":"資訊科技業","3690.HK":"資訊科技業","9618.HK":"資訊科技業","0992.HK":"資訊科技業","9888.HK":"資訊科技業","1024.HK":"資訊科技業","2382.HK":"資訊科技業","0285.HK":"資訊科技業",
@@ -8301,7 +8345,7 @@
       };
       let officialHsci = null;
       try {
-        const hv = typeof SUMMARY !== "undefined" && SUMMARY?.meta?.market_date ? "?v=" + encodeURIComponent(SUMMARY.meta.market_date) : "";
+        const hv = "?t=" + Date.now();
         const hRes = await fetch("./data/hsci_industries.json" + hv);
         if (hRes.ok) {
           const hJson = await hRes.json();
@@ -8312,6 +8356,7 @@
         ? officialHsci.industries.map(x => ({
             sym: x.close != null ? `${x.code} · ${Number(x.close).toFixed(0)}` : x.code,
             name: x.name,
+            r1w: Number.isFinite(x.r1w) ? x.r1w : null,
             r2w: x.r2w,
             r1m: x.r1m,
             r3m: x.r3m,
@@ -8322,27 +8367,40 @@
         : await Promise.all(HSICS_LIST.map(async ([name, code]) => {
         const mems = hkStocks.filter(s => mapHsics(s) === name).sort((a, b) => (b.mcap_b || 0) - (a.mcap_b || 0));
         const top = mems.slice(0, 6);
-        if (!top.length) return { sym: code, name, r2w: null, r1m: null, r3m: null, clickSym: "", outliers: [], count: 0 };
+        if (!top.length) return { sym: code, name, r1w: null, r2w: null, r1m: null, r3m: null, clickSym: "", outliers: [], count: 0 };
         const rets = await Promise.all(top.map(s => fetchChartReturns(getSym(s))));
         const ws = top.map(s => Math.max(Number(s.mcap_b) || 1, 1));
-        const r2w = wAvg(rets.map((r, i) => [r[0], ws[i]]));
-        const r1m = wAvg(rets.map((r, i) => [r[1], ws[i]]));
-        const r3m = wAvg(rets.map((r, i) => [r[2], ws[i]]));
+        const r1w = wAvg(rets.map((r, i) => [r[0], ws[i]]));
+        const r2w = wAvg(rets.map((r, i) => [r[1], ws[i]]));
+        const r1m = wAvg(rets.map((r, i) => [r[2], ws[i]]));
+        const r3m = wAvg(rets.map((r, i) => [r[3], ws[i]]));
         const outliers = [];
         top.forEach((s, i) => {
-          const [s2w, s1m] = rets[i];
+          const [, s2w, s1m] = rets[i];
           if (Number.isFinite(s2w) && Number.isFinite(s1m) && s2w >= 15 && s1m <= -12) {
             outliers.push({ sector: name, name: (s.name || "").split(" (")[0] || getSym(s), sym: getSym(s), r2w: s2w, r1m: s1m });
           }
         });
-        return { sym: `${code} · ${mems.length}隻`, name, r2w, r1m, r3m, clickSym: getSym(top[0]), outliers, count: mems.length };
+        return { sym: `${code} · ${mems.length}隻`, name, r1w, r2w, r1m, r3m, clickSym: getSym(top[0]), outliers, count: mems.length };
       }));
-      const momTag = (r2w, r1m, r3m) => {
-        if (!Number.isFinite(r2w)) return ["—", "text-[var(--muted)]"];
-        if (r2w >= 1.5 && (r1m ?? 0) >= 0 && r2w >= (r1m ?? 0) * 0.5) return ["🟢 加速轉強", "text-emerald-600 dark:text-emerald-400"];
-        if (r2w >= 1.0) return ["🟢 轉強反彈", "text-emerald-600 dark:text-emerald-400"];
-        if (r2w <= -1.0 && ((r1m ?? 0) > 1.5 || (r3m ?? 0) > 3.0)) return ["🟠 高位轉弱", "text-amber-600 dark:text-amber-400"];
-        if (r2w <= -1.5) return ["🔴 明顯轉弱", "text-rose-600 dark:text-rose-400"];
+      const momTag = (r1w, r2w, r1m, r3m) => {
+        if (!Number.isFinite(r2w) && !Number.isFinite(r1w)) return ["—", "text-[var(--muted)]"];
+        const w1 = Number.isFinite(r1w) ? r1w : (r2w ?? 0) * 0.5;
+        const w2 = Number.isFinite(r2w) ? r2w : w1;
+        const m1 = r1m ?? 0;
+        const m3 = r3m ?? 0;
+        // Strong multi-timeframe acceleration (1W + 2W + 1M aligned up)
+        if ((w1 >= 1.5 && w2 >= 1.5 && m1 >= 0) || (w1 >= 2.2 && w2 >= 0.5 && m1 >= 1.0)) return ["🚀 強勢加速", "text-emerald-600 dark:text-emerald-400"];
+        // Fresh 1W strength turning up
+        if (w1 >= 1.2 && w2 >= 0) return ["🟢 短線轉強", "text-emerald-600 dark:text-emerald-400"];
+        // Rebound / bottoming bounce (1W snapping up out of negative 2W, or 2W rebounding from negative 1M)
+        if ((w1 >= 1.5 && w2 < 0) || (w2 >= 1.2 && m1 < 0 && w1 >= -0.3)) return ["⚡ 止跌反彈", "text-teal-600 dark:text-teal-400"];
+        // Healthy 1W pullback inside positive 2W & 1M uptrend
+        if (w1 <= -0.8 && w2 >= 0.8 && m1 >= 1.0) return ["🔄 強勢回踩", "text-sky-600 dark:text-sky-400"];
+        // Distribution / rollover from medium-term highs
+        if (((w1 <= -1.0 && w2 <= 0) || w2 <= -1.2) && (m1 > 1.5 || m3 > 3.5)) return ["🟠 高位轉弱", "text-amber-600 dark:text-amber-400"];
+        // Persistent short-term weakness
+        if ((w1 <= -1.2 && w2 <= -0.8) || w2 <= -2.0 || w1 <= -2.5) return ["🔴 明顯轉弱", "text-rose-600 dark:text-rose-400"];
         return ["🟡 震盪", "text-amber-500"];
       };
       const fmt = v => Number.isFinite(v) ? (v >= 0 ? "+" : "") + v.toFixed(1) + "%" : "—";
@@ -8350,16 +8408,17 @@
       const renderCol = (elId, title, rows) => {
         const el = document.getElementById(elId);
         if (!el) return;
-        const sorted = rows.slice().sort((a, b) => (b.r2w ?? -999) - (a.r2w ?? -999));
-        const strong = sorted.filter(r => momTag(r.r2w, r.r1m, r.r3m)[0].startsWith("🟢")).slice(0, 3).map(r => r.name);
-        const weak = sorted.slice().reverse().filter(r => { const t = momTag(r.r2w, r.r1m, r.r3m)[0]; return t.startsWith("🔴") || t.startsWith("🟠"); }).slice(0, 3).map(r => r.name);
+        const scoreKey = r => (Number.isFinite(r.r1w) ? r.r1w * 0.55 : 0) + (Number.isFinite(r.r2w) ? r.r2w * 0.45 : -999);
+        const sorted = rows.slice().sort((a, b) => scoreKey(b) - scoreKey(a));
+        const strong = sorted.filter(r => { const t = momTag(r.r1w, r.r2w, r.r1m, r.r3m)[0]; return t.startsWith("🚀") || t.startsWith("🟢") || t.startsWith("⚡"); }).slice(0, 3).map(r => r.name);
+        const weak = sorted.slice().reverse().filter(r => { const t = momTag(r.r1w, r.r2w, r.r1m, r.r3m)[0]; return t.startsWith("🔴") || t.startsWith("🟠"); }).slice(0, 3).map(r => r.name);
         const summaryHtml = "<div class=\"text-[11px] text-[var(--muted)] mb-2 truncate\" title=\"轉強：" + (strong.length ? strong.join("、") : "無") + " ｜ 轉弱：" + (weak.length ? weak.join("、") : "無") + "\">轉強：<span class=\"text-[var(--foreground)] font-medium\">" + (strong.length ? strong.join("、") : "無") + "</span> ｜ 轉弱：<span class=\"text-[var(--foreground)] font-medium\">" + (weak.length ? weak.join("、") : "無") + "</span></div>";
-        const headHtml = "<div class=\"flex items-center justify-between mb-1\"><div class=\"text-xs font-semibold text-[var(--foreground)]\">" + title + "</div><div class=\"grid grid-cols-4 gap-2 text-[10px] text-[var(--muted)] text-right w-56\"><span>2W</span><span>1M</span><span>3M</span><span>狀態</span></div></div>";
+        const headHtml = "<div class=\"flex items-center justify-between gap-2 mb-1\"><div class=\"text-xs font-semibold text-[var(--foreground)] truncate\">" + title + "</div><div class=\"grid grid-cols-5 gap-1.5 text-[10px] text-[var(--muted)] text-right w-[258px] sm:w-[280px] shrink-0\"><span>1W</span><span>2W</span><span>1M</span><span>3M</span><span>狀態</span></div></div>";
         const rowsHtml = sorted.map(r => {
-          const [tag, tCls] = momTag(r.r2w, r.r1m, r.r3m);
+          const [tag, tCls] = momTag(r.r1w, r.r2w, r.r1m, r.r3m);
           const clickAttr = r.clickSym ? " onclick=\"selectStock('" + r.clickSym + "')\"" : "";
           const curCls = r.clickSym ? " cursor-pointer hover:bg-[var(--muted-bg)]" : "";
-          return "<div" + clickAttr + " class=\"flex items-center justify-between py-1 px-1.5 rounded text-[11px] border-t border-[var(--border)]/50" + curCls + "\"><div class=\"truncate pr-2\"><span class=\"font-medium text-[var(--foreground)]\">" + r.name + "</span> <span class=\"text-[10px] text-[var(--muted)] font-mono\">" + r.sym + "</span></div><div class=\"grid grid-cols-4 gap-2 text-right font-mono w-56 shrink-0\"><span class=\"" + pCls(r.r2w) + "\">" + fmt(r.r2w) + "</span><span class=\"" + pCls(r.r1m) + "\">" + fmt(r.r1m) + "</span><span class=\"" + pCls(r.r3m) + "\">" + fmt(r.r3m) + "</span><span class=\"font-sans text-[10px] " + tCls + "\">" + tag + "</span></div></div>";
+          return "<div" + clickAttr + " class=\"flex items-center justify-between gap-1 py-1 px-1.5 rounded text-[11px] border-t border-[var(--border)]/50" + curCls + "\"><div class=\"truncate pr-1\"><span class=\"font-medium text-[var(--foreground)]\">" + r.name + "</span> <span class=\"text-[10px] text-[var(--muted)] font-mono\">" + r.sym + "</span></div><div class=\"grid grid-cols-5 gap-1.5 text-right font-mono w-[258px] sm:w-[280px] shrink-0\"><span class=\"" + pCls(r.r1w) + "\">" + fmt(r.r1w) + "</span><span class=\"" + pCls(r.r2w) + "\">" + fmt(r.r2w) + "</span><span class=\"" + pCls(r.r1m) + "\">" + fmt(r.r1m) + "</span><span class=\"" + pCls(r.r3m) + "\">" + fmt(r.r3m) + "</span><span class=\"font-sans text-[10px] whitespace-nowrap " + tCls + "\">" + tag + "</span></div></div>";
         }).join("");
         el.innerHTML = headHtml + summaryHtml + rowsHtml;
       };
@@ -8368,15 +8427,15 @@
       const cmtEl = document.getElementById("sec-mom-commentary");
       if (cmtEl) {
         const analyze = (rows) => {
-          const valid = rows.filter(r => Number.isFinite(r.r2w));
-          const leaders = valid.filter(r => (r.r1m ?? 0) > 1 && (r.r3m ?? 0) > 2 && r.r2w >= 0).sort((a, b) => (b.r1m ?? 0) - (a.r1m ?? 0)).slice(0, 3).map(r => r.name);
-          const turning = valid.filter(r => r.r2w >= 1.5 && ((r.r1m ?? 0) < 0 || (r.r3m ?? 0) < 0)).sort((a, b) => b.r2w - a.r2w).slice(0, 3).map(r => r.name);
-          const fading = valid.filter(r => r.r2w <= -1.0 && ((r.r1m ?? 0) > 1.5 || (r.r3m ?? 0) > 3)).sort((a, b) => a.r2w - b.r2w).slice(0, 2).map(r => r.name);
-          const weak = valid.filter(r => r.r2w <= -1.0 && (r.r1m ?? 0) <= 0).sort((a, b) => a.r2w - b.r2w).slice(0, 3).map(r => r.name);
+          const valid = rows.filter(r => Number.isFinite(r.r2w) || Number.isFinite(r.r1w));
+          const accel = valid.filter(r => { const t = momTag(r.r1w, r.r2w, r.r1m, r.r3m)[0]; return t.startsWith("🚀") || t.startsWith("🟢"); }).sort((a, b) => (b.r1w ?? b.r2w ?? 0) - (a.r1w ?? a.r2w ?? 0)).slice(0, 3).map(r => r.name);
+          const turning = valid.filter(r => momTag(r.r1w, r.r2w, r.r1m, r.r3m)[0].startsWith("⚡")).sort((a, b) => (b.r1w ?? b.r2w ?? 0) - (a.r1w ?? a.r2w ?? 0)).slice(0, 3).map(r => r.name);
+          const fading = valid.filter(r => momTag(r.r1w, r.r2w, r.r1m, r.r3m)[0].startsWith("🟠")).sort((a, b) => (a.r1w ?? a.r2w ?? 0) - (b.r1w ?? b.r2w ?? 0)).slice(0, 2).map(r => r.name);
+          const weak = valid.filter(r => momTag(r.r1w, r.r2w, r.r1m, r.r3m)[0].startsWith("🔴")).sort((a, b) => (a.r1w ?? a.r2w ?? 0) - (b.r1w ?? b.r2w ?? 0)).slice(0, 3).map(r => r.name);
           const parts = [];
-          if (leaders.length) parts.push(`${leaders.join("、")}持續領先`);
-          if (turning.length) parts.push(`轉強／止跌跡象見於${turning.join("、")}`);
-          if (fading.length) parts.push(`${fading.join("、")}高位回吐`);
+          if (accel.length) parts.push(`${accel.join("、")}近週強勢領先`);
+          if (turning.length) parts.push(`止跌反彈見於${turning.join("、")}`);
+          if (fading.length) parts.push(`${fading.join("、")}高位轉弱回吐`);
           if (weak.length) parts.push(`${weak.join("、")}持續偏弱`);
           return parts.length ? parts.join("；") + "。" : "各板塊短線窄幅震盪，未見明顯單邊輪動。";
         };
@@ -8391,7 +8450,7 @@
         hkDeadCat.slice(0, 1).forEach(r => {
           tips.push(`${r.name}兩週 ${fmt(r.r2w)} 但一個月仍 ${fmt(r.r1m)}，屬跌深反彈，仍需觀察能否站穩`);
         });
-        tips.push(officialHsci ? "港股行業表現完全採用官方 12 隻恒生綜合行業分類指數（HSCI*）計算" : `港股行業表現按 HSCI ${hkStocks.length} 隻成分股（每行業頭 6 大市值加權）編製，未納入 HSCI 宇宙嘅新股／題材股（如 MiniMax、智譜等）動能表未包`);
+        tips.push(officialHsci ? "港股行業表現完全採用官方 12 隻恒生綜合行業分類指數（HSCI*）計算，狀態已同步納入近 1 週動能拐點" : `港股行業表現按 HSCI ${hkStocks.length} 隻成分股（每行業頭 6 大市值加權）編製，未納入 HSCI 宇宙嘅新股／題材股（如 MiniMax、智譜等）動能表未包`);
         cmtEl.innerHTML = `<div><span class="font-bold text-[var(--foreground)]">💬 一句判斷：</span><span class="font-medium">港股</span>—${hkSum} <span class="font-medium">美股</span>—${usSum}</div><div class="text-[var(--muted-foreground)]"><span class="font-bold text-[var(--foreground)]">⚠️ 提一提：</span>${tips.join("；")}。</div>`;
         cmtEl.classList.remove("hidden");
       }
