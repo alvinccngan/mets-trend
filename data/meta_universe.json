@@ -200,7 +200,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 784.57
+  "mcap_b": 790.48
  },
  {
   "symbol": "XOM",
@@ -1336,6 +1336,16 @@
   "mcap_b": 116.37
  },
  {
+  "symbol": "XLK",
+  "name": "標普科技行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 115.25
+ },
+ {
   "symbol": "CME",
   "name": "CME Group",
   "sector": "Financials",
@@ -1352,16 +1362,6 @@
   "mkt": "US",
   "indices": [
    "SP500"
-  ],
-  "mcap_b": 114.74
- },
- {
-  "symbol": "XLK",
-  "name": "標普科技行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
   ],
   "mcap_b": 114.74
  },
@@ -3081,6 +3081,16 @@
   "mcap_b": 49.48
  },
  {
+  "symbol": "XLF",
+  "name": "標普金融行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 49.45
+ },
+ {
   "symbol": "2328.HK",
   "name": "PICC Property & Casualty Co., Ltd. Class H",
   "sector": "金融",
@@ -3090,16 +3100,6 @@
    "HKMB"
   ],
   "mcap_b": 49.17
- },
- {
-  "symbol": "XLF",
-  "name": "標普金融行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 48.98
  },
  {
   "symbol": "WAB",
@@ -3143,6 +3143,16 @@
   "mcap_b": 47.67
  },
  {
+  "symbol": "XLV",
+  "name": "標普醫療保健 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 47.38
+ },
+ {
   "symbol": "KDP",
   "name": "Keurig Dr Pepper",
   "sector": "Consumer Staples",
@@ -3173,16 +3183,6 @@
    "SP500"
   ],
   "mcap_b": 47.06
- },
- {
-  "symbol": "XLV",
-  "name": "標普醫療保健 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 46.94
  },
  {
   "symbol": "MSCI",
@@ -3674,7 +3674,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 38.45
+  "mcap_b": 38.76
  },
  {
   "symbol": "PRU",
@@ -4168,6 +4168,16 @@
   "mcap_b": 30.49
  },
  {
+  "symbol": "XLI",
+  "name": "標普工業行業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 30.37
+ },
+ {
   "symbol": "AEE",
   "name": "Ameren",
   "sector": "Utilities",
@@ -4199,16 +4209,6 @@
    "HKMB"
   ],
   "mcap_b": 30.25
- },
- {
-  "symbol": "XLI",
-  "name": "標普工業行業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 30.22
  },
  {
   "symbol": "CPAY",
@@ -4856,6 +4856,16 @@
   "mcap_b": 24.55
  },
  {
+  "symbol": "XLC",
+  "name": "標普通訊服務 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 24.45
+ },
+ {
   "symbol": "STE",
   "name": "Steris",
   "sector": "Health Care",
@@ -4875,16 +4885,6 @@
    "HKMB"
   ],
   "mcap_b": 24.28
- },
- {
-  "symbol": "XLC",
-  "name": "標普通訊服務 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 24.15
  },
  {
   "symbol": "6936.HK",
@@ -4972,6 +4972,16 @@
   "mcap_b": 23.39
  },
  {
+  "symbol": "XLY",
+  "name": "標普非必需消費 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 23.37
+ },
+ {
   "symbol": "6031.HK",
   "name": "Sany Heavy Industry Co., Ltd. Class H",
   "sector": "工業",
@@ -4993,16 +5003,6 @@
   "mcap_b": 23.3
  },
  {
-  "symbol": "XLY",
-  "name": "標普非必需消費 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 23.27
- },
- {
   "symbol": "INCY",
   "name": "Incyte",
   "sector": "Health Care",
@@ -5013,6 +5013,16 @@
   "mcap_b": 23.25
  },
  {
+  "symbol": "XLU",
+  "name": "標普公用事業 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 23.17
+ },
+ {
   "symbol": "LVS",
   "name": "Las Vegas Sands",
   "sector": "Consumer Discretionary",
@@ -5021,16 +5031,6 @@
    "SP500"
   ],
   "mcap_b": 23.03
- },
- {
-  "symbol": "XLU",
-  "name": "標普公用事業 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 22.96
  },
  {
   "symbol": "Q",
@@ -6102,16 +6102,6 @@
   "mcap_b": 16.32
  },
  {
-  "symbol": "2800.HK",
-  "name": "盈富基金 (Tracker Fund)",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 16.31
- },
- {
   "symbol": "0019.HK",
   "name": "Swire Pacific Limited Class A",
   "sector": "必需消費",
@@ -6174,6 +6164,16 @@
   "mcap_b": 16.08
  },
  {
+  "symbol": "2800.HK",
+  "name": "盈富基金 (Tracker Fund)",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 15.94
+ },
+ {
   "symbol": "2057.HK",
   "name": "ZTO Express",
   "sector": "港股工商科技",
@@ -6215,7 +6215,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 15.48
+  "mcap_b": 15.56
  },
  {
   "symbol": "1308.HK",
@@ -7838,6 +7838,16 @@
   "mcap_b": 8.84
  },
  {
+  "symbol": "XLRE",
+  "name": "標普房地產 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 8.84
+ },
+ {
   "symbol": "2097.HK",
   "name": "MIXUE Group Class H",
   "sector": "非必需消費",
@@ -7857,16 +7867,6 @@
    "RUT"
   ],
   "mcap_b": 8.77
- },
- {
-  "symbol": "XLRE",
-  "name": "標普房地產 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 8.74
  },
  {
   "symbol": "1071.HK",
@@ -8175,6 +8175,16 @@
   "mcap_b": 7.77
  },
  {
+  "symbol": "XLB",
+  "name": "標普原材料 ETF",
+  "sector": "美股行業ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 7.75
+ },
+ {
   "symbol": "AMRX",
   "name": "Amneal Pharmaceuticals, Inc. Class A",
   "sector": "醫療保健",
@@ -8194,16 +8204,6 @@
    "HKMB"
   ],
   "mcap_b": 7.71
- },
- {
-  "symbol": "XLB",
-  "name": "標普原材料 ETF",
-  "sector": "美股行業ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 7.69
  },
  {
   "symbol": "CVLT",
@@ -8395,6 +8395,16 @@
   "mcap_b": 7.29
  },
  {
+  "symbol": "3033.HK",
+  "name": "南方恒生科技 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "HK",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 7.28
+ },
+ {
   "symbol": "TRNO",
   "name": "Terreno Realty Corporation",
   "sector": "金融",
@@ -8433,16 +8443,6 @@
   "indices": [
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 7.21
- },
- {
-  "symbol": "3033.HK",
-  "name": "南方恒生科技 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "HK",
-  "indices": [
-   "ETF"
   ],
   "mcap_b": 7.21
  },
@@ -10572,6 +10572,16 @@
   "mcap_b": 4.52
  },
  {
+  "symbol": "BUG",
+  "name": "Global X 網路安全 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 4.5
+ },
+ {
   "symbol": "FELE",
   "name": "Franklin Electric Co., Inc.",
   "sector": "工業",
@@ -10698,6 +10708,16 @@
   "mcap_b": 4.44
  },
  {
+  "symbol": "KWEB",
+  "name": "KraneShares 中概互聯網 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 4.43
+ },
+ {
   "symbol": "9630.HK",
   "name": "Circuit Fabology Microelectronics Equipment Co.,Ltd. Class H",
   "sector": "工業",
@@ -10727,16 +10747,6 @@
    "RUT"
   ],
   "mcap_b": 4.42
- },
- {
-  "symbol": "KWEB",
-  "name": "KraneShares 中概互聯網 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 4.41
  },
  {
   "symbol": "ITRI",
@@ -10776,16 +10786,6 @@
   "mkt": "US",
   "indices": [
    "RUT"
-  ],
-  "mcap_b": 4.38
- },
- {
-  "symbol": "BUG",
-  "name": "Global X 網路安全 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
   ],
   "mcap_b": 4.38
  },
@@ -14494,6 +14494,16 @@
   "symbol": "LTC",
   "name": "LTC Properties, Inc.",
   "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 2.54
+ },
+ {
+  "symbol": "SES",
+  "name": "SES AI Corporation Class A",
+  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -19105,6 +19115,16 @@
   "mcap_b": 1.37
  },
  {
+  "symbol": "NHP",
+  "name": "National Healthcare Properties, Inc.",
+  "sector": "金融",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 1.37
+ },
+ {
   "symbol": "TSHA",
   "name": "Taysha Gene Therapies, Inc.",
   "sector": "醫療保健",
@@ -19624,16 +19644,6 @@
  {
   "symbol": "ALX",
   "name": "Alexander's, Inc.",
-  "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 1.28
- },
- {
-  "symbol": "NHP",
-  "name": "National Healthcare Properties, Inc.",
   "sector": "金融",
   "mkt": "US",
   "indices": [
@@ -28762,16 +28772,6 @@
   "mcap_b": 0.17
  },
  {
-  "symbol": "KRMD",
-  "name": "KORU Medical Systems, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.17
- },
- {
   "symbol": "LMNR",
   "name": "Limoneira Company",
   "sector": "原物料",
@@ -28895,6 +28895,16 @@
   "symbol": "KGEI",
   "name": "Kolibri Global Energy Inc",
   "sector": "能源",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 0.16
+ },
+ {
+  "symbol": "KRMD",
+  "name": "KORU Medical Systems, Inc.",
+  "sector": "醫療保健",
   "mkt": "US",
   "indices": [
    "RUT"
@@ -29395,16 +29405,6 @@
   "symbol": "SAMG",
   "name": "Silvercrest Asset Management Group Inc. Class A",
   "sector": "金融",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 0.13
- },
- {
-  "symbol": "SES",
-  "name": "SES AI Corporation Class A",
-  "sector": "工業",
   "mkt": "US",
   "indices": [
    "RUT"
