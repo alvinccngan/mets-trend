@@ -412,10 +412,11 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="主導覽">
-        <a href="#features">核心優勢</a>
+        <a href="#features">核心武器</a>
         <a href="#howto">30 秒上手</a>
-        <a href="./index.html#market">大市監察</a>
-        <a href="./index.html#today" class="btn btn-primary btn-sm">進入雷達 →</a>
+        <a href="./index.html#strategy">實時成績單</a>
+        <a href="./index.html#market">大市與宏觀</a>
+        <a href="./index.html" class="btn btn-primary btn-sm">進入今日部署 →</a>
       </nav>
     </div>
   </header>
@@ -426,14 +427,14 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-content">
-          <div class="eyebrow mono">M.E.T.S. · 美港股訊號雷達</div>
-          <h1>多重優勢量化選股</h1>
+          <div class="eyebrow mono">M.E.T.S. · 美港股量化決策雷達</div>
+          <h1>一個網頁，30 秒鎖定今日最強投資機會</h1>
           <p class="hero-lead">
-            每日自動掃描近 3,000 隻美股、港股與 ETF，整合右側趨勢訊號、三維綜合評分、大市風險狀態與資金流向，讓你用 30 秒鎖定當日真正值得關注的強勢標的。
+            每日港美收市後全自動掃描近 3,000 隻標的。從大市 Risk-On/Off 倉位、二級細分賽道輪動，到附帶 180 日形態圖、突破觸發價、今日催化劑與倉位計算的精選 Top 3——用數據取代感覺。
           </p>
           <div class="hero-cta">
-            <a id="cta-enter-radar" href="./index.html#today" class="btn btn-primary">立即開啟訊號雷達 →</a>
-            <a id="cta-market-check" href="./index.html#market" class="btn btn-ghost">查看大市風險狀態</a>
+            <a id="cta-enter-radar" href="./index.html" class="btn btn-primary">立即開啟今日部署 →</a>
+            <a id="cta-track-record" href="./index.html#strategy" class="btn btn-ghost">查看 30 日公開成績單</a>
           </div>
         </div>
       </div>
@@ -443,24 +444,24 @@
     <div class="pulse-wrap">
       <div class="pulse-bar" aria-label="即時市場概覽">
         <div class="pulse-item">
-          <div class="pulse-label">每日覆蓋標的</div>
-          <div id="live-total" class="pulse-val mono">2,900+</div>
+          <div class="pulse-label">每日量化覆蓋</div>
+          <div id="live-total" class="pulse-val mono">2,900+ 隻</div>
           <div class="pulse-sub">美股・港股・核心 ETF</div>
-        </div>
-        <div class="pulse-item">
-          <div class="pulse-label">🇭🇰 港股大市狀態</div>
-          <div id="live-hk-reg" class="pulse-val">載入中...</div>
-          <div class="pulse-sub">綜合市寬・波幅・匯率</div>
         </div>
         <div class="pulse-item">
           <div class="pulse-label">🇺🇸 美股大市狀態</div>
           <div id="live-us-reg" class="pulse-val">載入中...</div>
-          <div class="pulse-sub">綜合市寬・VIX・信用利差</div>
+          <div id="live-us-sub" class="pulse-sub">4 維市寬・VIX・信用利差</div>
         </div>
         <div class="pulse-item">
-          <div class="pulse-label">最新數據收盤日</div>
+          <div class="pulse-label">🇭🇰 港股大市狀態</div>
+          <div id="live-hk-reg" class="pulse-val">載入中...</div>
+          <div id="live-hk-sub" class="pulse-sub">市寬・恒生行業・外資流向</div>
+        </div>
+        <div class="pulse-item">
+          <div class="pulse-label">最新收盤數據</div>
           <div id="live-date" class="pulse-val mono">--</div>
-          <div class="pulse-sub">港美收市後全自動更新</div>
+          <div id="live-perf-sub" class="pulse-sub">每日 16:30 港股・06:30 美股更新</div>
         </div>
       </div>
     </div>
@@ -469,29 +470,39 @@
     <section id="features" class="section">
       <div class="section-head">
         <div class="section-kicker mono">WHY M.E.T.S.</div>
-        <h2>把複雜的市場數據，濃縮成每天看懂的決策畫面</h2>
-        <p class="section-desc">不用盯盤一整天，也不用自己拉十幾個網站對照。所有訊號、評分與風險狀態每日收市後自動算好。</p>
+        <h2>六大實戰武器，幫你唔再 miss 強勢主線與買點</h2>
+        <p class="section-desc">唔使再逐個網站拉表、睇十幾個圖表。每日收市後所有趨勢、板塊輪動、催化劑新聞與避雷日程全部自動計好。</p>
       </div>
       <div class="grid-2">
         <article class="card">
-          <div class="card-num mono">01 / 右側趨勢與風控</div>
-          <h3>只做趨勢確認，自帶動態風險防線</h3>
-          <p>以右側順勢為核心，於圖表清晰標示突破買點、短線異常派貨警號與動態止蝕防線，並支援一鍵疊加「抄底／共振清倉」參考，強勢時坐穩、轉弱時果斷退場。</p>
+          <div class="card-num mono">01 / 二級細分賽道雷達與輪動信號</div>
+          <h3>深入二級行業，搶先捕捉「剛冒起新主線」</h3>
+          <p>唔只睇大板塊，自動拆解至網絡安全、航空航天、航運港口、醫療器械等二級細分賽道，並追蹤排名躍升與「🆕 剛冒起 / 🔥 持續強勢 / ⚠️ 短線過熱 / ❄️ 資金撤離」輪動狀態，一按即見賽道 Top 3 龍頭。</p>
         </article>
         <article class="card">
-          <div class="card-num mono">02 / 三維綜合評分</div>
-          <h3>S 至 D 級量化排名，一眼分辨真龍頭</h3>
-          <p>從「市場動能」、「資金流向」及「基本面與估值」三大維度每日自動評分，配合同步對齊的股價與評分走勢副圖，以及近八個財報期財務數據，快速篩走基本面空殼股。</p>
+          <div class="card-num mono">02 / 180 日形態圖＋精準突破部署</div>
+          <h3>每張精選卡內嵌 180 日走勢、20/50MA 與突破觸發價</h3>
+          <p>無論係「🏆 今日必看 Top 3」、「👑 僅大盤/超大盤 ≥ $50B」定係「🎯 準備突破（預先部署）」，每張卡直接顯示 180 日形態圖、黃色虛線突破觸發價與紅色技術止損位，一眼識別 VCP／杯柄／量縮整理。</p>
         </article>
         <article class="card">
-          <div class="card-num mono">03 / 大市與宏觀雷達</div>
-          <h3>先看大環境順風還是逆風，再決定倉位</h3>
-          <p>即時追蹤港美股市寬、騰落線、VIX、恐懼貪婪指數、美債息與信用利差、六大央行 10 年政策利率，以及 12 隻恒生指數公司官方行業分類指數，掌握資金輪動。</p>
+          <div class="card-num mono">03 / 今日催化劑摘要＋每週避雷日曆</div>
+          <h3>一眼睇清「點解佢升」，同時避開財報與宏觀地雷</h3>
+          <p>每隻精選股自動抓取最新催化劑新聞摘要（業績、投行評級、併購訂單、回購增持）；頁面最頂端常駐 FOMC、CPI、非農倒數，並自動掃描你自選清單 7 個交易日內嘅財報地雷。</p>
         </article>
         <article class="card">
-          <div class="card-num mono">04 / 自選與每日焦點</div>
-          <h3>港美分欄「今日要做咩」＋ 專屬自選警報</h3>
-          <p>每日首頁直接將港股與美股分欄列出「要買、要賣、留意、最強 10 隻」；加入你的自選與持倉後，一旦出現離場或派貨警號立即置頂提醒。</p>
+          <div class="card-num mono">04 / 3 秒自選健檢＋以損定倉計算機</div>
+          <h3>盤後 3 秒體檢持股，一鍵計準買幾多股</h3>
+          <p>加入你的自選及持倉成本，立即掃描邊隻觸發高位派貨或破防線警示；點任何精選股「🧮 計倉位」，自動帶入收市價或突破觸發價與技術止損，即算建議股數、30% 集中度上限與 +3R 分批止盈目標。</p>
+        </article>
+        <article class="card">
+          <div class="card-num mono">05 / 公開 30 日實時薦股成績單</div>
+          <h3>不刪記錄、不挑好表現，透明檢驗勝率與超額 Alpha</h3>
+          <p>每日收市自動歸檔「今日必看 Top 3」與「大盤精選 3 股」之推薦日價格，實時追蹤已結算勝率、平均回報與對比 SPY／恒指的超額 Alpha，並同步公開雙週檢視實證模擬組合實盤曲線。</p>
+        </article>
+        <article class="card">
+          <div class="card-num mono">06 / 大市與宏觀 4 燈風險雷達</div>
+          <h3>先定大環境順逆風與倉位上限，再出手選股</h3>
+          <p>結合市場寬度、NYSE 淨新高新低、VIX、恐懼貪婪、信用利差、EFFR−IORB 流動性與六大央行政策利率，轉化為一目了然的 Risk-On / Neutral / Risk-Off 倉位儀表板。</p>
         </article>
       </div>
     </section>
@@ -500,33 +511,33 @@
     <section id="howto" class="section">
       <div class="section-head">
         <div class="section-kicker mono">30-SECOND WORKFLOW</div>
-        <h2>三步上手：每天只需 3 分鐘的看盤流程</h2>
-        <p class="section-desc">無論你是上班族還是中長線投資者，跟著這三個步驟即可完成每日覆盤。</p>
+        <h2>三步上手：每日盤後 3 分鐘決策流程</h2>
+        <p class="section-desc">無論你是上班族還是波段交易者，打開「今日部署」跟足三個步驟即可完成每日部署。</p>
       </div>
       <div class="steps">
         <div class="step-card">
           <div>
-            <span class="step-badge mono">STEP 01</span>
-            <h3>先睇大市 Risk-On / Risk-Off</h3>
-            <p>打開首頁頂部即可看到港股與美股的風險狀態及半年／1 年／3 年歷史圖。大市順風時積極篩選，逆風時收緊倉位、只聚焦最高評分標的。</p>
+            <span class="step-badge mono">STEP 01 · 定倉位</span>
+            <h3>睇避雷日曆 ＋ 大市 Risk-On / Off</h3>
+            <p>頂部先掃一眼今週重磅宏觀事件與自選財報地雷，再確認港美大市燈號與建議最高總倉位（順風進攻、逆風防守）。</p>
           </div>
-          <a href="./index.html#market" class="step-link">前往大市監察 →</a>
+          <a href="./index.html" class="step-link">打開今日部署 →</a>
         </div>
         <div class="step-card">
           <div>
-            <span class="step-badge mono">STEP 02</span>
-            <h3>睇「今日要做咩」（港美分欄）</h3>
-            <p>直接切換「要買」、「要賣」、「留意」及「最強 10 隻」，港股與美股一目了然；有持股的朋友先看「我的自選／持倉」有無警報。</p>
+            <span class="step-badge mono">STEP 02 · 搵主線與買點</span>
+            <h3>鎖定二級強勢賽道 ＋ Top 3 / 準備突破</h3>
+            <p>點開「🆕 剛冒起」或「🔥 持續強勢」二級賽道，配合「🏆 今日必看 Top 3」與「👑 大盤 ≥ $50B」雙榜共振標記、180 日形態圖與催化劑，挑出 1–3 隻焦點股。</p>
           </div>
-          <a href="./index.html#today" class="step-link">打開今日焦點 →</a>
+          <a href="./index.html" class="step-link">查看今日精選 →</a>
         </div>
         <div class="step-card">
           <div>
-            <span class="step-badge mono">STEP 03</span>
-            <h3>點入個股睇 K 線、評分與財報</h3>
-            <p>點擊任何代號即時跳轉互動 K 線圖，查看阻力位、支撐位、風險防線、評分走勢及近八期財報診斷，做好風險計算再行動。</p>
+            <span class="step-badge mono">STEP 03 · 算倉位與追蹤</span>
+            <h3>3 秒健檢自選 ＋ 以損定倉設好單</h3>
+            <p>點擊「🧮 計倉位」自動帶入突破觸發價與止損價計好買入股數，加入自選後每日自動監察破位、派貨與財報風險。</p>
           </div>
-          <a href="./index.html" class="step-link">立即查股睇圖 →</a>
+          <a href="./index.html#watchlist" class="step-link">前往自選與倉位 →</a>
         </div>
       </div>
     </section>
@@ -535,31 +546,39 @@
     <section class="cta-box">
       <div class="cta-inner">
         <div>
-          <h2>準備好用數據取代感覺？</h2>
-          <p>無需註冊、即開即用。每日港股及美股收市後全自動更新，免費開放瀏覽。</p>
+          <h2>準備好用量化紀律取代感覺？</h2>
+          <p>每日香港時間 16:30（港股收市）及 06:30（美股收市）全自動更新，即時查閱今日部署與 30 日公開成績單。</p>
         </div>
-        <a id="cta-bottom-enter" href="./index.html#today" class="btn btn-primary">馬上體驗多重優勢量化選股 →</a>
+        <a id="cta-bottom-enter" href="./index.html" class="btn btn-primary">馬上進入多重優勢量化雷達 →</a>
       </div>
     </section>
   </main>
 
   <footer>
     <div>多重優勢量化選股｜美港股訊號雷達 M.E.T.S. · 每日自動更新</div>
-    <div>免責聲明：本網站所有數據、評分與訊號僅供研究參考，不構成任何投資建議或要約。</div>
+    <div>免責聲明：本網站所有數據、評分與訊號僅供量化研究參考，不構成任何個人化投資建議或要約。</div>
   </footer>
 
   <script>
     (async function loadLivePulse() {
       try {
-        const [sRes, mRes] = await Promise.all([
-          fetch(`./data/summary.json?t=${Date.now()}`).catch(() => null),
-          fetch(`./data/macro_monitor.json?t=${Date.now()}`).catch(() => null),
+        const ts = Date.now();
+        const [lRes, mRes] = await Promise.all([
+          fetch(`./data/deploy_lite.json?t=${ts}`).catch(() => null),
+          fetch(`./data/macro_monitor.json?t=${ts}`).catch(() => null),
         ]);
-        if (sRes && sRes.ok) {
-          const s = await sRes.json();
-          const tot = s?.meta?.counts?.total || (s?.stocks || []).length;
+        if (lRes && lRes.ok) {
+          const l = await lRes.json();
+          const tot = l?.meta?.counts?.total;
           if (tot) document.getElementById("live-total").textContent = tot.toLocaleString() + " 隻";
-          if (s?.meta?.market_date) document.getElementById("live-date").textContent = s.meta.market_date;
+          const usDt = l?.deploy?.us?.latest_date || l?.meta?.market_date;
+          const hkDt = l?.deploy?.hk?.latest_date || "";
+          if (usDt) document.getElementById("live-date").textContent = hkDt && hkDt !== usDt ? `${usDt.slice(5)} / ${hkDt.slice(5)}` : usDt;
+          const pf = l?.picks_perf?.us?.top4;
+          if (pf && pf.valid_n > 0) {
+            const sub = document.getElementById("live-perf-sub");
+            if (sub) sub.textContent = `美股精選已結算勝率 ${pf.win_rate.toFixed(0)}% · Alpha ${pf.alpha >= 0 ? "+" : ""}${(pf.alpha || 0).toFixed(2)}%`;
+          }
         }
         if (mRes && mRes.ok) {
           const m = await mRes.json();
