@@ -518,7 +518,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 270.87
+  "mcap_b": 269.85
  },
  {
   "symbol": "TXN",
@@ -683,7 +683,7 @@
   "indices": [
    "NDX"
   ],
-  "mcap_b": 231.09
+  "mcap_b": 230.19
  },
  {
   "symbol": "0941.HK",
@@ -1106,16 +1106,6 @@
   "mcap_b": 139.23
  },
  {
-  "symbol": "IBKR",
-  "name": "Interactive Brokers",
-  "sector": "Financials",
-  "mkt": "US",
-  "indices": [
-   "SP500"
-  ],
-  "mcap_b": 139.2
- },
- {
   "symbol": "CB",
   "name": "Chubb Limited",
   "sector": "Financials",
@@ -1124,6 +1114,16 @@
    "SP500"
   ],
   "mcap_b": 139.0
+ },
+ {
+  "symbol": "IBKR",
+  "name": "Interactive Brokers",
+  "sector": "Financials",
+  "mkt": "US",
+  "indices": [
+   "SP500"
+  ],
+  "mcap_b": 138.93
  },
  {
   "symbol": "2318.HK",
@@ -2404,17 +2404,6 @@
   "mcap_b": 68.55
  },
  {
-  "symbol": "0945.HK",
-  "name": "Manulife Financial Corporation",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 68.2
- },
- {
   "symbol": "BSX",
   "name": "Boston Scientific",
   "sector": "Health Care",
@@ -2423,6 +2412,17 @@
    "SP500"
   ],
   "mcap_b": 68.18
+ },
+ {
+  "symbol": "0945.HK",
+  "name": "Manulife Financial Corporation",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 67.92
  },
  {
   "symbol": "TRGP",
@@ -2818,7 +2818,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 53.45
+  "mcap_b": 53.24
  },
  {
   "symbol": "OXY",
@@ -2851,6 +2851,16 @@
   "mcap_b": 52.84
  },
  {
+  "symbol": "TLT",
+  "name": "iShares 20年+美國國債 ETF",
+  "sector": "債券/黃金ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 52.4
+ },
+ {
   "symbol": "KEYS",
   "name": "Keysight Technologies",
   "sector": "Information Technology",
@@ -2859,16 +2869,6 @@
    "SP500"
   ],
   "mcap_b": 52.35
- },
- {
-  "symbol": "TLT",
-  "name": "iShares 20年+美國國債 ETF",
-  "sector": "債券/黃金ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 52.32
  },
  {
   "symbol": "2475.HK",
@@ -3336,7 +3336,7 @@
   "indices": [
    "NDX"
   ],
-  "mcap_b": 44.64
+  "mcap_b": 44.46
  },
  {
   "symbol": "YUM",
@@ -3376,7 +3376,7 @@
   "indices": [
    "NDX"
   ],
-  "mcap_b": 44.19
+  "mcap_b": 44.02
  },
  {
   "symbol": "ED",
@@ -3708,16 +3708,6 @@
   "mcap_b": 37.75
  },
  {
-  "symbol": "SOXX",
-  "name": "iShares 費城半導體 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 37.75
- },
- {
   "symbol": "PEG",
   "name": "Public Service Enterprise Group",
   "sector": "Utilities",
@@ -3737,6 +3727,16 @@
    "HKMB"
   ],
   "mcap_b": 37.54
+ },
+ {
+  "symbol": "SOXX",
+  "name": "iShares 費城半導體 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 37.48
  },
  {
   "symbol": "EL",
@@ -4241,17 +4241,6 @@
   "mcap_b": 29.86
  },
  {
-  "symbol": "2378.HK",
-  "name": "Prudential plc",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 29.83
- },
- {
   "symbol": "6690.HK",
   "name": "海爾智家 (Haier)",
   "sector": "港股工商科技",
@@ -4263,6 +4252,17 @@
    "HKMB"
   ],
   "mcap_b": 29.83
+ },
+ {
+  "symbol": "2378.HK",
+  "name": "Prudential plc",
+  "sector": "金融",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 29.72
  },
  {
   "symbol": "CPRT",
@@ -4844,18 +4844,6 @@
   "mcap_b": 24.66
  },
  {
-  "symbol": "1109.HK",
-  "name": "華潤置地 (China Resources Land Limited)",
-  "sector": "港股地產",
-  "mkt": "HK",
-  "indices": [
-   "HSI",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 24.55
- },
- {
   "symbol": "XLC",
   "name": "標普通訊服務 ETF",
   "sector": "美股行業ETF",
@@ -4896,6 +4884,18 @@
    "HKMB"
   ],
   "mcap_b": 24.14
+ },
+ {
+  "symbol": "1109.HK",
+  "name": "華潤置地 (China Resources Land Limited)",
+  "sector": "港股地產",
+  "mkt": "HK",
+  "indices": [
+   "HSI",
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 23.95
  },
  {
   "symbol": "CHTR",
@@ -6790,6 +6790,16 @@
   "mcap_b": 12.96
  },
  {
+  "symbol": "IGV",
+  "name": "iShares 北美軟件 ETF",
+  "sector": "主題/商品ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 12.89
+ },
+ {
   "symbol": "0316.HK",
   "name": "東方海外國際 (Orient Overseas (International) Limited)",
   "sector": "港股工商科技",
@@ -6798,16 +6808,6 @@
    "HSI",
    "HSCI",
    "HKMB"
-  ],
-  "mcap_b": 12.83
- },
- {
-  "symbol": "IGV",
-  "name": "iShares 北美軟件 ETF",
-  "sector": "主題/商品ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
   ],
   "mcap_b": 12.83
  },
@@ -8480,6 +8480,16 @@
   "mcap_b": 7.11
  },
  {
+  "symbol": "ERAS",
+  "name": "Erasca, Inc.",
+  "sector": "醫療保健",
+  "mkt": "US",
+  "indices": [
+   "RUT"
+  ],
+  "mcap_b": 7.11
+ },
+ {
   "symbol": "MOS",
   "name": "Mosaic Company (The)",
   "sector": "Materials",
@@ -8534,18 +8544,6 @@
   "mcap_b": 7.07
  },
  {
-  "symbol": "9660.HK",
-  "name": "Horizon Robotics Class B",
-  "sector": "科技",
-  "mkt": "HK",
-  "indices": [
-   "HSTECH",
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 7.06
- },
- {
   "symbol": "HUT",
   "name": "Hut 8 Corp.",
   "sector": "科技",
@@ -8561,6 +8559,18 @@
   "sector": "原物料",
   "mkt": "HK",
   "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 7.03
+ },
+ {
+  "symbol": "9660.HK",
+  "name": "Horizon Robotics Class B",
+  "sector": "科技",
+  "mkt": "HK",
+  "indices": [
+   "HSTECH",
    "HSCI",
    "HKMB"
   ],
@@ -8800,16 +8810,6 @@
    "RUT"
   ],
   "mcap_b": 6.66
- },
- {
-  "symbol": "ERAS",
-  "name": "Erasca, Inc.",
-  "sector": "醫療保健",
-  "mkt": "US",
-  "indices": [
-   "RUT"
-  ],
-  "mcap_b": 6.65
  },
  {
   "symbol": "TTAN",
@@ -9398,7 +9398,7 @@
    "HSCI",
    "HKMB"
   ],
-  "mcap_b": 5.55
+  "mcap_b": 5.54
  },
  {
   "symbol": "NOVT",
@@ -11409,17 +11409,6 @@
   "mcap_b": 3.91
  },
  {
-  "symbol": "0486.HK",
-  "name": "United Company RUSAL international PJSC",
-  "sector": "原物料",
-  "mkt": "HK",
-  "indices": [
-   "HSCI",
-   "HKMB"
-  ],
-  "mcap_b": 3.9
- },
- {
   "symbol": "CNR",
   "name": "Core Natural Resources, Inc.",
   "sector": "能源",
@@ -11530,6 +11519,17 @@
    "RUT"
   ],
   "mcap_b": 3.82
+ },
+ {
+  "symbol": "0486.HK",
+  "name": "United Company RUSAL international PJSC",
+  "sector": "原物料",
+  "mkt": "HK",
+  "indices": [
+   "HSCI",
+   "HKMB"
+  ],
+  "mcap_b": 3.81
  },
  {
   "symbol": "FLG",
@@ -12737,16 +12737,6 @@
   "mcap_b": 3.25
  },
  {
-  "symbol": "FXI",
-  "name": "iShares 中國大型股 ETF",
-  "sector": "中港主題ETF",
-  "mkt": "US",
-  "indices": [
-   "ETF"
-  ],
-  "mcap_b": 3.25
- },
- {
   "symbol": "KAI",
   "name": "Kadant Inc.",
   "sector": "工業",
@@ -12765,6 +12755,16 @@
    "RUT"
   ],
   "mcap_b": 3.25
+ },
+ {
+  "symbol": "FXI",
+  "name": "iShares 中國大型股 ETF",
+  "sector": "中港主題ETF",
+  "mkt": "US",
+  "indices": [
+   "ETF"
+  ],
+  "mcap_b": 3.24
  },
  {
   "symbol": "GRDN",
