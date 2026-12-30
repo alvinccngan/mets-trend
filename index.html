@@ -355,7 +355,7 @@
               <div>
                 <div class="text-sm font-bold text-[var(--foreground)]">🇺🇸 美股實證模擬組合（US · 最多 5 股滿倉版）</div>
                 <div id="mp-us-kpi" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">
-                  5 年回測：年化 +43.5% · 最大回撤 -24.7% · 夏普 1.67（vs SPY +10.3% / -24.5%）
+                  5 年去偏差回測（歷史市值 ≥$10B · T+1 開盤）：年化 +22.9% · 最大回撤 -30.3% · 夏普 0.83（vs SPY +10.3% / -24.5%）
                 </div>
               </div>
               <div id="mp-us-alloc" class="text-right font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">計算倉位...</div>
@@ -380,7 +380,7 @@
               </div>
               <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 space-y-1">
                 <div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
-                  <span class="font-bold text-[var(--foreground)]">📈 近 5 年每日收益曲線（美股 US vs SPY，基期=100）</span>
+                  <span class="font-bold text-[var(--foreground)]">📈 近 5 年去偏差收益曲線（美股 US vs SPY · T+1 開盤）</span>
                   <span id="mp-us-curve-hud" class="font-mono text-[var(--muted-foreground)] tabular-nums">載入收益曲線...</span>
                 </div>
                 <div class="relative w-full h-[135px]">
@@ -414,7 +414,7 @@
               <div>
                 <div class="text-sm font-bold text-[var(--foreground)]">🇭🇰 港股實證模擬組合（HK · 最多 5 股低波資金版）</div>
                 <div id="mp-hk-kpi" class="text-[11px] text-sky-700 dark:text-sky-400 font-semibold mt-0.5">
-                  5 年回測：年化 +14.7% · 最大回撤 -24.3% · 夏普 1.17（vs 恒指 +2.4% / -38.5%）
+                  5 年去偏差回測（歷史市值 ≥$10B · T+1 開盤）：年化 +9.8% · 最大回撤 -21.9% · 夏普 0.74（vs 恒指 +2.4% / -38.5%）
                 </div>
               </div>
               <div id="mp-hk-alloc" class="text-right font-mono text-xs font-bold text-sky-700 dark:text-sky-400 shrink-0">計算倉位...</div>
@@ -439,7 +439,7 @@
               </div>
               <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 space-y-1">
                 <div class="flex flex-wrap items-center justify-between gap-1 text-[10.5px]">
-                  <span class="font-bold text-[var(--foreground)]">📈 近 5 年每日收益曲線（港股 HK vs 恒指，基期=100）</span>
+                  <span class="font-bold text-[var(--foreground)]">📈 近 5 年去偏差收益曲線（港股 HK vs 恒指 · T+1 開盤）</span>
                   <span id="mp-hk-curve-hud" class="font-mono text-[var(--muted-foreground)] tabular-nums">載入收益曲線...</span>
                 </div>
                 <div class="relative w-full h-[135px]">
@@ -9538,13 +9538,15 @@
       if (MODEL_PORTFOLIOS?.us) {
         const u = MODEL_PORTFOLIOS.us;
         const kpi = document.getElementById("mp-us-kpi");
-        if (kpi) kpi.textContent = `5 年回測 (${u.period})：年化 ${u.cagr >= 0 ? "+" : ""}${u.cagr}% · 最大回撤 ${u.max_dd}% · 夏普 ${u.sharpe}（vs SPY +${u.bench_cagr}% / ${u.bench_max_dd}%）`;
+        const tag = u.debiased ? `5 年去偏差回測（${u.exec_mode || "歷史市值≥$10B + T+1開盤"}）` : `5 年回測 (${u.period})`;
+        if (kpi) kpi.textContent = `${tag}：年化 ${u.cagr >= 0 ? "+" : ""}${u.cagr}% · 最大回撤 ${u.max_dd}% · 夏普 ${u.sharpe}（vs SPY +${u.bench_cagr}% / ${u.bench_max_dd}%）`;
         drawModelEquityCurve("mpUsCurveCanvas", "mp-us-curve-hud", u, "美股 US", "SPY", "#10b981", "rgba(16,185,129,0.12)");
       }
       if (MODEL_PORTFOLIOS?.hk) {
         const h = MODEL_PORTFOLIOS.hk;
         const kpi = document.getElementById("mp-hk-kpi");
-        if (kpi) kpi.textContent = `5 年回測 (${h.period})：年化 ${h.cagr >= 0 ? "+" : ""}${h.cagr}% · 最大回撤 ${h.max_dd}% · 夏普 ${h.sharpe}（vs 恒指 +${h.bench_cagr}% / ${h.bench_max_dd}%）`;
+        const tag = h.debiased ? `5 年去偏差回測（${h.exec_mode || "歷史市值≥$10B + T+1開盤"}）` : `5 年回測 (${h.period})`;
+        if (kpi) kpi.textContent = `${tag}：年化 ${h.cagr >= 0 ? "+" : ""}${h.cagr}% · 最大回撤 ${h.max_dd}% · 夏普 ${h.sharpe}（vs 恒指 +${h.bench_cagr}% / ${h.bench_max_dd}%）`;
         drawModelEquityCurve("mpHkCurveCanvas", "mp-hk-curve-hud", h, "港股 HK", "HSI", "#0ea5e9", "rgba(14,165,233,0.12)");
       }
 
