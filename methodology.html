@@ -565,8 +565,8 @@
           <table class="m-table w-full text-xs text-left border-collapse">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th class="py-2 pr-2">模擬組合（近 5 年 2021-12 至 2026-12）</th>
-                <th class="py-2 px-2">選股與倉位準則</th>
+                <th class="py-2 pr-2">模擬組合（近 5 年嚴格去偏差回測 · 2021-12 至 2026-12）</th>
+                <th class="py-2 px-2">選股與倉位準則（歷史市值 ≥$10B · T+1 開盤成交）</th>
                 <th class="py-2 px-2 text-right">5 年年化</th>
                 <th class="py-2 px-2 text-right">最大回撤</th>
                 <th class="py-2 px-2 text-right">夏普比率</th>
@@ -577,9 +577,9 @@
               <tr class="bg-emerald-500/5">
                 <td class="py-2 pr-2 font-bold font-sans text-emerald-700 dark:text-emerald-400">🇺🇸 美股最多 5 股模擬組合（US）</td>
                 <td class="py-2 px-2 font-sans text-[var(--muted-foreground)]">主升持倉 ＋ <code>RS/Vol</code> 動態 4–5 股（順市 5／防守 4 · 同行業 ≤2）＋ <code>1/Vol<sup>1.5</sup></code>（≤30%）＋ SPY 破 50/200MA 留 20% 現金</td>
-                <td class="py-2 px-2 text-right font-bold text-emerald-700 dark:text-emerald-400">+43.49%</td>
-                <td class="py-2 px-2 text-right font-semibold">-24.67%</td>
-                <td class="py-2 px-2 text-right font-bold">1.67</td>
+                <td class="py-2 px-2 text-right font-bold text-emerald-700 dark:text-emerald-400">+22.86%</td>
+                <td class="py-2 px-2 text-right font-semibold">-30.28%</td>
+                <td class="py-2 px-2 text-right font-bold">0.83</td>
                 <td class="py-2 pl-2 text-right">92.7%</td>
               </tr>
               <tr>
@@ -593,10 +593,10 @@
               <tr class="bg-sky-500/5">
                 <td class="py-2 pr-2 font-bold font-sans text-sky-700 dark:text-sky-400">🇭🇰 港股最多 5 股模擬組合（HK）</td>
                 <td class="py-2 px-2 font-sans text-[var(--muted-foreground)]">主升持倉 ＋ 資金 ≥12 &amp; Vol ≤30% ＋ 低波資金動量動態 4–5 股（順市 5／防守 4 · 同行業 ≤2）＋ <code>1/Vol<sup>1.5</sup></code>（≤30%）＋ 恒指破 50/200MA 留 20% 現金</td>
-                <td class="py-2 px-2 text-right font-bold text-sky-700 dark:text-sky-400">+14.69%</td>
-                <td class="py-2 px-2 text-right font-semibold">-24.33%</td>
-                <td class="py-2 px-2 text-right font-bold">1.17</td>
-                <td class="py-2 pl-2 text-right">87.4%</td>
+                <td class="py-2 px-2 text-right font-bold text-sky-700 dark:text-sky-400">+9.80%</td>
+                <td class="py-2 px-2 text-right font-semibold">-21.89%</td>
+                <td class="py-2 px-2 text-right font-bold">0.74</td>
+                <td class="py-2 pl-2 text-right">87.3%</td>
               </tr>
               <tr>
                 <td class="py-2 pr-2 font-sans text-[var(--muted-foreground)]">對照基準：HSI 恒生指數</td>
@@ -610,7 +610,7 @@
           </table>
         </div>
         <p class="text-xs leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--muted-foreground)]">
-          🟢 <strong>實盤模擬自動追蹤：</strong>兩組實證模擬組合已於 <strong>2026-12-21</strong> 正式建倉啟動（基期淨值 100.00），網頁「今日部署」同步展示「由今日起實盤收益曲線」與「近 5 年回測收益曲線」，每日收市後自動更新每隻持股買入價、現價盈虧%與組合淨值；<strong>每 14 日自動檢視一次（自 2027-01-04 起採動態 4–5 股上限：順市 5 股／防守 4 股，最多 5 股），僅於原持倉退出主升、出現派貨警報、波動超標、跌出前 10 強或超額時（或大盤倉位開關切換／單股偏離 ≥6%）才換倉調倉</strong>，其餘情況零成本維持原倉。
+          🛡️ <strong>嚴格去偏差回測標準：</strong>上述 5 年回測全面載入全市場個股（含後來跌穿 $10B 的歷史大盤股），並以<strong>歷史時點近似市值 ≥ $10B</strong>（剔除當年尚未達標、後來才暴漲的小黑馬）及 <strong>T+1 次日開盤價</strong>扣除單邊 0.15%/0.25% 交易成本成交；同時自 <strong>2026-12-21</strong> 起每日鎖定零偏差實盤模擬曲線（<strong>每 14 日自動檢視一次，自 2027-01-04 起採動態 4–5 股上限：順市 5 股／防守 4 股，最多 5 股</strong>）。
         </p>
       </div>
 
