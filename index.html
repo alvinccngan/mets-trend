@@ -5818,7 +5818,7 @@
 
     const MACRO_TABLE_GROUPS = [
       { grp: "美債利率與曲線", keys: ["us2y", "us10y", "s10y2y", "s10y3m", "effr"] },
-      { grp: "流動性與信用利差", keys: ["sofr_ois", "sofr_iorb", "hy_oas", "ig_oas"] },
+      { grp: "流動性與信用利差", keys: ["sofr_ois", "effr_iorb", "hy_oas", "ig_oas"] },
       { grp: "美元與主要外匯", keys: ["dxy", "usdjpy", "eurusd", "usdcny"] },
       { grp: "商品、運費與裂解價差", keys: ["wti", "gold", "copper", "freight", "crack"] },
     ];
@@ -5857,12 +5857,12 @@
       },
       {
         id: "mc-sofr-spreads",
-        title: "💧 貨幣市場流動性：SOFR − OIS 與 SOFR − IORB（bps）",
-        sub: "SOFR−OIS(EFFR) 與 SOFR−IORB 持續衝高 (>5~10bp) 代表美元回購市場與銀行準備金抽緊",
+        title: "💧 貨幣市場流動性：SOFR − OIS 與 EFFR − IORB（bps）",
+        sub: "SOFR−OIS(EFFR) 衝高 (>5~10bp) 代表回購資金抽緊；EFFR−IORB 由常態約 -7~-8bp 逼近或升穿 0bp 代表銀行準備金趨緊",
         unit: "bp", dec: 1,
         series: [
           { key: "sofr_ois",  label: "SOFR−OIS",  col: "#0891b2", lw: 2.1 },
-          { key: "sofr_iorb", label: "SOFR−IORB", col: "#dc2626", lw: 2.0 },
+          { key: "effr_iorb", label: "EFFR−IORB", col: "#dc2626", lw: 2.0 },
         ],
         guides: [{ v: 0, col: "#64748b" }, { v: 10, col: "#d97706" }],
       },
