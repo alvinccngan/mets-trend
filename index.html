@@ -342,7 +342,7 @@
               🏆 雙週檢視・最多 5 股實證模擬組合（美股 US ＋ 港股 HK · 全程 80%–100% 滿倉）
             </h2>
             <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">
-              自 2026-12-21 正式啟動每日實盤模擬追蹤 · 鎖定中／大／超大盤（≥ $10B）· 現金上限 20% · 逆波動 1.5 次方加權 · 每兩週檢視（如需要才換倉 · 下次檢視起上限 5 股）
+              自 2026-12-21 正式啟動每日實盤模擬追蹤 · 鎖定中／大／超大盤（≥ $10B）· 現金上限 20% · 逆波動 1.5 次方加權 · 每兩週檢視（如需要才換倉 · 下次檢視起順市 5 股／防守 4 股，最多 5 股）
             </p>
           </div>
           <span id="mp-asof-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">載入模擬組合中...</span>
@@ -355,7 +355,7 @@
               <div>
                 <div class="text-sm font-bold text-[var(--foreground)]">🇺🇸 美股實證模擬組合（US · 最多 5 股滿倉版）</div>
                 <div id="mp-us-kpi" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">
-                  5 年回測：年化 +42.7% · 最大回撤 -26.3% · 夏普 1.62（vs SPY +10.3% / -24.5%）
+                  5 年回測：年化 +43.5% · 最大回撤 -24.7% · 夏普 1.67（vs SPY +10.3% / -24.5%）
                 </div>
               </div>
               <div id="mp-us-alloc" class="text-right font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">計算倉位...</div>
@@ -404,7 +404,7 @@
               </table>
             </div>
             <div id="mp-us-foot" class="text-[10.5px] text-[var(--muted-foreground)] leading-relaxed">
-              規則：市值 ≥ $10B ＋ 主升持倉中 ＋ RS/Vol 最多 5 股（同行業 ≤3 隻）＋ 逆波動 1.5 次方加權（單股 ≤30%）＋ 全程 80%–100% 滿倉（SPY 跌破 50/200MA 時留 20% 現金）。
+              規則：市值 ≥ $10B ＋ 主升持倉中 ＋ RS/Vol 動態 4–5 股（多頭滿倉 5 股 · 防守 80% 縮至 4 股，同行業 ≤2 隻）＋ 逆波動 1.5 次方加權（單股 ≤30%）＋ 全程 80%–100% 滿倉。
             </div>
           </div>
 
@@ -414,7 +414,7 @@
               <div>
                 <div class="text-sm font-bold text-[var(--foreground)]">🇭🇰 港股實證模擬組合（HK · 最多 5 股低波資金版）</div>
                 <div id="mp-hk-kpi" class="text-[11px] text-sky-700 dark:text-sky-400 font-semibold mt-0.5">
-                  5 年回測：年化 +14.6% · 最大回撤 -24.2% · 夏普 1.18（vs 恒指 +2.4% / -38.5%）
+                  5 年回測：年化 +14.7% · 最大回撤 -24.3% · 夏普 1.17（vs 恒指 +2.4% / -38.5%）
                 </div>
               </div>
               <div id="mp-hk-alloc" class="text-right font-mono text-xs font-bold text-sky-700 dark:text-sky-400 shrink-0">計算倉位...</div>
@@ -463,7 +463,7 @@
               </table>
             </div>
             <div id="mp-hk-foot" class="text-[10.5px] text-[var(--muted-foreground)] leading-relaxed">
-              規則：市值 ≥ $10B ＋ 主升持倉中 ＋ 資金 ≥12 &amp; Vol ≤30% ＋ 低波資金動量最多 5 股（同行業 ≤2 隻）＋ 逆波動 1.5 次方加權（單股 ≤30%）＋ 全程 80%–100% 滿倉（恒指跌破 50/200MA 時留 20% 現金）。
+              規則：市值 ≥ $10B ＋ 主升持倉中 ＋ 資金 ≥12 &amp; Vol ≤30% ＋ 低波資金動量動態 4–5 股（多頭滿倉 5 股 · 防守 80% 縮至 4 股，同行業 ≤2 隻）＋ 逆波動 1.5 次方加權（單股 ≤30%）＋ 全程 80%–100% 滿倉。
             </div>
           </div>
         </div>
@@ -9582,7 +9582,10 @@
           const lastRev = simState.last_rebal_date || simState.inception_date || simState.last_rebal_ym || "";
           const nextRev = simState.next_rebal_date || "";
           const maxN = Number(simState.max_stocks || 5);
-          const trimNote = (simState.holdings?.length || 0) > maxN && nextRev ? ` · 將於 ${nextRev} 起縮減至最多 ${maxN} 股` : ` · 持股上限 ${maxN} 股`;
+          const tgtN = Number(simState.target_stocks || maxN);
+          const trimNote = (simState.holdings?.length || 0) > maxN && nextRev
+            ? ` · 將於 ${nextRev} 起動態持 4–5 股（按現行市況目標 ${tgtN} 股，最多 ${maxN} 股）`
+            : ` · 動態持 4–5 股（順市 5 股／防守 4 股，最多 ${maxN} 股）`;
           const revInfo = nextRev
             ? `上次檢視：${lastRev} · 下次檢視：${nextRev}（僅破位／派貨／跌出前10才換股，否則零成本維持原倉${trimNote}）`
             : `上次檢視：${lastRev}（每兩週檢視，如需要才換倉${trimNote}）`;
