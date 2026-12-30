@@ -1313,7 +1313,7 @@
   "indices": [
    "ETF"
   ],
-  "mcap_b": 121.37
+  "mcap_b": 121.26
  },
  {
   "symbol": "PH",
@@ -9419,17 +9419,6 @@
    "RUT"
   ],
   "mcap_b": 5.5
- },
- {
-  "symbol": "0247.HK",
-  "name": "Tsim Sha Tsui Properties Limited",
-  "sector": "金融",
-  "mkt": "HK",
-  "indices": [
-   "HKMB",
-   "HSCI"
-  ],
-  "mcap_b": 5.45
  },
  {
   "symbol": "6181.HK",
