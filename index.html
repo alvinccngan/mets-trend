@@ -9707,6 +9707,9 @@
         const dualPill = (isTop3 && s.dual_hit)
           ? `<span class="px-1.5 py-0.2 rounded bg-amber-500/20 border border-amber-500/45 text-amber-800 dark:text-amber-300 font-bold text-[10px]" title="同時入選「全中大盤 Top 3」與「大盤/超大盤 ≥$50B 精選」">⭐ 雙榜共振</span>`
           : "";
+        const volSurgePill = s.vol_surge
+          ? `<span class="px-1.5 py-0.2 rounded bg-orange-500/20 border border-orange-500/50 text-orange-800 dark:text-orange-300 font-mono font-bold text-[10px]" title="近5日成交額較20日均量 +${Math.round(s.dv_chg_pct || 0)}% · 上漲成交額佔比 ${Math.round(s.up_dv_pct || 0)}%${s.cmf20 != null ? ` · CMF20 ${s.cmf20 >= 0 ? "+" : ""}${Number(s.cmf20).toFixed(1)}` : ""}">🔥 資金異動 +${Math.round(s.dv_chg_pct || 0)}%</span>`
+          : "";
         const streakPill = isTop3
           ? (typeof s.streak_days === "number" && s.streak_days >= 2
               ? `<span class="px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-mono text-[10px] font-bold" title="自 ${escHtml(s.streak_since || "")} (參考價 ${fmtNum(s.streak_entry_px)}) 連續入榜">🔁 連榜第${s.streak_days}日${s.streak_ret_pct != null ? ` (${s.streak_ret_pct >= 0 ? "+" : ""}${Number(s.streak_ret_pct).toFixed(1)}%)` : ""}</span>`
@@ -9733,13 +9736,16 @@
 
         const stpPx = s.tac_stop || s.v15_stop;
         const stpPct = s.tac_stop_pct ?? s.v15_stop_pct;
-        const flowTag = s.dry_lock
-          ? `<span class="text-sky-700 dark:text-sky-300 font-bold">🧲 縮量鎖倉</span>`
+        const cmfStr = s.cmf20 != null ? ` CMF${s.cmf20 >= 0 ? "+" : ""}${Math.round(s.cmf20)}` : "";
+        const flowTag = s.vol_surge
+          ? `<span class="text-orange-700 dark:text-orange-300 font-bold">🔥 放量+${Math.round(s.dv_chg_pct || 0)}%</span>`
           : s.vlp
-            ? `<span class="text-emerald-700 dark:text-emerald-300 font-bold">💎 量先價行</span>`
-            : (s.cmf20 != null && s.cmf20 >= 5)
-              ? `<span class="text-emerald-700 dark:text-emerald-300 font-semibold">📈 資金淨流入</span>`
-              : `<span class="text-[var(--muted-foreground)]">資金 ${Math.round(s.score_flow || 0)}/30</span>`;
+            ? `<span class="text-emerald-700 dark:text-emerald-300 font-bold">💎 量先價行+${Math.round(s.dv_chg_pct || 0)}%</span>`
+            : s.dry_lock
+              ? `<span class="text-sky-700 dark:text-sky-300 font-bold">🧲 縮量鎖倉</span>`
+              : (s.cmf20 != null && s.cmf20 >= 5)
+                ? `<span class="text-emerald-700 dark:text-emerald-300 font-semibold">📈 淨流入${cmfStr}</span>`
+                : `<span class="text-[var(--muted-foreground)]">資金 ${Math.round(s.score_flow || 0)}/30</span>`;
 
         const svgHtml = renderMini180Svg(s.symbol, s.sr_res1, stpPx, isWarn);
         const catHtml = renderCatalystBar(s.symbol);
@@ -9762,6 +9768,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               ${dualPill}
+              ${volSurgePill}
               <span class="px-1.5 py-0.5 rounded font-bold text-[10.5px] ${isWarn ? "bg-rose-500/15 text-rose-700 dark:text-rose-300" : "bg-[var(--primary)]/12 text-[var(--primary)]"}">${escHtml(s.action_tag || "")}</span>
               ${secPill}
               ${streakPill}
