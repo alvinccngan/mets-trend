@@ -8863,7 +8863,7 @@
     }
 
     // ==================== PAGE 0: 🎯 今日部署 (Level-2 Sector Radar + 5 Core Tabs + 180D Charts + Catalysts + Calendar) ====================
-    const DEP = { mkt: "us", rng: "6M", flow: "1w", secView: "matrix", secSort: "comp", l1Filter: null, openSec: null, showAllSec: false, sub: "top3", capMode: "all", wired: false };
+    const DEP = { mkt: "us", rng: "6M", flow: "1w", secView: "matrix", secSort: "comp", quadFilter: "ALL", l1Filter: null, openSec: null, showAllSec: false, sub: "top3", capMode: "all", wired: false };
 
     function _findAnyStock(sym) {
       if (!sym) return null;
@@ -9158,47 +9158,99 @@
       return "color:var(--muted-foreground)";
     }
 
+    function _quadOf(s) {
+      const x = Number(s.r21 || 0), y = Number(s.r5 || 0);
+      return x >= 0 && y >= 0 ? "TR" : x < 0 && y >= 0 ? "TL" : x >= 0 ? "BR" : "BL";
+    }
+    const _QUAD_META = {
+      TR: { col: "#10b981", nm: "🔥 主升領漲區" },
+      TL: { col: "#0ea5e9", nm: "🆕 新起動反轉區" },
+      BR: { col: "#f59e0b", nm: "⚠️ 高位休整區" },
+      BL: { col: "#ef4444", nm: "❄️ 資金撤離避雷區" },
+    };
+
     function _renderSectorQuadrantSvg(secs, activeName) {
       if (!secs.length) return `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">暫無足夠賽道數據</div>`;
-      // Pick up to 18 representative core sectors spanning top/rising/cold so all 4 quadrants are visible
-      const topByComp = secs.slice(0, 10);
-      const topBy1w = [...secs].sort((a, b) => b.r5 - a.r5).slice(0, 5);
-      const botCold = [...secs].sort((a, b) => a.r21 - b.r21).slice(0, 4);
-      const seen = new Set();
-      const pts = [];
-      for (const s of [...topByComp, ...topBy1w, ...botCold]) {
-        if (!seen.has(s.name)) { seen.add(s.name); pts.push(s); }
-        if (pts.length >= 18) break;
+      const qf = DEP.quadFilter || "ALL";
+      const chips = `<div class="flex flex-wrap items-center gap-1.5 mb-2 text-[10.5px]">` +
+        [["ALL", "全部"], ["TR", "🔥 領漲"], ["TL", "🆕 新起動"], ["BR", "⚠️ 休整"], ["BL", "❄️ 撤離"]].map(([k, t]) =>
+          `<button type="button" data-quadf="${k}" class="dep-quadf px-2 py-0.5 rounded-full border font-bold cursor-pointer ${qf === k ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "border-[var(--border)] text-[var(--muted-foreground)]"}">${t}</button>`).join("") +
+        `<span class="text-[var(--muted-foreground)]">主線標名・其餘僅圓點（hover／點擊看詳情）</span></div>`;
+
+      const all = [...secs];
+      const pts = all.filter(s => qf === "ALL" || _quadOf(s) === qf);
+
+      // Mobile: grouped list instead of scatter
+      if (window.innerWidth < 640) {
+        const groups = ["TR", "TL", "BR", "BL"].filter(k => qf === "ALL" || qf === k).map(k => {
+          const items = all.filter(s => _quadOf(s) === k).sort((a, b) => (b.r21 || 0) - (a.r21 || 0));
+          if (!items.length) return "";
+          return `<div class="rounded-lg border border-[var(--border)] p-2 mb-2"><div class="text-[11px] font-extrabold mb-1" style="color:${_QUAD_META[k].col}">${_QUAD_META[k].nm}（${items.length}）</div>` +
+            items.map(s => `<div class="dep-quad-pt flex items-center justify-between py-1 border-t border-[var(--border)]/50 first:border-0 cursor-pointer text-[11px]" data-secpick="${escHtml(s.name)}"><span class="font-bold ${s.name === activeName ? "text-[var(--primary)]" : ""}">${escHtml(s.name.replace(/（.*?）/g, ""))}</span><span class="font-mono text-[var(--muted-foreground)]">1W ${s.r5 >= 0 ? "+" : ""}${s.r5}% · 1M ${s.r21 >= 0 ? "+" : ""}${s.r21}%</span></div>`).join("") + `</div>`;
+        }).join("");
+        return chips + groups;
       }
 
-      const W = 740, H = 310, pL = 44, pR = 26, pT = 24, pB = 34;
+      const W = 740, H = 340, pL = 44, pR = 26, pT = 24, pB = 34;
       const pw = W - pL - pR, ph = H - pT - pB;
-      const xs = pts.map(p => Number(p.r21 || 0));
-      const ys = pts.map(p => Number(p.r5 || 0));
+      const xs = all.map(p => Number(p.r21 || 0)), ys = all.map(p => Number(p.r5 || 0));
       const xMax = Math.max(8, Math.ceil(Math.max(...xs.map(Math.abs), 8) * 1.15));
       const yMax = Math.max(4, Math.ceil(Math.max(...ys.map(Math.abs), 4) * 1.2));
       const xOf = v => pL + ((Math.max(-xMax, Math.min(xMax, v)) + xMax) / (2 * xMax)) * pw;
       const yOf = v => pT + (1 - (Math.max(-yMax, Math.min(yMax, v)) + yMax) / (2 * yMax)) * ph;
       const x0 = xOf(0), y0 = yOf(0);
 
-      const bubbles = pts.map(s => {
+      const items = pts.map(s => {
         const cx = xOf(s.r21 || 0), cy = yOf(s.r5 || 0);
-        const r = Math.max(7, Math.min(18, 5 + Math.log10(Math.max(10, s.top5_cap_b || 20)) * 3.8));
-        const inTR = (s.r21 || 0) >= 0 && (s.r5 || 0) >= 0;
-        const inTL = (s.r21 || 0) < 0 && (s.r5 || 0) >= 0;
-        const inBR = (s.r21 || 0) >= 0 && (s.r5 || 0) < 0;
-        const col = inTR ? "#10b981" : inTL ? "#0ea5e9" : inBR ? "#f59e0b" : "#ef4444";
-        const isAct = s.name === activeName;
-        const shortNm = s.name.replace(/（.*?）/g, "").slice(0, 7);
-        const lblY = cy - r - 4 < pT + 10 ? cy + r + 11 : cy - r - 4;
+        const r = Math.max(5, Math.min(15, 4 + Math.log10(Math.max(10, s.top5_cap_b || 20)) * 3.2));
+        return { s, cx, cy, r, q: _quadOf(s), name: s.name.replace(/（.*?）/g, "").slice(0, 8) };
+      });
+      // focus = who gets a name label: active, top-comp in TR, rising in TL (max 10 total)
+      const focusSet = new Set();
+      if (activeName) focusSet.add(activeName);
+      const byQ = q => items.filter(it => it.q === q).sort((a, b) => (b.s.comp ?? (b.s.r21 + b.s.r5)) - (a.s.comp ?? (a.s.r21 + a.s.r5)));
+      const quota = qf === "ALL" ? { TR: 6, TL: 4, BR: 0, BL: 0 } : { TR: 12, TL: 12, BR: 12, BL: 12 };
+      for (const q of ["TR", "TL", "BR", "BL"]) byQ(q).slice(0, quota[q]).forEach(it => focusSet.add(it.s.name));
+
+      // greedy label placement with collision avoidance
+      const boxes = items.map(it => ({ x1: it.cx - it.r, y1: it.cy - it.r, x2: it.cx + it.r, y2: it.cy + it.r }));
+      const placed = [];
+      const hit = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
+      const order = items.filter(it => focusSet.has(it.s.name)).sort((a, b) => (a.s.name === activeName ? -1 : 0) - (b.s.name === activeName ? -1 : 0));
+      const labels = [];
+      for (const it of order) {
+        const tw = it.name.length * 10.5 + 4, th = 12;
+        const cands = [];
+        for (const d of [4, 16, 30, 46]) {
+          cands.push({ x: it.cx, y: it.cy - it.r - d + 8, a: "middle" });
+          cands.push({ x: it.cx, y: it.cy + it.r + d + 4, a: "middle" });
+          cands.push({ x: it.cx + it.r + d, y: it.cy + 4, a: "start" });
+          cands.push({ x: it.cx - it.r - d, y: it.cy + 4, a: "end" });
+        }
+        let best = null;
+        for (const c of cands) {
+          const bx = c.a === "middle" ? c.x - tw / 2 : c.a === "start" ? c.x : c.x - tw;
+          const bb = { x1: bx, y1: c.y - th, x2: bx + tw, y2: c.y + 2 };
+          if (bb.x1 < pL - 4 || bb.x2 > W - 4 || bb.y1 < pT + 18 || bb.y2 > H - pB - 14) continue;
+          if (boxes.some(b => hit(bb, b)) || placed.some(b => hit(bb, b))) continue;
+          best = { c, bb }; break;
+        }
+        if (best) {
+          placed.push(best.bb);
+          const far = Math.hypot(best.c.x - it.cx, best.c.y - it.cy) > it.r + 14;
+          labels.push(`${far ? `<line x1="${it.cx.toFixed(1)}" y1="${it.cy.toFixed(1)}" x2="${best.c.x.toFixed(1)}" y2="${(best.c.y - 4).toFixed(1)}" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8"/>` : ""}<text x="${best.c.x.toFixed(1)}" y="${best.c.y.toFixed(1)}" text-anchor="${best.c.a}" font-size="10" font-weight="${it.s.name === activeName ? 800 : 600}" fill="currentColor" paint-order="stroke" stroke="var(--background)" stroke-width="3" stroke-linejoin="round">${escHtml(it.name)}</text>`);
+        }
+      }
+
+      const bubbles = items.map(it => {
+        const col = _QUAD_META[it.q].col, isAct = it.s.name === activeName, foc = focusSet.has(it.s.name);
+        const s = it.s;
         return `<g class="dep-quad-pt cursor-pointer" data-secpick="${escHtml(s.name)}">
           <title>${escHtml(s.name)} · Top5市值 $${Math.round(s.top5_cap_b || 0)}B · 1W ${s.r5 >= 0 ? "+" : ""}${s.r5}% · 1M ${s.r21 >= 0 ? "+" : ""}${s.r21}% · 主升 ${s.bp}%</title>
-          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${isAct ? "0.45" : "0.24"}" stroke="${isAct ? "#a68a4d" : col}" stroke-width="${isAct ? "2.6" : "1.6"}"/>
-          <text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="${isAct ? "11" : "10"}" font-weight="${isAct ? "800" : "600"}" fill="currentColor">${escHtml(shortNm)}</text>
-        </g>`;
+          <circle cx="${it.cx.toFixed(1)}" cy="${it.cy.toFixed(1)}" r="${it.r.toFixed(1)}" fill="${col}" fill-opacity="${isAct ? 0.5 : foc ? 0.32 : 0.14}" stroke="${isAct ? "#a68a4d" : col}" stroke-opacity="${foc || isAct ? 1 : 0.5}" stroke-width="${isAct ? 2.6 : 1.4}"/></g>`;
       }).join("");
 
-      return `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[540px] h-[270px] sm:h-[300px] block text-[var(--foreground)] select-none">
+      return chips + `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[540px] h-[300px] sm:h-[340px] block text-[var(--foreground)] select-none">
         <rect x="${x0}" y="${pT}" width="${W - pR - x0}" height="${y0 - pT}" fill="rgba(16,185,129,0.06)"/>
         <rect x="${pL}" y="${pT}" width="${x0 - pL}" height="${y0 - pT}" fill="rgba(14,165,233,0.05)"/>
         <rect x="${x0}" y="${y0}" width="${W - pR - x0}" height="${H - pB - y0}" fill="rgba(245,158,11,0.05)"/>
@@ -9209,9 +9261,9 @@
         <text x="${pL + 6}" y="${pT + 14}" text-anchor="start" font-size="10.5" font-weight="800" fill="#0284c7">🆕 新起動反轉區（1W急彈）</text>
         <text x="${W - pR - 6}" y="${H - pB - 6}" text-anchor="end" font-size="10" font-weight="700" fill="#d97706">⚠️ 高位休整區（勿高追）</text>
         <text x="${pL + 6}" y="${H - pB - 6}" text-anchor="start" font-size="10" font-weight="700" fill="#dc2626">❄️ 資金撤離避雷區</text>
-        <text x="${W / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.6">← 1M 中期動能（Top 5 大市值均幅 %）→</text>
+        <text x="${W / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.6">← 1M 中期動能（Top 5 大市值均幅 %）→　圓點大小＝Top5市值</text>
         <text x="14" y="${H / 2}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.6" transform="rotate(-90 14 ${H / 2})">1W 短期爆發 %</text>
-        ${bubbles}
+        ${bubbles}${labels.join("")}
       </svg>`;
     }
 
@@ -9397,6 +9449,10 @@
       // Sub-view A2: Interactive SVG 4-Quadrant Rotation Bubble Map
       if (DEP.secView === "quad" && quadSvg) {
         quadSvg.innerHTML = _renderSectorQuadrantSvg(rankedCore, DEP.openSec);
+        quadSvg.querySelectorAll(".dep-quadf").forEach(b => b.addEventListener("click", () => {
+          DEP.quadFilter = b.dataset.quadf;
+          renderDeploySectorRadar();
+        }));
         quadSvg.querySelectorAll(".dep-quad-pt").forEach(g => g.addEventListener("click", () => {
           DEP.openSec = g.dataset.secpick;
           renderDeploySectorRadar();
