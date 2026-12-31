@@ -320,47 +320,100 @@
         </div>
       </div>
 
-      <!-- STEP 2: 🔥 Promoted Level-2 Sub-Industry Momentum Radar (with Level-1 ETF Flow Toggle) -->
-      <div id="dep-sector-radar" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <!-- STEP 2: 🧭 Top-Down Market Theme & L1/L2 Sector Rotation Radar (Top-5 Largest-Cap Sample) -->
+      <div id="dep-sector-radar" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-start justify-between gap-2.5">
           <div class="space-y-0.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">STEP 2 · 鎖主線</span>
-              <h2 id="dep-sec-title" class="text-sm sm:text-base font-bold text-[var(--foreground)]">🔥 強勢細分賽道雷達（二級細分行業 · 點擊展開龍頭與突破價）</h2>
+              <span class="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">STEP 2 · 睇主線</span>
+              <h2 id="dep-sec-title" class="text-sm sm:text-base font-bold text-[var(--foreground)]">🧭 市場主線與一／二級板塊輪動雷達（Top 5 大市值樣本）</h2>
             </div>
-            <p id="dep-sec-subtitle" class="text-[11px] text-[var(--muted-foreground)]">穿透一級大板塊迷霧，實時追蹤二級細分賽道 1W / 1M 動能、RS60 與主升股比例，助你提前鎖定真主線並避開退潮賽道。</p>
+            <p id="dep-sec-subtitle" class="text-[11px] text-[var(--muted-foreground)]">一級大板塊定方向 → 二級細分賽道以「市值最大 5 隻等權」過濾雜訊 → 點擊即時展開「👑 3大盤風向標 ＋ ⚡ 2彈性黑馬」。</p>
           </div>
-          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs shrink-0">
-            <button type="button" data-secview="l2" class="dep-secview-btn px-2.5 py-1 rounded-md font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">🔬 二級細分行業</button>
-            <button type="button" data-secview="l1" class="dep-secview-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">📊 一級 ETF 資金流</button>
+          <!-- 4 Global Horizon Sort Keys (syncs L1 heat tiles + L2 heatmap matrix!) -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div id="dep-sec-sort-tabs" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-[11px] shrink-0">
+              <button type="button" data-secsort="comp" class="dep-secsort-btn px-2 py-1 rounded-md font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">👑 綜合主線</button>
+              <button type="button" data-secsort="1w" class="dep-secsort-btn px-2 py-1 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">🔥 1W 起動</button>
+              <button type="button" data-secsort="1m" class="dep-secsort-btn px-2 py-1 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">🚀 1M 主升</button>
+              <button type="button" data-secsort="3m" class="dep-secsort-btn px-2 py-1 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">📈 3M/RS</button>
+            </div>
           </div>
         </div>
 
-        <!-- HK Overseas ETF Lead / US ETF Anomaly Banner (always surfaced when relevant!) -->
+        <!-- 1-Line Auto-Generated Today's Market Theme Verdict Banner -->
+        <div id="dep-theme-verdict" class="rounded-xl border border-[var(--primary)]/35 bg-[var(--primary)]/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--foreground)]"></div>
+
+        <!-- HK Overseas ETF Lead / US ETF Anomaly Banner -->
         <div id="dep-etf-lead-banner" class="empty:hidden"></div>
 
-        <!-- View A: Level-2 Sub-Industry Radar (Default) -->
+        <!-- Level-1 Sector Heat Tile Strip (US 11 SPDR + 3 Tech Probes / HK 12 HSCI · Click to Drill Down!) -->
+        <div id="dep-l1-section" class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="dep-l1-label" class="font-bold text-[var(--foreground)]">🏦 一級大板塊強弱熱力（點擊可下鑽篩選二級賽道）</span>
+              <span id="dep-l1-active-pill" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] font-bold text-[10.5px]"></span>
+            </div>
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-[11px] shrink-0">
+              <button type="button" data-secview="matrix" class="dep-secview-btn px-2 py-0.5 rounded-md font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">📊 熱力矩陣</button>
+              <button type="button" data-secview="quad" class="dep-secview-btn px-2 py-0.5 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">🧭 四象限圖</button>
+              <button type="button" data-secview="l1" class="dep-secview-btn px-2 py-0.5 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">💰 ETF 資金流</button>
+            </div>
+          </div>
+          <div id="dep-l1-tiles" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-1.5"></div>
+        </div>
+
+        <!-- View A & B: Level-2 Multi-Horizon Heatmap Matrix OR 4-Quadrant Bubble Map -->
         <div id="dep-sec-l2-wrap" class="space-y-3">
-          <div id="dep-sec-top3" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-          <!-- Expanded Leader Drawer for Clicked Sub-Industry -->
-          <div id="dep-sec-drawer" class="hidden rounded-xl border border-[var(--primary)]/40 bg-[var(--background)]/75 p-4 space-y-2.5"></div>
-          <!-- Weak / Cold Warning Strip + Expandable Full Sub-Industry Table -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <!-- Sub-view A1: Multi-Horizon Color-Graded Heatmap Matrix (Default) -->
+          <div id="dep-sec-matrix-wrap" class="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table class="w-full text-xs text-left border-collapse min-w-[700px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--background)] text-[10.5px] text-[var(--muted-foreground)]">
+                  <th class="py-2 px-2.5 font-semibold">#</th>
+                  <th class="py-2 px-2 font-semibold">二級核心賽道（Top5 總市值）</th>
+                  <th class="py-2 px-2 font-semibold">輪動信號</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">1W 爆發</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">2W 延續</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">1M 主趨勢</th>
+                  <th class="py-2 px-1.5 text-center font-semibold">RS60</th>
+                  <th class="py-2 px-2 text-right font-semibold">Top5主升</th>
+                  <th class="py-2 px-2 font-semibold">👑 風向標 ＋ ⚡ 黑馬</th>
+                </tr>
+              </thead>
+              <tbody id="dep-sec-matrix-tbody" class="divide-y divide-[var(--border)]/60"></tbody>
+            </table>
+          </div>
+
+          <!-- Sub-view A2: Interactive SVG 4-Quadrant Rotation Bubble Map (1M × 1W) -->
+          <div id="dep-sec-quad-wrap" class="hidden rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+              <span><b class="text-[var(--foreground)]">🧭 二級核心賽道四象限輪動圖</b>（橫軸 1M 中期動能 × 縱軸 1W 短期爆發 · 氣泡大小＝Top 5 市值 · 點擊任何氣泡展開龍頭）</span>
+              <span class="font-mono text-[10px]">🟢右上主升 · 🔵左上新起動 · 🟡右下休整 · 🔴左下退潮</span>
+            </div>
+            <div id="dep-sec-quad-svg" class="w-full overflow-x-auto"></div>
+          </div>
+
+          <!-- Expanded 3+2 Leader Drawer (3 Large-Cap Anchors + 2 Alpha Picks · with 180D Charts & Catalysts!) -->
+          <div id="dep-sec-drawer" class="hidden rounded-xl border border-[var(--primary)]/40 bg-[var(--background)]/75 p-4 space-y-3"></div>
+
+          <!-- Rising + Cold Warning Strip + Expandable Full Sub-Industry Table -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <div id="dep-sec-cold-strip" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
             <button type="button" id="dep-sec-toggle-all" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer shrink-0">▾ 展開全部細分賽道排行</button>
           </div>
           <div id="dep-sec-all-wrap" class="hidden overflow-x-auto rounded-xl border border-[var(--border)]">
-            <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+            <table class="w-full text-xs text-left border-collapse min-w-[720px]">
               <thead>
                 <tr class="border-b border-[var(--border)] bg-[var(--background)] text-[11px] text-[var(--muted-foreground)]">
                   <th class="py-2 px-2.5 font-semibold">#</th>
-                  <th class="py-2 px-2 font-semibold">二級細分賽道（家數）</th>
+                  <th class="py-2 px-2 font-semibold">二級細分賽道（Top5市值 / 家數）</th>
                   <th class="py-2 px-2 font-semibold">輪動信號</th>
-                  <th class="py-2 px-2 text-right font-semibold">主升占比</th>
-                  <th class="py-2 px-2 text-right font-semibold">1W 中位</th>
-                  <th class="py-2 px-2 text-right font-semibold">1M 中位</th>
+                  <th class="py-2 px-2 text-right font-semibold">Top5主升</th>
+                  <th class="py-2 px-2 text-right font-semibold">1W 均幅</th>
+                  <th class="py-2 px-2 text-right font-semibold">1M 均幅</th>
                   <th class="py-2 px-2 text-right font-semibold">RS60</th>
-                  <th class="py-2 px-2 font-semibold">領漲龍頭（點擊查 K 線）</th>
+                  <th class="py-2 px-2 font-semibold">3大盤風向標 ＋ 2黑馬</th>
                 </tr>
               </thead>
               <tbody id="dep-sec-all-tbody" class="divide-y divide-[var(--border)]/60"></tbody>
@@ -368,7 +421,7 @@
           </div>
         </div>
 
-        <!-- View B: Level-1 Sector ETF Fund Flows (Toggleable) -->
+        <!-- View C: Level-1 Sector ETF Fund Flows (Toggleable) -->
         <div id="dep-sec-l1-wrap" class="hidden space-y-3">
           <div class="flex items-center justify-between border-b border-[var(--border)] pb-2 text-xs">
             <div class="flex items-center gap-3 font-semibold" id="dep-flow-tabs">
@@ -8810,7 +8863,7 @@
     }
 
     // ==================== PAGE 0: 🎯 今日部署 (Level-2 Sector Radar + 5 Core Tabs + 180D Charts + Catalysts + Calendar) ====================
-    const DEP = { mkt: "us", rng: "6M", flow: "1w", secView: "l2", openSec: null, showAllSec: false, sub: "top3", capMode: "all", wired: false };
+    const DEP = { mkt: "us", rng: "6M", flow: "1w", secView: "matrix", secSort: "comp", l1Filter: null, openSec: null, showAllSec: false, sub: "top3", capMode: "all", wired: false };
 
     function _findAnyStock(sym) {
       if (!sym) return null;
@@ -8959,6 +9012,7 @@
       DEP.wired = true;
       document.querySelectorAll(".dep-mkt-btn").forEach(b => b.addEventListener("click", () => {
         DEP.mkt = b.dataset.depmkt;
+        DEP.l1Filter = null;
         DEP.openSec = null;
         renderDeployPage();
         drawDeployIdxChart();
@@ -8971,6 +9025,11 @@
       document.querySelectorAll(".dep-flow-tab").forEach(b => b.addEventListener("click", () => {
         DEP.flow = b.dataset.depflow;
         renderDeployFlows();
+      }));
+      document.querySelectorAll(".dep-secsort-btn").forEach(b => b.addEventListener("click", () => {
+        DEP.secSort = b.dataset.secsort;
+        DEP.openSec = null;
+        renderDeploySectorRadar();
       }));
       document.querySelectorAll(".dep-secview-btn").forEach(b => b.addEventListener("click", () => {
         DEP.secView = b.dataset.secview;
@@ -9090,15 +9149,103 @@
       return usBannerHtml + leadBannerHtml;
     }
 
+    function _heatCellStyle(val, maxAbs = 10) {
+      if (val == null || !Number.isFinite(Number(val))) return "";
+      const v = Number(val);
+      const t = Math.min(1, Math.abs(v) / maxAbs);
+      if (v >= 0.15) return `background:rgba(16,185,129,${(0.08 + 0.30 * t).toFixed(2)});color:${t > 0.55 ? "#065f46" : "#047857"}`;
+      if (v <= -0.15) return `background:rgba(239,68,68,${(0.08 + 0.28 * t).toFixed(2)});color:${t > 0.55 ? "#991b1b" : "#b91c1c"}`;
+      return "color:var(--muted-foreground)";
+    }
+
+    function _renderSectorQuadrantSvg(secs, activeName) {
+      if (!secs.length) return `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">暫無足夠賽道數據</div>`;
+      // Pick up to 18 representative core sectors spanning top/rising/cold so all 4 quadrants are visible
+      const topByComp = secs.slice(0, 10);
+      const topBy1w = [...secs].sort((a, b) => b.r5 - a.r5).slice(0, 5);
+      const botCold = [...secs].sort((a, b) => a.r21 - b.r21).slice(0, 4);
+      const seen = new Set();
+      const pts = [];
+      for (const s of [...topByComp, ...topBy1w, ...botCold]) {
+        if (!seen.has(s.name)) { seen.add(s.name); pts.push(s); }
+        if (pts.length >= 18) break;
+      }
+
+      const W = 740, H = 310, pL = 44, pR = 26, pT = 24, pB = 34;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const xs = pts.map(p => Number(p.r21 || 0));
+      const ys = pts.map(p => Number(p.r5 || 0));
+      const xMax = Math.max(8, Math.ceil(Math.max(...xs.map(Math.abs), 8) * 1.15));
+      const yMax = Math.max(4, Math.ceil(Math.max(...ys.map(Math.abs), 4) * 1.2));
+      const xOf = v => pL + ((Math.max(-xMax, Math.min(xMax, v)) + xMax) / (2 * xMax)) * pw;
+      const yOf = v => pT + (1 - (Math.max(-yMax, Math.min(yMax, v)) + yMax) / (2 * yMax)) * ph;
+      const x0 = xOf(0), y0 = yOf(0);
+
+      const bubbles = pts.map(s => {
+        const cx = xOf(s.r21 || 0), cy = yOf(s.r5 || 0);
+        const r = Math.max(7, Math.min(18, 5 + Math.log10(Math.max(10, s.top5_cap_b || 20)) * 3.8));
+        const inTR = (s.r21 || 0) >= 0 && (s.r5 || 0) >= 0;
+        const inTL = (s.r21 || 0) < 0 && (s.r5 || 0) >= 0;
+        const inBR = (s.r21 || 0) >= 0 && (s.r5 || 0) < 0;
+        const col = inTR ? "#10b981" : inTL ? "#0ea5e9" : inBR ? "#f59e0b" : "#ef4444";
+        const isAct = s.name === activeName;
+        const shortNm = s.name.replace(/（.*?）/g, "").slice(0, 7);
+        const lblY = cy - r - 4 < pT + 10 ? cy + r + 11 : cy - r - 4;
+        return `<g class="dep-quad-pt cursor-pointer" data-secpick="${escHtml(s.name)}">
+          <title>${escHtml(s.name)} · Top5市值 $${Math.round(s.top5_cap_b || 0)}B · 1W ${s.r5 >= 0 ? "+" : ""}${s.r5}% · 1M ${s.r21 >= 0 ? "+" : ""}${s.r21}% · 主升 ${s.bp}%</title>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${isAct ? "0.45" : "0.24"}" stroke="${isAct ? "#a68a4d" : col}" stroke-width="${isAct ? "2.6" : "1.6"}"/>
+          <text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="${isAct ? "11" : "10"}" font-weight="${isAct ? "800" : "600"}" fill="currentColor">${escHtml(shortNm)}</text>
+        </g>`;
+      }).join("");
+
+      return `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[540px] h-[270px] sm:h-[300px] block text-[var(--foreground)] select-none">
+        <rect x="${x0}" y="${pT}" width="${W - pR - x0}" height="${y0 - pT}" fill="rgba(16,185,129,0.06)"/>
+        <rect x="${pL}" y="${pT}" width="${x0 - pL}" height="${y0 - pT}" fill="rgba(14,165,233,0.05)"/>
+        <rect x="${x0}" y="${y0}" width="${W - pR - x0}" height="${H - pB - y0}" fill="rgba(245,158,11,0.05)"/>
+        <rect x="${pL}" y="${y0}" width="${x0 - pL}" height="${H - pB - y0}" fill="rgba(239,68,68,0.06)"/>
+        <line x1="${pL}" y1="${y0}" x2="${W - pR}" y2="${y0}" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3"/>
+        <line x1="${x0}" y1="${pT}" x2="${x0}" y2="${H - pB}" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3"/>
+        <text x="${W - pR - 6}" y="${pT + 14}" text-anchor="end" font-size="10.5" font-weight="800" fill="#059669">🔥 主升領漲區（1M強＋1W續強）</text>
+        <text x="${pL + 6}" y="${pT + 14}" text-anchor="start" font-size="10.5" font-weight="800" fill="#0284c7">🆕 新起動反轉區（1W急彈）</text>
+        <text x="${W - pR - 6}" y="${H - pB - 6}" text-anchor="end" font-size="10" font-weight="700" fill="#d97706">⚠️ 高位休整區（勿高追）</text>
+        <text x="${pL + 6}" y="${H - pB - 6}" text-anchor="start" font-size="10" font-weight="700" fill="#dc2626">❄️ 資金撤離避雷區</text>
+        <text x="${W / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.6">← 1M 中期動能（Top 5 大市值均幅 %）→</text>
+        <text x="14" y="${H / 2}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.6" transform="rotate(-90 14 ${H / 2})">1W 短期爆發 %</text>
+        ${bubbles}
+      </svg>`;
+    }
+
     function renderDeploySectorRadar() {
       const isHk = DEP.mkt === "hk";
-      const subData = (DEPLOY_LITE?.sub_industries || SUMMARY?.sub_industries || {})[isHk ? "hk" : "us"] || [];
+      const mKey = isHk ? "hk" : "us";
+      const subData = (DEPLOY_LITE?.sub_industries || SUMMARY?.sub_industries || {})[mKey] || [];
+      const l1Data = (DEPLOY_LITE?.l1_sectors || {})[mKey] || [];
+      const themeObj = (DEPLOY_LITE?.theme_summary || {})[mKey] || null;
+
+      // Sync sort buttons & view buttons
+      document.querySelectorAll(".dep-secsort-btn").forEach(b => {
+        const on = b.dataset.secsort === DEP.secSort;
+        b.className = `dep-secsort-btn px-2 py-1 rounded-md font-bold cursor-pointer transition-colors ${on ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+      });
       document.querySelectorAll(".dep-secview-btn").forEach(b => {
         const on = b.dataset.secview === DEP.secView;
-        b.className = `dep-secview-btn px-2.5 py-1 rounded-md font-bold cursor-pointer transition-colors ${on ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+        b.className = `dep-secview-btn px-2 py-0.5 rounded-md font-bold cursor-pointer transition-colors ${on ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
       });
-      document.getElementById("dep-sec-l2-wrap")?.classList.toggle("hidden", DEP.secView !== "l2");
-      document.getElementById("dep-sec-l1-wrap")?.classList.toggle("hidden", DEP.secView !== "l1");
+      const isFlowView = DEP.secView === "l1";
+      document.getElementById("dep-sec-l2-wrap")?.classList.toggle("hidden", isFlowView);
+      document.getElementById("dep-sec-l1-wrap")?.classList.toggle("hidden", !isFlowView);
+      document.getElementById("dep-sec-matrix-wrap")?.classList.toggle("hidden", DEP.secView !== "matrix");
+      document.getElementById("dep-sec-quad-wrap")?.classList.toggle("hidden", DEP.secView !== "quad");
+
+      // 1-Line Auto-Generated Market Theme Verdict
+      const verdEl = document.getElementById("dep-theme-verdict");
+      if (verdEl) {
+        if (themeObj?.headline) {
+          verdEl.innerHTML = `<span class="font-extrabold text-[var(--primary)] mr-1.5">🧭 今日${isHk ? "港股" : "美股"}主線：</span><span>${escHtml(themeObj.headline)}</span>`;
+        } else {
+          verdEl.textContent = "正在分析今日一／二級板塊資金主線...";
+        }
+      }
 
       const leadBox = document.getElementById("dep-etf-lead-banner");
       if (leadBox) {
@@ -9106,9 +9253,68 @@
         leadBox.querySelectorAll(".dep-sym-row").forEach(el => el.addEventListener("click", () => selectStock(el.dataset.depsym)));
       }
 
-      if (DEP.secView !== "l2") return;
+      const fmtP = v => v == null ? "--" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(1)}%`;
+      const fmtCap = m => !m ? "" : (m >= 1000 ? `$${(m / 1000).toFixed(1)}T` : `$${Math.round(m)}B`);
+      const sortMetric = (obj, isL1 = false) => {
+        if (DEP.secSort === "1w") return Number(obj.r5 ?? -999);
+        if (DEP.secSort === "1m") return Number(obj.r21 ?? -999);
+        if (DEP.secSort === "3m") return Number((isL1 ? obj.r3m : obj.rs60) ?? -999);
+        return Number(obj.rank_score ?? -999);
+      };
 
-      const top3Box = document.getElementById("dep-sec-top3");
+      // Level-1 Sector Heat Tile Strip (US 11 SPDR + 3 Tech Probes / HK 12 Official HSCI Indexes)
+      const l1Box = document.getElementById("dep-l1-tiles");
+      const l1Lbl = document.getElementById("dep-l1-label");
+      const l1Pill = document.getElementById("dep-l1-active-pill");
+      if (l1Lbl) {
+        l1Lbl.textContent = isHk
+          ? "🏦 港股 12 大恒生官方一級行業（點擊篩選二級賽道）"
+          : "🏦 美股 11 大 SPDR 一級板塊 ＋ 科技風格探針（點擊篩選二級賽道）";
+      }
+      if (l1Box && l1Data.length) {
+        const sortedL1 = [...l1Data].sort((a, b) => sortMetric(b, true) - sortMetric(a, true));
+        l1Box.innerHTML = sortedL1.map(sec => {
+          const active = DEP.l1Filter === sec.l1_key && !sec.is_probe;
+          const activeProbe = DEP.l1Filter === sec.l1_key && sec.is_probe;
+          const primaryV = DEP.secSort === "1w" ? sec.r5 : DEP.secSort === "3m" ? sec.r3m : sec.r21;
+          const heatSt = _heatCellStyle(primaryV, DEP.secSort === "1w" ? 4.5 : 10);
+          return `<button type="button" data-l1pick="${escHtml(sec.l1_key)}" data-l1name="${escHtml(sec.name)}" data-l1code="${escHtml(sec.code)}" class="dep-l1-tile text-left rounded-lg border px-2 py-1.5 transition-all cursor-pointer ${active ? "border-[var(--primary)] ring-2 ring-[var(--primary)]/35" : (sec.is_probe ? "border-dashed border-amber-500/55" : "border-[var(--border)]")} hover:border-[var(--primary)]" style="${heatSt}">
+            <div class="flex items-center justify-between gap-1 text-[10.5px] leading-tight">
+              <span class="font-bold text-[var(--foreground)] truncate">${escHtml(sec.name)}</span>
+              <span class="font-mono text-[9.5px] opacity-75 shrink-0">${sec.is_probe ? `✨${escHtml(sec.code)}` : escHtml(sec.code.replace(/^HSCI/, ""))}</span>
+            </div>
+            <div class="flex items-center justify-between gap-1 font-mono text-[10px] mt-0.5 tabular-nums">
+              <span class="${sec.r5 >= 0 ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"} font-bold">1W ${fmtP(sec.r5)}</span>
+              <span class="opacity-85 ${sec.r21 >= 0 ? "text-emerald-800 dark:text-emerald-200" : "text-rose-800 dark:text-rose-200"}">1M ${fmtP(sec.r21)}</span>
+            </div>
+          </button>`;
+        }).join("");
+        l1Box.querySelectorAll(".dep-l1-tile").forEach(btn => btn.addEventListener("click", () => {
+          const k = btn.dataset.l1pick;
+          DEP.l1Filter = (DEP.l1Filter === k) ? null : k;
+          DEP.openSec = null;
+          renderDeploySectorRadar();
+        }));
+      }
+      if (l1Pill) {
+        if (DEP.l1Filter) {
+          const matchL1 = l1Data.find(x => x.l1_key === DEP.l1Filter && !x.is_probe) || l1Data.find(x => x.l1_key === DEP.l1Filter);
+          l1Pill.classList.remove("hidden");
+          l1Pill.innerHTML = `已篩選：${escHtml(matchL1?.name || DEP.l1Filter)} <button type="button" id="dep-l1-clear" class="ml-1 underline cursor-pointer">✕ 全部</button>`;
+          document.getElementById("dep-l1-clear")?.addEventListener("click", () => {
+            DEP.l1Filter = null;
+            DEP.openSec = null;
+            renderDeploySectorRadar();
+          });
+        } else {
+          l1Pill.classList.add("hidden");
+        }
+      }
+
+      if (isFlowView) return;
+
+      const matTbody = document.getElementById("dep-sec-matrix-tbody");
+      const quadSvg = document.getElementById("dep-sec-quad-svg");
       const drawer = document.getElementById("dep-sec-drawer");
       const coldStrip = document.getElementById("dep-sec-cold-strip");
       const allWrap = document.getElementById("dep-sec-all-wrap");
@@ -9116,15 +9322,27 @@
       const toggleBtn = document.getElementById("dep-sec-toggle-all");
 
       if (!subData.length) {
-        if (top3Box) top3Box.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-[var(--muted-foreground)]">正在載入二級細分賽道雷達...</div>`;
+        if (matTbody) matTbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-xs text-[var(--muted-foreground)]">正在載入二級細分賽道雷達...</td></tr>`;
         return;
       }
 
+      // Filter core institutional sectors (Top 5 total cap >= $25B US / $15B HK) + optional L1 drill-down
+      let corePool = subData.filter(x => x.is_core !== false);
+      if (!corePool.length) corePool = subData;
+      if (DEP.l1Filter) {
+        const subFiltered = corePool.filter(x => x.l1_key === DEP.l1Filter);
+        if (subFiltered.length) corePool = subFiltered;
+        else {
+          const anyFiltered = subData.filter(x => x.l1_key === DEP.l1Filter);
+          if (anyFiltered.length) corePool = anyFiltered;
+        }
+      }
+      const rankedCore = [...corePool].sort((a, b) => sortMetric(b, false) - sortMetric(a, false));
+
       if (!DEP.openSec || !subData.some(x => x.name === DEP.openSec)) {
-        DEP.openSec = subData[0].name;
+        DEP.openSec = rankedCore[0]?.name || subData[0]?.name;
       }
 
-      const fmtP = v => v == null ? "--" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(1)}%`;
       const rotStyle = t => t === "new"
         ? "border-sky-500/45 bg-sky-500/12 text-sky-700 dark:text-sky-300"
         : t === "hot_warn"
@@ -9138,43 +9356,54 @@
         ? `<span class="font-mono text-[10px] font-bold ${chg > 0 ? "text-emerald-600" : "text-rose-500"}">${chg > 0 ? `↑+${chg}` : `↓${chg}`}</span>`
         : "";
 
-      if (top3Box) {
-        top3Box.innerHTML = subData.slice(0, 3).map((sec, idx) => {
+      // Sub-view A1: Multi-Horizon Color-Graded Heatmap Matrix (Top 8 Core Sectors)
+      if (matTbody) {
+        const showRows = rankedCore.slice(0, 8);
+        matTbody.innerHTML = showRows.map((sec, idx) => {
           const active = DEP.openSec === sec.name;
-          const ldStr = (sec.leaders || []).map(l => l.sym).join(" · ");
           const rTag = sec.rot_tag || sec.status;
           const rTone = sec.rot_tone || (sec.tone === "bull" ? "strong" : sec.tone === "bear" ? "cold" : "neu");
-          return `<button type="button" data-secpick="${escHtml(sec.name)}" class="dep-sec-card text-left rounded-xl border p-3.5 space-y-2 transition-all cursor-pointer ${active ? "border-[var(--primary)] ring-2 ring-[var(--primary)]/20 bg-[var(--background)]" : "border-[var(--border)] bg-[var(--background)]/50 hover:border-[var(--primary)]/60"}">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-mono text-[10.5px] font-extrabold px-1.5 py-0.2 rounded bg-[var(--primary)]/15 text-[var(--primary)]">#${idx + 1}</span>
-                  <span class="font-bold text-sm text-[var(--foreground)] truncate">${escHtml(sec.name)}</span>
-                  <span class="text-[10.5px] font-mono text-[var(--muted-foreground)]">(${sec.n})</span>
-                  ${fmtRankChg(sec.rank_chg)}
-                </div>
+          const anchors = (sec.leaders || []).filter(l => l.role !== "alpha").slice(0, 3);
+          const alphas = (sec.leaders || []).filter(l => l.role === "alpha").slice(0, 2);
+          const ldrChips = [
+            ...anchors.map(l => `<span data-depsym="${escHtml(l.sym)}" class="dep-sym-chip inline-block mr-1 px-1.5 py-0.2 rounded bg-[var(--background)] border border-[var(--border)] font-bold hover:border-[var(--primary)]" title="👑 大盤風向標 (${fmtCap(l.mcap_b)})">${escHtml(l.sym)}</span>`),
+            ...alphas.map(l => `<span data-depsym="${escHtml(l.sym)}" class="dep-sym-chip inline-block mr-1 px-1.5 py-0.2 rounded bg-amber-500/10 border border-amber-500/35 text-amber-800 dark:text-amber-300 hover:border-amber-500" title="⚡ 彈性黑馬 (${Math.round(l.sc || 0)}分)">⚡${escHtml(l.sym)}</span>`),
+          ].join("");
+          return `<tr data-secpick="${escHtml(sec.name)}" class="dep-sec-row cursor-pointer transition-colors ${active ? "bg-[var(--primary)]/[0.09]" : "hover:bg-[var(--background)]/75"}">
+            <td class="py-2 px-2.5 font-mono font-bold text-[var(--muted-foreground)]">${idx + 1} ${fmtRankChg(sec.rank_chg)}</td>
+            <td class="py-2 px-2">
+              <div class="font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                <span>${active ? "▾ " : ""}${escHtml(sec.name)}</span>
+                <span class="font-mono text-[10px] font-normal text-[var(--muted-foreground)]">${fmtCap(sec.top5_cap_b)} · ${sec.n}股</span>
               </div>
-              <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${rotStyle(rTone)}">${escHtml(rTag)}</span>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[11px] pt-0.5">
-              <div class="rounded-md bg-[var(--card)] border border-[var(--border)] py-1"><div class="text-[9.5px] font-sans text-[var(--muted-foreground)]">主升占比</div><div class="font-bold ${sec.bp >= 55 ? "text-emerald-600" : "text-[var(--foreground)]"}">${sec.bp}%</div></div>
-              <div class="rounded-md bg-[var(--card)] border border-[var(--border)] py-1"><div class="text-[9.5px] font-sans text-[var(--muted-foreground)]">1W 中位</div><div class="font-bold ${sec.r5 >= 0 ? "text-emerald-600" : "text-rose-600"}">${fmtP(sec.r5)}</div></div>
-              <div class="rounded-md bg-[var(--card)] border border-[var(--border)] py-1"><div class="text-[9.5px] font-sans text-[var(--muted-foreground)]">1M 中位</div><div class="font-bold ${sec.r21 >= 0 ? "text-emerald-600" : "text-rose-600"}">${fmtP(sec.r21)}</div></div>
-              <div class="rounded-md bg-[var(--card)] border border-[var(--border)] py-1"><div class="text-[9.5px] font-sans text-[var(--muted-foreground)]">RS60</div><div class="font-bold ${sec.rs60 >= 0 ? "text-emerald-600" : "text-rose-600"}">${sec.rs60 >= 0 ? "+" : ""}${sec.rs60}</div></div>
-            </div>
-            <div class="flex items-center justify-between gap-2 text-[11px] pt-0.5">
-              <span class="font-mono text-[var(--muted-foreground)] truncate">龍頭：${escHtml(ldStr || "--")}</span>
-              <span class="text-[var(--primary)] font-semibold shrink-0">${active ? "▾ 已展開" : "▸ 看龍頭"}</span>
-            </div>
-          </button>`;
+            </td>
+            <td class="py-2 px-2 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded-full border text-[10px] font-bold ${rotStyle(rTone)}">${escHtml(rTag)}</span></td>
+            <td class="py-1.5 px-1.5 text-center font-mono text-[11px] font-bold tabular-nums rounded" style="${_heatCellStyle(sec.r5, 6)}">${fmtP(sec.r5)}</td>
+            <td class="py-1.5 px-1.5 text-center font-mono text-[11px] font-semibold tabular-nums" style="${_heatCellStyle(sec.r10, 10)}">${fmtP(sec.r10)}</td>
+            <td class="py-1.5 px-1.5 text-center font-mono text-[11px] font-bold tabular-nums" style="${_heatCellStyle(sec.r21, 16)}">${fmtP(sec.r21)}</td>
+            <td class="py-1.5 px-1.5 text-center font-mono text-[11px] tabular-nums" style="${_heatCellStyle(sec.rs60, 24)}">${sec.rs60 >= 0 ? "+" : ""}${sec.rs60}</td>
+            <td class="py-2 px-2 text-right font-mono font-bold ${sec.bp >= 60 ? "text-emerald-600" : sec.bp <= 35 ? "text-rose-600" : ""}">${Math.round(sec.bp)}%</td>
+            <td class="py-2 px-2 font-mono text-[10.5px] whitespace-nowrap">${ldrChips}</td>
+          </tr>`;
         }).join("");
-        top3Box.querySelectorAll(".dep-sec-card").forEach(btn => btn.addEventListener("click", () => {
-          DEP.openSec = btn.dataset.secpick;
+        matTbody.querySelectorAll(".dep-sec-row").forEach(tr => tr.addEventListener("click", (e) => {
+          const chip = e.target.closest(".dep-sym-chip");
+          if (chip) { selectStock(chip.dataset.depsym); return; }
+          DEP.openSec = tr.dataset.secpick;
           renderDeploySectorRadar();
         }));
       }
 
-      // Expanded Leader Drawer (with 180-Day Pattern Chart + News Catalyst!)
+      // Sub-view A2: Interactive SVG 4-Quadrant Rotation Bubble Map
+      if (DEP.secView === "quad" && quadSvg) {
+        quadSvg.innerHTML = _renderSectorQuadrantSvg(rankedCore, DEP.openSec);
+        quadSvg.querySelectorAll(".dep-quad-pt").forEach(g => g.addEventListener("click", () => {
+          DEP.openSec = g.dataset.secpick;
+          renderDeploySectorRadar();
+        }));
+      }
+
+      // Expanded 3+2 Leader Drawer (3 Large-Cap Anchors + 2 Alpha Picks · with 180D Charts & Catalysts!)
       const activeSec = subData.find(x => x.name === DEP.openSec);
       if (drawer && activeSec) {
         drawer.classList.remove("hidden");
@@ -9182,34 +9411,39 @@
         drawer.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-bold text-xs sm:text-sm text-[var(--foreground)]">👑 ${escHtml(activeSec.name)} · Top ${lds.length} 領漲龍頭</span>
+              <span class="font-bold text-xs sm:text-sm text-[var(--foreground)]">🧭 ${escHtml(activeSec.name)} · 👑 3大盤風向標 ＋ ⚡ 2彈性黑馬</span>
               <span class="text-[10.5px] font-bold px-2 py-0.2 rounded-full border ${rotStyle(activeSec.rot_tone)}">${escHtml(activeSec.rot_tag || activeSec.status)}</span>
-              <span class="text-[11px] font-mono text-[var(--muted-foreground)]">主升 ${activeSec.bp}% · 1W ${fmtP(activeSec.r5)} · 1M ${fmtP(activeSec.r21)} · 均分 ${activeSec.avg_sc}</span>
+              <span class="text-[11px] font-mono text-[var(--muted-foreground)]">Top5市值 ${fmtCap(activeSec.top5_cap_b)} · 主升 ${Math.round(activeSec.bp)}% · 1W ${fmtP(activeSec.r5)} · 1M ${fmtP(activeSec.r21)}</span>
             </div>
             <button type="button" id="dep-sec-jump-radar" class="text-[11px] font-semibold text-[var(--primary)] hover:underline cursor-pointer">在完整查股查看全部 ${activeSec.n} 隻 ›</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
             ${lds.map(l => {
               const inWl = myPfHas(l.sym);
+              const isAlpha = l.role === "alpha";
+              const roleBadge = isAlpha
+                ? `<span class="px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 font-bold text-[10px]">⚡ 彈性黑馬</span>`
+                : `<span class="px-1.5 py-0.2 rounded bg-[var(--primary)]/12 border border-[var(--primary)]/35 text-[var(--primary)] font-bold text-[10px]">👑 大盤風向標</span>`;
               const brkBox = (l.pb && l.res)
                 ? `<div class="rounded-md bg-amber-500/10 border border-amber-500/35 px-2 py-1 text-[10.5px] font-mono text-amber-800 dark:text-amber-300 font-semibold">🎯 突破價 ${fmtNum(l.res)} ${l.dist_res != null ? `(距突破 +${Number(l.dist_res).toFixed(1)}%)` : ""}</div>`
                 : (l.res && l.dist_res != null && l.dist_res > 0 && l.dist_res <= 8)
                   ? `<div class="rounded-md bg-[var(--card)] border border-[var(--border)] px-2 py-1 text-[10.5px] font-mono text-[var(--muted-foreground)]">阻力 ${fmtNum(l.res)} (+${Number(l.dist_res).toFixed(1)}%)</div>`
-                  : `<div class="rounded-md bg-emerald-500/10 border border-emerald-500/25 px-2 py-1 text-[10.5px] font-mono text-emerald-700 dark:text-emerald-300">📈 主升趨勢中（創階段高）</div>`;
+                  : `<div class="rounded-md bg-emerald-500/10 border border-emerald-500/25 px-2 py-1 text-[10.5px] font-mono text-emerald-700 dark:text-emerald-300">📈 1M ${fmtP(l.r21)} · RS60 ${l.rs60 != null ? (l.rs60 >= 0 ? "+" : "") + l.rs60 : "--"}</div>`;
               const earnPill = (typeof l.earn_days === "number" && l.earn_days <= 5)
                 ? `<span class="px-1.5 py-0.2 rounded bg-rose-600 text-white font-mono text-[10px] font-bold">🚨 ${l.earn_days}日後財報</span>` : "";
               const svg180 = renderMini180Svg(l.sym, l.res, l.stop, false);
               const catBar = renderCatalystBar(l.sym);
-              return `<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 flex flex-col justify-between gap-2 text-xs">
-                <div class="space-y-2">
+              return `<div class="rounded-xl border ${isAlpha ? "border-amber-500/35" : "border-[var(--border)]"} bg-[var(--card)] p-3 flex flex-col justify-between gap-2 text-xs">
+                <div class="space-y-1.5">
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0 cursor-pointer dep-ld-jump" data-sym="${escHtml(l.sym)}">
                       <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="font-mono font-bold text-sm text-[var(--foreground)] hover:text-[var(--primary)]">${escHtml(l.sym)}</span>
+                        ${roleBadge}
                         <span class="font-mono text-[10.5px] font-bold px-1.5 py-0.2 rounded bg-[var(--secondary)] text-[var(--foreground)]">${Math.round(l.sc || 0)}分</span>
                         ${earnPill}
                       </div>
-                      <div class="text-[11px] text-[var(--muted-foreground)] truncate">${escHtml(l.name)}</div>
+                      <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${escHtml(l.name)} · <span class="font-mono">${fmtCap(l.mcap_b)}</span></div>
                     </div>
                     <div class="text-right font-mono shrink-0">
                       <div class="font-bold text-[var(--foreground)]">${fmtNum(l.px)}</div>
@@ -9254,14 +9488,14 @@
       // Rising New Themes + Cold Warning Strip
       if (coldStrip) {
         const rising = subData.filter(s => s.rot_tone === "new").slice(0, 3);
-        const colds = subData.filter(s => s.tone === "bear").sort((a, b) => a.r5 - b.r5).slice(0, 3);
+        const colds = subData.filter(s => s.is_core !== false && (s.rot_tone === "cold" || s.tone === "bear")).sort((a, b) => a.r21 - b.r21).slice(0, 3);
         const riseHtml = rising.length
           ? `<span class="font-bold text-sky-600 dark:text-sky-400">🆕 剛冒起新主線：</span>` +
             rising.map(c => `<button type="button" data-secpick="${escHtml(c.name)}" class="dep-sec-cold px-2 py-0.5 rounded-full border border-sky-500/35 bg-sky-500/10 text-sky-700 dark:text-sky-300 font-mono cursor-pointer hover:opacity-85">${escHtml(c.name)} <span class="font-bold">${fmtP(c.r5)}</span></button>`).join("")
           : "";
         const coldHtml = colds.length
           ? `<span class="font-bold text-rose-600 dark:text-rose-400 ml-1">❄️ 退潮避雷：</span>` +
-            colds.map(c => `<button type="button" data-secpick="${escHtml(c.name)}" class="dep-sec-cold px-2 py-0.5 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300 font-mono cursor-pointer hover:opacity-85">${escHtml(c.name)} <span class="font-bold">${fmtP(c.r5)}</span></button>`).join("")
+            colds.map(c => `<button type="button" data-secpick="${escHtml(c.name)}" class="dep-sec-cold px-2 py-0.5 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300 font-mono cursor-pointer hover:opacity-85">${escHtml(c.name)} <span class="font-bold">1M ${fmtP(c.r21)}</span></button>`).join("")
           : "";
         coldStrip.innerHTML = (riseHtml + coldHtml) || `<span class="text-[var(--muted-foreground)]">目前板塊走勢平穩</span>`;
         coldStrip.querySelectorAll(".dep-sec-cold").forEach(b => b.addEventListener("click", () => {
@@ -9270,20 +9504,21 @@
         }));
       }
 
-      // Full Expandable Sub-Industry Table
-      if (toggleBtn) toggleBtn.textContent = DEP.showAllSec ? `▴ 收合全部 ${subData.length} 個細分賽道` : `▾ 展開全部 ${subData.length} 個細分賽道排行`;
+      // Full Expandable Sub-Industry Table (all sectors sorted by active horizon)
+      const fullSorted = [...subData].sort((a, b) => sortMetric(b, false) - sortMetric(a, false));
+      if (toggleBtn) toggleBtn.textContent = DEP.showAllSec ? `▴ 收合全部 ${fullSorted.length} 個細分賽道` : `▾ 展開全部 ${fullSorted.length} 個細分賽道排行（含冷門賽道）`;
       if (allWrap) allWrap.classList.toggle("hidden", !DEP.showAllSec);
       if (DEP.showAllSec && allTbody) {
-        allTbody.innerHTML = subData.map((sec, idx) => `
+        allTbody.innerHTML = fullSorted.map((sec, idx) => `
           <tr data-secpick="${escHtml(sec.name)}" class="dep-sec-row cursor-pointer hover:bg-[var(--background)]/70 ${DEP.openSec === sec.name ? "bg-[var(--primary)]/[0.06]" : ""}">
             <td class="py-2 px-2.5 font-mono text-[var(--muted-foreground)]">${idx + 1} ${fmtRankChg(sec.rank_chg)}</td>
-            <td class="py-2 px-2 font-semibold text-[var(--foreground)]">${escHtml(sec.name)} <span class="font-mono text-[10.5px] text-[var(--muted-foreground)]">(${sec.n})</span></td>
+            <td class="py-2 px-2 font-semibold text-[var(--foreground)]">${escHtml(sec.name)} <span class="font-mono text-[10.5px] text-[var(--muted-foreground)]">(${fmtCap(sec.top5_cap_b)} · ${sec.n}股)</span></td>
             <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded border text-[10.5px] font-bold ${rotStyle(sec.rot_tone)}">${escHtml(sec.rot_tag || sec.status)}</span></td>
-            <td class="py-2 px-2 text-right font-mono font-bold ${sec.bp >= 55 ? "text-emerald-600" : sec.bp < 38 ? "text-rose-600" : ""}">${sec.bp}%</td>
+            <td class="py-2 px-2 text-right font-mono font-bold ${sec.bp >= 60 ? "text-emerald-600" : sec.bp <= 35 ? "text-rose-600" : ""}">${Math.round(sec.bp)}%</td>
             <td class="py-2 px-2 text-right font-mono font-bold ${sec.r5 >= 0 ? "text-emerald-600" : "text-rose-600"}">${fmtP(sec.r5)}</td>
             <td class="py-2 px-2 text-right font-mono ${sec.r21 >= 0 ? "text-emerald-600" : "text-rose-600"}">${fmtP(sec.r21)}</td>
             <td class="py-2 px-2 text-right font-mono ${sec.rs60 >= 0 ? "text-emerald-600" : "text-rose-600"}">${sec.rs60 >= 0 ? "+" : ""}${sec.rs60}</td>
-            <td class="py-2 px-2 font-mono text-[11px]">${(sec.leaders || []).map(l => `<span data-depsym="${escHtml(l.sym)}" class="dep-sym-chip inline-block mr-1 px-1.5 py-0.2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)]">${escHtml(l.sym)}</span>`).join("")}</td>
+            <td class="py-2 px-2 font-mono text-[11px]">${(sec.leaders || []).map(l => `<span data-depsym="${escHtml(l.sym)}" class="dep-sym-chip inline-block mr-1 px-1.5 py-0.2 rounded bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)]">${l.role === "alpha" ? "⚡" : ""}${escHtml(l.sym)}</span>`).join("")}</td>
           </tr>`).join("");
         allTbody.querySelectorAll(".dep-sec-row").forEach(tr => tr.addEventListener("click", (e) => {
           const chip = e.target.closest(".dep-sym-chip");
