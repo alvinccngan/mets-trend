@@ -9747,6 +9747,11 @@
                 ? `<span class="text-emerald-700 dark:text-emerald-300 font-semibold">📈 淨流入${cmfStr}</span>`
                 : `<span class="text-[var(--muted-foreground)]">資金 ${Math.round(s.score_flow || 0)}/30</span>`;
 
+        const bdaTag = s.breakdown_alert
+          ? ` <span class="text-rose-700 dark:text-rose-300 font-bold">🔻 破位 跌穿${s.breakdown_alert.zone_lo}・量×${s.breakdown_alert.vol_ratio}</span>` : "";
+        const rrSplit = (s.lane_rr_pre != null || s.lane_rr_post != null)
+          ? ` <span class="text-[var(--muted-foreground)]" title="突破前：現價→觸發位 vs 止損；突破後：觸發位→下一阻力/量度升幅 vs 回落止損">RR 突破前 ${s.lane_rr_pre ?? "–"}R ／ 突破後 ${s.lane_rr_post ?? "–"}R${s.lane_tgt_post ? "→" + s.lane_tgt_post : ""}</span>` : "";
+        const flowTagFull = flowTag + bdaTag + rrSplit;
         const svgHtml = renderMini180Svg(s.symbol, s.sr_res1, stpPx, isWarn);
         const catHtml = renderCatalystBar(s.symbol);
 
@@ -9779,7 +9784,7 @@
             <div class="grid grid-cols-3 gap-1.5 font-mono text-[10.5px] bg-[var(--card)] rounded-lg border border-[var(--border)] p-2">
               <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">技術止損</div><div class="font-bold text-rose-600 dark:text-rose-400">${fmtNum(stpPx)}${stpPct != null ? ` (-${Number(stpPct).toFixed(1)}%)` : ""}</div></div>
               <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">距支持 / 2R頂</div><div class="font-bold text-[var(--foreground)]">${s.sup_dist != null ? `+${Number(s.sup_dist).toFixed(1)}%` : "--"} / ${s.max_2r ? fmtNum(s.max_2r) : "--"}</div></div>
-              <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">資金面</div><div class="font-sans truncate">${flowTag}</div></div>
+              <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">資金面</div><div class="font-sans truncate">${flowTagFull}</div></div>
             </div>
             ${catHtml}
           </div>
