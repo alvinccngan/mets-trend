@@ -1202,7 +1202,7 @@
         <span id="ds-meta" class="text-[11px] font-mono text-[var(--muted-foreground)]">載入中…</span>
       </div>
       <div id="adv-pool-pills" class="flex flex-wrap items-center gap-1.5">
-        <button type="button" data-advsig="PULLBACK" class="adv-pill px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold cursor-pointer">🧲 等回踩全表</button>
+        <button type="button" data-advsig="PULLBACK" class="adv-pill px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold cursor-pointer">🧲 回踩買點全表</button>
         <button type="button" data-advsig="PRE_BREAKOUT" class="adv-pill px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold cursor-pointer">🎯 待突破全表</button>
         <button type="button" data-advsig="SCOUT" class="adv-pill px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold cursor-pointer">🟦 初步買 30%</button>
         <button type="button" data-advsig="MEGA3" class="adv-pill px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold cursor-pointer">👑 大盤強勢（≥$50B）</button>
@@ -9773,7 +9773,7 @@
         { k: "top3",  lbl: "🏆 今日必看 Top 3",   desc: "嚴格鎖定中／大／超大盤（≥ $10B）、綜合分 ≥ 68、緊貼技術支持（≤ +6.5%）、疊加二級強勢賽道順風加權（同行業最多 2 隻）。" },
         { k: "pre",   lbl: "🎯 準備突破（預先部署）", desc: "站上 200MA、評分 ≥ 65、距離關鍵突破位僅 0%–6.5%，列出精準突破觸發價與止損距離，方便盤前掛單／設提醒。" },
         { k: "fresh", lbl: "🚀 嚴選新買入",       desc: "近 3 日內新觸發主升買入或 ⚡ 雙重確認（≥ $10B · 評分 ≥ 68 · 緊貼支持 · 資金淨流入）。" },
-        { k: "dip",   lbl: "🎯 Martin 回踩買點",     desc: "週線多頭確認 → 回踩 9EMA／21EMA／前頂／未補裂口／Anchored VWAP 共振支持（星級＝命中種類數）→ 等短周期向上突破才買，絕不接飛刀。另含大盤（≥ $50B）右側止跌收紅＋資金流入之抄底。只用日線；小時／15分／5分鐘請自行喺券商圖確認。" },
+        { k: "dip",   lbl: "🧲 回踩買點（統一版）", desc: "統一整合「等回踩」與「Martin 回踩」：週線／中期多頭＋回踩 ≥2 重共振支持（9/21EMA、前頂、未補裂口、AVWAP、20/50MA）＋資金淨流入。分為【✅ 已觸發】（短周期向上突破，可行動）及【⏳ 等觸發】（縮量回踩觀察中，唔提早接刀）。小時／15分／5分鐘請自行喺券商圖確認。" },
         { k: "warn",  lbl: "⚠️ 破位/派貨警示",   desc: "中大盤股（≥ $10B）觸發 🚨 高位異常放量派貨或 ⚠️ 近 3 日破位離場警號，提醒減持或嚴守止損。" },
       ];
       if (!subDefs.some(x => x.k === DEP.sub)) DEP.sub = "top3";
@@ -11530,6 +11530,15 @@
         <p class="text-[11px] text-[var(--muted-foreground)]">用最直接嘅投資者語言解釋頁面常見訊號，唔使估意思。</p>
       </div>
       <button type="button" id="btn-close-glossary" class="px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-bold cursor-pointer">✕ 關閉</button>
+    </div>
+    <div class="rounded-xl border border-[var(--primary)]/35 bg-[var(--primary)]/[0.04] p-3 space-y-1.5">
+      <div class="font-extrabold text-[var(--foreground)]">📋 M.E.T.S. 統一 4 大主訊號準則（全站一致・破位警示最高互斥）</div>
+      <div class="space-y-1 text-[11px] text-[var(--muted-foreground)] leading-relaxed">
+        <div><b>1. 🚀 突破買入</b>：主趨勢剛新買／雙重確認（≤3日），分數 ≥68，美股 ≥$25B 兼 CMF20 ≥ 0（港股 ≥$10B）。</div>
+        <div><b>2. 🎯 蓄勢待發</b>：收市 &gt; 200MA、RS60 &gt; 0、距阻力 ≤3%（VCP/EP/均線發散 ≤4.5%）；分開計「突破前 RR」及「突破後 RR」。</div>
+        <div><b>3. 🧲 回踩買點</b>（統一「等回踩」與「Martin 回踩」）：週線／中期多頭＋回踩 ≥2 重共振支持（9/21EMA、前頂、裂口、AVWAP）＋資金淨流入。<b>⏳等觸發</b>＝縮量觀察唔接刀；<b>✅已觸發</b>＝破昨高或收復 9EMA。</div>
+        <div><b>4. 🔻 破位／派貨警示</b>（最高優先・互斥）：放量跌穿<b>前一日</b>確認支撐區下沿 0.5%（量 ≥1.3×）或高位派貨／破位離場，觸發後絕唔會同時入選任何買入榜。</div>
+      </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
       <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 space-y-1">
