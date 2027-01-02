@@ -171,6 +171,7 @@
       <button type="button" data-page="deploy" class="page-nav-btn is-active">🎯 今日部署</button>
       <button type="button" data-page="watchlist" class="page-nav-btn">📌 自選與倉位 <span id="nav-wl-cnt" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] font-mono text-[10px]">0</span></button>
       <button type="button" data-page="daily" class="page-nav-btn">📊 進階訊號池</button>
+      <button type="button" data-page="options" class="page-nav-btn">⚡ 異動期權 <span id="nav-opt-cnt" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono text-[10px]">0</span></button>
       <button type="button" data-page="radar" class="page-nav-btn">🔎 完整查股</button>
       <button type="button" data-page="market" class="page-nav-btn">🌍 大市與宏觀</button>
       <button type="button" data-page="strategy" class="page-nav-btn ml-auto" style="font-size:12px">📊 成績單與方法論</button>
@@ -607,6 +608,77 @@
     </section>
 
     <!-- ==================== PAGE 1: 📌 自選與倉位 (3-Second Health Check + Single-Trade Risk Position Calculator) ==================== -->
+    <!-- ==================== PAGE: ⚡ 異動期權通知 (US & HK Large/Mega-Cap Unusual Options) ==================== -->
+    <section id="view-options" class="hidden space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)]">⚡ 異動期權通知 · 美股及港股大盤／超大盤</h2>
+              <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">大盤 ≥ $50B · 超大盤 ≥ $200B</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">追蹤機構級異常期權建倉（高 Vol/OI 倍數、大額權利金、港交所真實未平倉變化 Change in OI），並自動交叉比對 M.E.T.S. 趨勢與派貨訊號。</p>
+          </div>
+          <div id="opt-asof" class="text-[11px] font-mono text-[var(--muted-foreground)]">載入中...</div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--border)]/60 text-xs">
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+            <button type="button" data-optmkt="all" class="opt-mkt-btn px-2.5 py-1 rounded-md font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">🌐 全部</button>
+            <button type="button" data-optmkt="US" class="opt-mkt-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)]">🇺🇸 美股</button>
+            <button type="button" data-optmkt="HK" class="opt-mkt-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)]">🇭🇰 港股</button>
+          </div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+            <button type="button" data-opttier="all" class="opt-tier-btn px-2.5 py-1 rounded-md font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">全部市值</button>
+            <button type="button" data-opttier="超大盤" class="opt-tier-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)]">👑 超大盤 ≥$200B</button>
+            <button type="button" data-opttier="大盤" class="opt-tier-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-[var(--muted-foreground)]">🏆 大盤 $50–200B</button>
+          </div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+            <button type="button" data-optside="all" class="opt-side-btn px-2.5 py-1 rounded-md font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">全部方向</button>
+            <button type="button" data-optside="CALL" class="opt-side-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-emerald-700 dark:text-emerald-300">🟢 異動 Call</button>
+            <button type="button" data-optside="PUT" class="opt-side-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-rose-700 dark:text-rose-300">🔴 異動 Put</button>
+            <button type="button" data-optside="RES" class="opt-side-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-amber-700 dark:text-amber-300">⭐ 只看趨勢共振</button>
+          </div>
+          <input id="opt-search" type="text" placeholder="搜尋代碼／名稱／板塊..." class="ml-auto px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs w-44 sm:w-56 focus:outline-none focus:border-[var(--primary)]"/>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div id="opt-kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- Hot Symbols Bar -->
+      <div id="opt-hot-bar" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 flex flex-wrap items-center gap-1.5 text-xs"></div>
+
+      <!-- Main Unusual Options Feed -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--background)]/70 text-[10.5px] text-[var(--muted-foreground)] font-bold">
+                <th class="py-2.5 px-3">標的 · 市值</th>
+                <th class="py-2.5 px-2.5">方向 · 合約</th>
+                <th class="py-2.5 px-2.5 text-right">現價 / 價外</th>
+                <th class="py-2.5 px-2.5 text-right">成交量 / OI</th>
+                <th class="py-2.5 px-2.5 text-right">Vol/OI · 異動</th>
+                <th class="py-2.5 px-2.5 text-right">估算權利金 / IV</th>
+                <th class="py-2.5 px-3">異動標籤 &amp; METS 共振</th>
+                <th class="py-2.5 px-2.5 text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="opt-tbody" class="divide-y divide-[var(--border)]/60"></tbody>
+          </table>
+        </div>
+        <div id="opt-empty" class="hidden py-10 text-center text-xs text-[var(--muted-foreground)]">暫無符合篩選條件的異動期權通知。</div>
+      </div>
+
+      <!-- Methodology & Data Source Footer -->
+      <div id="opt-source-note" class="rounded-xl border border-[var(--border)] bg-[var(--card)]/60 px-3.5 py-2.5 text-[11px] text-[var(--muted-foreground)] space-y-1">
+        <div><b>📊 異動篩選準則：</b>美股（≥$50B）要求單合約成交量 ≥ 500 張、Vol/OI ≥ 1.5×、估算權利金 ≥ $250K（超大盤 ≥ $500K）、價外 -5% 至 +35%、1–75 DTE；港股（≥$50B）取自 <b>HKEX 港交所官方每日股票期權報告</b>，要求成交量 ≥ 300 張且 Vol/OI ≥ 1.2× 或單日未平倉淨增（Change in OI）≥ 500 張（+30%）。</div>
+        <div><b>⚠️ 提示：</b>盤後數據反映當日建倉與對沖活動，期權異動未必等同單邊方向（可能為機構對沖或價差組合），建議結合「⭐ 趨勢共振看多」或「🚨 破位共振看空」與正股 K 線一起解讀。</div>
+      </div>
+    </section>
+
     <section id="view-watchlist" class="hidden space-y-4">
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         <!-- Left: 3-Second Watchlist & Holdings Health Check -->
@@ -5192,17 +5264,18 @@
     })();
     function setActivePage(page, updateHash = true) {
       if (page === "monitor" || page === "macro") page = "market";
-      activePage = ["deploy", "watchlist", "daily", "market", "strategy", "radar"].includes(page) ? page : "deploy";
-      const isDep = activePage === "deploy", isWl = activePage === "watchlist", isDaily = activePage === "daily", isMkt = activePage === "market", isStrat = activePage === "strategy", isRad = activePage === "radar";
+      activePage = ["deploy", "watchlist", "daily", "options", "market", "strategy", "radar"].includes(page) ? page : "deploy";
+      const isDep = activePage === "deploy", isWl = activePage === "watchlist", isDaily = activePage === "daily", isOpt = activePage === "options", isMkt = activePage === "market", isStrat = activePage === "strategy", isRad = activePage === "radar";
       const show = (id, on) => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !on); };
       show("view-deploy", isDep);
       show("view-watchlist", isWl);
+      show("view-options", isOpt);
       show("cmd-center-30s", false);
       show("view-daily", isDaily); show("view-radar", isRad); show("view-strategy", isStrat);
       show("view-monitor", isMkt); show("view-macro", isMkt); show("regime-banner", isMkt);
       document.querySelectorAll(".page-nav-btn").forEach(btn => btn.classList.toggle("is-active", btn.dataset.page === activePage));
       if (updateHash) {
-        const h = isDep ? "#deploy" : isWl ? "#watchlist" : isDaily ? "#today" : isMkt ? "#market" : isStrat ? "#strategy" : null;
+        const h = isDep ? "#deploy" : isWl ? "#watchlist" : isDaily ? "#today" : isOpt ? "#options" : isMkt ? "#market" : isStrat ? "#strategy" : null;
         if (h) history.replaceState(null, "", h); else history.replaceState(null, "", window.location.pathname + window.location.search);
       }
       if (isDep) {
@@ -5222,6 +5295,8 @@
         requestAnimationFrame(() => drawKLine());
       } else if (isDaily) {
         if (typeof renderScreener === "function" && SUMMARY) renderScreener();
+      } else if (isOpt) {
+        if (typeof renderOptionsPage === "function") renderOptionsPage();
       }
     }
 
@@ -10904,6 +10979,197 @@
       if (LIVE_6STOCK_SIM?.hk) renderSimCard(LIVE_6STOCK_SIM.hk, "hk", "text-sky-700 dark:text-sky-400", "恒指", "mpHkLiveCurveCanvas", "#0ea5e9", "rgba(14,165,233,0.12)");
     }
 
+    // ==================== ⚡ 異動期權通知 (US & HK Large/Mega-Cap) ====================
+    let UNUSUAL_OPTIONS = null;
+    const OPT_UI = { mkt: "all", tier: "all", side: "all", q: "", wired: false };
+
+    function updateNavOptCount() {
+      const badge = document.getElementById("nav-opt-cnt");
+      if (!badge || !UNUSUAL_OPTIONS) return;
+      const n = (UNUSUAL_OPTIONS.us?.alerts?.length || 0) + (UNUSUAL_OPTIONS.hk?.alerts?.length || 0);
+      if (n > 0) { badge.textContent = String(n); badge.classList.remove("hidden"); }
+      else badge.classList.add("hidden");
+    }
+
+    function _wireOptionsControls() {
+      if (OPT_UI.wired) return;
+      OPT_UI.wired = true;
+      document.querySelectorAll(".opt-mkt-btn").forEach(b => b.addEventListener("click", () => { OPT_UI.mkt = b.dataset.optmkt; renderOptionsPage(); }));
+      document.querySelectorAll(".opt-tier-btn").forEach(b => b.addEventListener("click", () => { OPT_UI.tier = b.dataset.opttier; renderOptionsPage(); }));
+      document.querySelectorAll(".opt-side-btn").forEach(b => b.addEventListener("click", () => { OPT_UI.side = b.dataset.optside; renderOptionsPage(); }));
+      const inp = document.getElementById("opt-search");
+      if (inp) inp.addEventListener("input", () => { OPT_UI.q = inp.value.trim().toUpperCase(); renderOptionsPage(); });
+    }
+
+    function renderOptionsPage() {
+      _wireOptionsControls();
+      const setGrp = (sel, key, val) => document.querySelectorAll(sel).forEach(b => {
+        const on = b.dataset[key] === val;
+        b.classList.toggle("bg-[var(--primary)]", on);
+        b.classList.toggle("text-[var(--primary-foreground)]", on);
+      });
+      setGrp(".opt-mkt-btn", "optmkt", OPT_UI.mkt);
+      setGrp(".opt-tier-btn", "opttier", OPT_UI.tier);
+      setGrp(".opt-side-btn", "optside", OPT_UI.side);
+
+      const tbody = document.getElementById("opt-tbody");
+      const empty = document.getElementById("opt-empty");
+      const kpiBox = document.getElementById("opt-kpi-strip");
+      const hotBox = document.getElementById("opt-hot-bar");
+      const asofEl = document.getElementById("opt-asof");
+      if (!tbody) return;
+
+      if (!UNUSUAL_OPTIONS) {
+        tbody.innerHTML = "";
+        if (empty) { empty.classList.remove("hidden"); empty.textContent = "載入異動期權數據中..."; }
+        return;
+      }
+
+      const us = UNUSUAL_OPTIONS.us || {}, hk = UNUSUAL_OPTIONS.hk || {};
+      if (asofEl) {
+        asofEl.textContent = `美股 ${us.asof || "--"}（${us.scanned_n || 0}/${us.universe_n || 0}）· 港股 ${hk.asof || "--"}（${hk.scanned_n || 0}類）· 更新 ${UNUSUAL_OPTIONS.updated_utc || ""}`;
+      }
+
+      const rawAll = [...(us.alerts || []), ...(hk.alerts || [])];
+      const byMkt = rawAll.filter(a => OPT_UI.mkt === "all" || a.mkt === OPT_UI.mkt);
+      const filtered = byMkt.filter(a => {
+        if (OPT_UI.tier !== "all" && a.cap_tier !== OPT_UI.tier) return false;
+        if (OPT_UI.side === "CALL" && a.side !== "CALL") return false;
+        if (OPT_UI.side === "PUT" && a.side !== "PUT") return false;
+        if (OPT_UI.side === "RES" && a.res_kind !== "bull_res" && a.res_kind !== "bear_res") return false;
+        if (OPT_UI.q) {
+          const hay = `${a.symbol} ${a.name} ${a.sector} ${a.sub_ind} ${a.hkats || ""}`.toUpperCase();
+          if (!hay.includes(OPT_UI.q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.u_score || 0) - (a.u_score || 0));
+
+      // KPI Strip
+      const nAll = filtered.length;
+      const nMega = filtered.filter(a => a.cap_tier === "超大盤").length;
+      const nCalls = filtered.filter(a => a.side === "CALL").length;
+      const nPuts = filtered.filter(a => a.side === "PUT").length;
+      const cPct = nAll > 0 ? Math.round(nCalls / nAll * 100) : 50;
+      const nBullRes = filtered.filter(a => a.res_kind === "bull_res").length;
+      const nBearRes = filtered.filter(a => a.res_kind === "bear_res").length;
+      const totPremM = filtered.reduce((s, a) => s + (a.prem_k || 0), 0) / 1000;
+      if (kpiBox) {
+        kpiBox.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">異動期權警報</div>
+            <div class="text-xl font-mono font-extrabold text-[var(--foreground)] mt-0.5">${nAll} <span class="text-xs font-normal text-[var(--muted-foreground)]">筆</span></div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5">👑 超大盤 ${nMega} · 🏆 大盤 ${nAll - nMega}</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">多空異動分佈（Call / Put）</div>
+            <div class="text-lg font-mono font-extrabold mt-0.5"><span class="text-emerald-600 dark:text-emerald-400">${nCalls}C</span> <span class="text-[var(--muted-foreground)]">/</span> <span class="text-rose-600 dark:text-rose-400">${nPuts}P</span></div>
+            <div class="w-full h-1.5 rounded-full bg-rose-500/25 overflow-hidden mt-1.5"><div class="h-full bg-emerald-500" style="width:${cPct}%"></div></div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">⭐ METS 趨勢共振</div>
+            <div class="text-lg font-mono font-extrabold mt-0.5"><span class="text-emerald-600 dark:text-emerald-400">多 ${nBullRes}</span> <span class="text-[var(--muted-foreground)]">·</span> <span class="text-rose-600 dark:text-rose-400">空 ${nBearRes}</span></div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5">期權異動與正股趨勢同向</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">美股異動權利金／市場 P/C</div>
+            <div class="text-lg font-mono font-extrabold text-[var(--foreground)] mt-0.5">${totPremM > 0 ? `$${totPremM.toFixed(1)}M` : "--"}</div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5">美股 P/C ${us.pc_ratio ?? "--"} · 港股 P/C ${hk.pc_ratio ?? "--"}</div>
+          </div>`;
+      }
+
+      // Hot symbols chips
+      const hots = OPT_UI.mkt === "US" ? (us.hot_symbols || []) : OPT_UI.mkt === "HK" ? (hk.hot_symbols || []) : [...(us.hot_symbols || []).slice(0, 5), ...(hk.hot_symbols || []).slice(0, 4)];
+      if (hotBox) {
+        if (hots.length) {
+          hotBox.classList.remove("hidden");
+          hotBox.innerHTML = `<span class="font-bold text-[var(--muted-foreground)] mr-1">🔥 最熱異動標的：</span>` +
+            hots.map(x => `<button type="button" data-hotsym="${escHtml(x.symbol)}" class="opt-hot-chip px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-mono text-[11px] font-bold cursor-pointer">${x.mkt === "HK" ? "🇭🇰" : "🇺🇸"} ${escHtml(x.symbol)} <span class="text-emerald-600">${x.calls ? x.calls + "C" : ""}</span><span class="text-rose-600">${x.puts ? (x.calls ? "/" : "") + x.puts + "P" : ""}</span></button>`).join("") +
+            (OPT_UI.q ? `<button type="button" id="opt-clear-q" class="ml-auto text-[11px] text-[var(--primary)] font-bold cursor-pointer hover:underline">清除篩選</button>` : "");
+          hotBox.querySelectorAll(".opt-hot-chip").forEach(b => b.addEventListener("click", () => {
+            OPT_UI.q = b.dataset.hotsym.toUpperCase();
+            const inp = document.getElementById("opt-search"); if (inp) inp.value = OPT_UI.q;
+            renderOptionsPage();
+          }));
+          hotBox.querySelector("#opt-clear-q")?.addEventListener("click", () => {
+            OPT_UI.q = "";
+            const inp = document.getElementById("opt-search"); if (inp) inp.value = "";
+            renderOptionsPage();
+          });
+        } else {
+          hotBox.classList.add("hidden");
+        }
+      }
+
+      if (!filtered.length) {
+        tbody.innerHTML = "";
+        if (empty) { empty.classList.remove("hidden"); empty.textContent = "暫無符合篩選條件的異動期權通知。"; }
+        return;
+      }
+      if (empty) empty.classList.add("hidden");
+
+      const fmtPrem = k => k == null ? "—" : k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${Math.round(k)}K`;
+      tbody.innerHTML = filtered.map(a => {
+        const isCall = a.side === "CALL";
+        const sideCls = isCall ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35" : "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35";
+        const tierCls = a.cap_tier === "超大盤" ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : "bg-slate-500/15 text-[var(--muted-foreground)]";
+        const resCls = a.res_kind === "bull_res" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40"
+          : a.res_kind === "bear_res" ? "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40"
+          : a.res_kind === "hedge" ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40"
+          : "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40";
+        const chgCol = a.chg >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400";
+        const otmTxt = a.otm_pct >= 0 ? `價外 +${a.otm_pct}%` : `價內 ${a.otm_pct}%`;
+        const oiChgHtml = a.oi_chg != null ? `<div class="text-[10.5px] font-bold ${a.oi_chg >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600"}">OI ${a.oi_chg >= 0 ? "+" : ""}${a.oi_chg.toLocaleString()}</div>` : "";
+        const pxUnit = a.mkt === "HK" ? `HK$${a.px}` : `$${a.px}`;
+        const premCol = a.prem_k != null ? `<div class="font-bold text-[var(--foreground)]">${fmtPrem(a.prem_k)}</div>` : `<div class="font-bold text-[var(--foreground)]">${pxUnit} <span class="text-[10px] font-normal text-[var(--muted-foreground)]">/股</span></div>`;
+        return `<tr class="hover:bg-[var(--background)]/50 transition-colors">
+          <td class="py-2.5 px-3">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-mono font-extrabold text-[var(--foreground)] cursor-pointer hover:text-[var(--primary)] opt-jump" data-sym="${escHtml(a.symbol)}">${a.mkt === "HK" ? "🇭🇰" : "🇺🇸"} ${escHtml(a.symbol)}</span>
+              <span class="px-1.5 py-0.2 rounded text-[10px] font-bold ${tierCls}">${a.cap_tier === "超大盤" ? "👑 超大盤" : "大盤"} $${Math.round(a.mcap_b)}B</span>
+            </div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)] truncate max-w-[190px]">${escHtml(a.name)}${a.sector ? ` · ${escHtml(a.sector)}` : ""}</div>
+          </td>
+          <td class="py-2.5 px-2.5 whitespace-nowrap">
+            <span class="inline-block px-1.5 py-0.5 rounded border font-mono font-extrabold text-[10.5px] ${sideCls}">${isCall ? "🟢 CALL" : "🔴 PUT"} ${a.strike}</span>
+            <div class="font-mono text-[10.5px] text-[var(--muted-foreground)] mt-0.5">${escHtml(a.expiry)} <span class="font-bold text-[var(--foreground)]">(${a.dte}d)</span></div>
+          </td>
+          <td class="py-2.5 px-2.5 text-right font-mono whitespace-nowrap">
+            <div class="font-bold text-[var(--foreground)]">${a.spot} <span class="text-[10.5px] ${chgCol}">${a.chg >= 0 ? "+" : ""}${a.chg}%</span></div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)]">${otmTxt}</div>
+          </td>
+          <td class="py-2.5 px-2.5 text-right font-mono whitespace-nowrap">
+            <div class="font-bold text-[var(--foreground)]">${a.vol.toLocaleString()}</div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)]">OI ${a.oi.toLocaleString()}</div>
+          </td>
+          <td class="py-2.5 px-2.5 text-right font-mono whitespace-nowrap">
+            <div class="font-extrabold ${a.vol_oi >= 3 ? "text-amber-600 dark:text-amber-400" : "text-[var(--foreground)]"}">${a.vol_oi}×</div>
+            ${oiChgHtml}
+          </td>
+          <td class="py-2.5 px-2.5 text-right font-mono whitespace-nowrap">
+            ${premCol}
+            <div class="text-[10.5px] text-[var(--muted-foreground)]">${a.iv != null ? `IV ${a.iv}%` : "IV —"}</div>
+          </td>
+          <td class="py-2.5 px-3">
+            <div class="flex flex-wrap gap-1">
+              ${a.res_lbl ? `<span class="px-1.5 py-0.5 rounded border text-[10.5px] font-bold ${resCls}">${escHtml(a.res_lbl)}</span>` : ""}
+              ${(a.tags || []).map(t => `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[10px] font-semibold text-[var(--foreground)]">${escHtml(t)}</span>`).join("")}
+            </div>
+          </td>
+          <td class="py-2.5 px-2.5 text-right whitespace-nowrap">
+            <button type="button" data-sym="${escHtml(a.symbol)}" class="opt-jump px-2 py-1 rounded-md border border-[var(--border)] hover:border-[var(--primary)] text-[11px] font-bold text-[var(--primary)] cursor-pointer">📈 看K線</button>
+          </td>
+        </tr>`;
+      }).join("");
+
+      tbody.querySelectorAll(".opt-jump").forEach(el => el.addEventListener("click", () => {
+        const sym = el.dataset.sym;
+        if (sym && typeof selectStock === "function") {
+          setActivePage("radar");
+          selectStock(sym);
+        }
+      }));
+    }
+
     // Boot — Fast Mobile First-Paint (Phase 1: deploy_lite.json < 250KB -> Instant Landing; Phase 2: full summary.json background hydration)
     (async function boot() {
       const ts = Date.now();
@@ -10913,6 +11179,7 @@
         : (["#market", "#market-monitor", "#macro-monitor"].includes(hsh)) ? "market"
         : (hsh === "#watchlist") ? "watchlist"
         : (hsh === "#today") ? "daily"
+        : (hsh === "#options") ? "options"
         : (hsh === "#radar" || urlSym) ? "radar" : "deploy";
 
       // Start full-universe fetches immediately in parallel (non-blocking)
@@ -10920,6 +11187,7 @@
       const monP = fetch(`./data/market_monitor.json?t=${ts}`).then(r => r.ok ? r.json() : null).catch(() => null);
       const bcP = fetch(`./data/bench_closes.json?t=${ts}`).then(r => r.ok ? r.json() : null).catch(() => null);
       const btP = fetch(`./data/backtest_highlights.json?t=${ts}`).then(r => r.ok ? r.json() : null).catch(() => null);
+      const optP = fetch(`./data/unusual_options.json?t=${ts}`).then(r => r.ok ? r.json() : null).catch(() => null);
 
       try {
         // Phase 1: Lightweight payloads (< 700 KB total) for instant 今日部署 first paint
@@ -10952,6 +11220,7 @@
 
         updateNavWlCount();
         setActivePage(initPage, false);
+        optP.then(d => { if (d) { UNUSUAL_OPTIONS = d; updateNavOptCount(); if (activePage === "options") renderOptionsPage(); } });
         if (initPage === "deploy") {
           renderDeployPage();
           requestAnimationFrame(() => drawDeployIdxChart());
