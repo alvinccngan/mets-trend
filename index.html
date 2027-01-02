@@ -8884,7 +8884,7 @@
       return null;
     }
 
-    function renderMini180Svg(sym, resPx, stopPx, isWarn = false) {
+    function renderMini180Svg(sym, resPx, stopPx, isWarn = false, mp = null) {
       const ch = DEPLOY_LITE?.charts_180d?.[sym];
       if (!ch || !Array.isArray(ch.c) || ch.c.length < 20) return "";
       const full = ch.c;
@@ -8928,6 +8928,20 @@
       const areaPath = `${pricePath} L${xOf(dispN - 1).toFixed(1)},${(H - pB).toFixed(1)} L${xOf(0).toFixed(1)},${(H - pB).toFixed(1)} Z`;
       const m20Path = toPath(m20);
       const m50Path = toPath(m50);
+      let mpLines = "", mpLegend = "";
+      if (mp) {
+        const ema = (p) => { const k = 2 / (p + 1); const out = []; let e = full[0]; for (let i = 0; i < full.length; i++) { e = i === 0 ? full[0] : full[i] * k + e * (1 - k); out.push(e); } return out; };
+        const e9 = ema(9).slice(off), e21 = ema(21).slice(off);
+        const av = (ch.avwap || []).slice(off);
+        const zLo = mp.buy_lo, zHi = mp.buy_hi;
+        const zoneRect = (zLo != null && zHi != null && zHi > lo && zLo < hi)
+          ? `<rect x="${pL}" y="${yOf(Math.min(hi, zHi + last * 0.002)).toFixed(1)}" width="${pw}" height="${Math.max(2, yOf(Math.max(lo, zLo - last * 0.002)) - yOf(Math.min(hi, zHi + last * 0.002))).toFixed(1)}" fill="#10b981" fill-opacity="0.16"/>` : "";
+        mpLines = zoneRect
+          + `<path d="${toPath(e21)}" fill="none" stroke="#14b8a6" stroke-width="1.1"/>`
+          + `<path d="${toPath(e9)}" fill="none" stroke="#f97316" stroke-width="1.1"/>`
+          + (av.some(x => x != null) ? `<path d="${toPath(av)}" fill="none" stroke="#ec4899" stroke-width="1.2" stroke-dasharray="3,2"/>` : "");
+        mpLegend = ` <span style="color:#f97316">9EMA</span> <span style="color:#14b8a6">21EMA</span>${ch.avwap_tag ? ` <span style="color:#ec4899">${escHtml(ch.avwap_tag)}</span>` : ""} <span style="color:#10b981">▇支持區</span>`;
+      }
       const strokeCol = isWarn ? "#ef4444" : (last >= c[0] ? "#10b981" : "#3b82f6");
       const gid = `g180_${sym.replace(/[^a-zA-Z0-9]/g, "")}_${Math.random().toString(36).slice(2, 6)}`;
 
@@ -8936,7 +8950,7 @@
 
       return `<div class="rounded-lg border border-[var(--border)] bg-[var(--card)]/90 px-2 pt-1 pb-1 space-y-0.5 cursor-pointer dep-card-jump" data-sym="${escHtml(sym)}" title="180日走勢 (${escHtml(ch.d0 || '')} ~ ${escHtml(ch.d1 || '')}) · 藍線20MA · 紫線50MA · 點擊看完整8年K線">
         <div class="flex items-center justify-between text-[9.5px] font-mono text-[var(--muted-foreground)]">
-          <span>180日形態 <span style="color:#3b82f6">20MA</span> <span style="color:#8b5cf6">50MA</span></span>
+          <span>180日形態 <span style="color:#3b82f6">20MA</span> <span style="color:#8b5cf6">50MA</span>${mpLegend}</span>
           <span>${showRes ? `<span style="color:#d97706">破${fmtNum(resPx)}</span> ` : ""}${showStp ? `<span style="color:#ef4444">損${fmtNum(stopPx)}</span>` : ""}</span>
         </div>
         <svg viewBox="0 0 ${W} ${H}" class="w-full h-[68px] block overflow-visible">
@@ -8947,6 +8961,7 @@
             </linearGradient>
           </defs>
           <path d="${areaPath}" fill="url(#${gid})"/>
+          ${mpLines}
           ${m50Path ? `<path d="${m50Path}" fill="none" stroke="#8b5cf6" stroke-width="1" stroke-opacity="0.65"/>` : ""}
           ${m20Path ? `<path d="${m20Path}" fill="none" stroke="#3b82f6" stroke-width="1.1" stroke-opacity="0.8"/>` : ""}
           <path d="${pricePath}" fill="none" stroke="${strokeCol}" stroke-width="1.6" stroke-linejoin="round"/>
@@ -9646,7 +9661,7 @@
         { k: "top3",  lbl: "🏆 今日必看 Top 3",   desc: "嚴格鎖定中／大／超大盤（≥ $10B）、綜合分 ≥ 68、緊貼技術支持（≤ +6.5%）、疊加二級強勢賽道順風加權（同行業最多 2 隻）。" },
         { k: "pre",   lbl: "🎯 準備突破（預先部署）", desc: "站上 200MA、評分 ≥ 65、距離關鍵突破位僅 0%–6.5%，列出精準突破觸發價與止損距離，方便盤前掛單／設提醒。" },
         { k: "fresh", lbl: "🚀 嚴選新買入",       desc: "近 3 日內新觸發主升買入或 ⚡ 雙重確認（≥ $10B · 評分 ≥ 68 · 緊貼支持 · 資金淨流入）。" },
-        { k: "dip",   lbl: "🟡 嚴選大盤抄底",     desc: "僅限大盤（≥ $50B）出現右側止跌收紅（單日 ≥ 0%）＋ 主動資金流入（CMF20 ≥ 0）之抄底／低位回踩，絕不接飛刀。" },
+        { k: "dip",   lbl: "🎯 Martin 回踩買點",     desc: "週線多頭確認 → 回踩 9EMA／21EMA／前頂／未補裂口／Anchored VWAP 共振支持（星級＝命中種類數）→ 等短周期向上突破才買，絕不接飛刀。另含大盤（≥ $50B）右側止跌收紅＋資金流入之抄底。只用日線；小時／15分／5分鐘請自行喺券商圖確認。" },
         { k: "warn",  lbl: "⚠️ 破位/派貨警示",   desc: "中大盤股（≥ $10B）觸發 🚨 高位異常放量派貨或 ⚠️ 近 3 日破位離場警號，提醒減持或嚴守止損。" },
       ];
       if (!subDefs.some(x => x.k === DEP.sub)) DEP.sub = "top3";
@@ -9816,7 +9831,22 @@
         const rrSplit = (s.lane_rr_pre != null || s.lane_rr_post != null)
           ? ` <span class="text-[var(--muted-foreground)]" title="突破前：現價→觸發位 vs 止損；突破後：觸發位→下一阻力/量度升幅 vs 回落止損">RR 突破前 ${s.lane_rr_pre ?? "–"}R ／ 突破後 ${s.lane_rr_post ?? "–"}R${s.lane_tgt_post ? "→" + s.lane_tgt_post : ""}</span>` : "";
         const flowTagFull = flowTag + bdaTag + rrSplit;
-        const svgHtml = renderMini180Svg(s.symbol, s.sr_res1, stpPx, isWarn);
+        const mpo = s.martin;
+        const martinHtml = mpo ? `<div class="rounded-lg border border-emerald-500/35 bg-emerald-500/[0.05] px-2 py-1.5 space-y-1 text-[10.5px]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-emerald-700 dark:text-emerald-300">🎯 Martin 回踩 ${"★".repeat(Math.min(5, mpo.stars))}${"☆".repeat(Math.max(0, 5 - mpo.stars))}</span>
+              <span class="px-1.5 py-0.5 rounded-full font-bold ${mpo.state === "triggered" ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/20 text-amber-700 dark:text-amber-300"}">${mpo.state === "triggered" ? "✅ 已觸發（短周期已向上）" : "⏳ 等觸發（未向上突破前唔接）"}</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold">週線多頭 ✓</span>
+            </div>
+            <div class="flex flex-wrap gap-1">${(mpo.hits || []).map(h => `<span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-semibold">${escHtml(h)}</span>`).join("")}</div>
+            <div class="font-mono grid grid-cols-3 gap-1">
+              <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">買區</div><div class="font-bold">${fmtNum(mpo.buy_lo)}–${fmtNum(mpo.buy_hi)}</div></div>
+              <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">${mpo.state === "triggered" ? "觸發價（已破）" : "觸發價（升穿先買）"}</div><div class="font-bold text-emerald-700 dark:text-emerald-300">${fmtNum(mpo.trigger)}</div></div>
+              <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">止損</div><div class="font-bold text-rose-600 dark:text-rose-400">${fmtNum(mpo.stop)}${mpo.risk_pct != null ? ` (-${mpo.risk_pct}%)` : ""}</div></div>
+            </div>
+            <div class="text-[9.5px] text-[var(--muted-foreground)]">日線訊號；小時／15分／5分鐘請喺券商圖確認向上突破後先入場。</div>
+          </div>` : "";
+        const svgHtml = renderMini180Svg(s.symbol, s.sr_res1, stpPx, isWarn, s.martin || null);
         const catHtml = renderCatalystBar(s.symbol);
 
         return `<div class="rounded-xl border ${isWarn ? "border-rose-500/40 bg-rose-500/[0.03]" : (isTop3 && s.dual_hit ? "border-amber-500/45 bg-amber-500/[0.025]" : "border-[var(--border)] bg-[var(--background)]/55")} p-3.5 flex flex-col justify-between gap-2.5 text-xs hover:border-[var(--primary)]/60 transition-colors">
@@ -9844,6 +9874,7 @@
               ${earnPill}
             </div>
             ${svgHtml}
+            ${martinHtml}
             ${brkHtml}
             <div class="grid grid-cols-3 gap-1.5 font-mono text-[10.5px] bg-[var(--card)] rounded-lg border border-[var(--border)] p-2">
               <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">技術止損</div><div class="font-bold text-rose-600 dark:text-rose-400">${fmtNum(stpPx)}${stpPct != null ? ` (-${Number(stpPct).toFixed(1)}%)` : ""}</div></div>
