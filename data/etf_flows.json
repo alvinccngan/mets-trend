@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01 17:15 UTC",
+  "updated_utc": "2027-01-02 02:50 UTC",
   "unit": "USD Millions (M)",
   "sources": "TradingView Global ETF Flows (1M/3M/YTD/AUM) + State Street SPDR Official Daily Shares (1D/1W)",
   "exact_1d_count": 24,
@@ -28,7 +28,7 @@
       "close": 77.79,
       "perf_1d": -1.74,
       "perf_w": -2.59,
-      "perf_1m": -3.37,
+      "perf_1m": -2.46,
       "perf_3m": -0.19,
       "perf_ytd": null,
       "trend": "🚀 加速吸金"
@@ -136,7 +136,7 @@
       "close": 162.99,
       "perf_1d": -1.37,
       "perf_w": -2.4,
-      "perf_1m": -0.3,
+      "perf_1m": -0.51,
       "perf_3m": -18.97,
       "perf_ytd": null,
       "trend": "🟢 持續流入"
@@ -217,7 +217,7 @@
       "close": 43.7,
       "perf_1d": -1.33,
       "perf_w": -2.32,
-      "perf_1m": -0.22,
+      "perf_1m": 0.14,
       "perf_3m": 6.69,
       "perf_ytd": null,
       "trend": "🚀 加速吸金"
@@ -271,7 +271,7 @@
       "close": 179.66,
       "perf_1d": -0.58,
       "perf_w": -0.47,
-      "perf_1m": -2.01,
+      "perf_1m": -1.29,
       "perf_3m": 7.87,
       "perf_ytd": null,
       "trend": "🚀 加速吸金"
@@ -298,7 +298,7 @@
       "close": 48.92,
       "perf_1d": -0.43,
       "perf_w": -1.11,
-      "perf_1m": -5.67,
+      "perf_1m": -5.78,
       "perf_3m": 0.18,
       "perf_ytd": null,
       "trend": "🔄 轉向回流"
@@ -433,7 +433,7 @@
       "close": 116.83,
       "perf_1d": -0.72,
       "perf_w": -1.92,
-      "perf_1m": -2.38,
+      "perf_1m": -3.81,
       "perf_3m": 6.32,
       "perf_ytd": null,
       "trend": "🔴 持續流出"
@@ -568,7 +568,7 @@
       "close": 87.88,
       "perf_1d": -0.25,
       "perf_w": -0.68,
-      "perf_1m": -3.39,
+      "perf_1m": -3.36,
       "perf_3m": 9.21,
       "perf_ytd": null,
       "trend": "🔴 持續流出"
@@ -649,7 +649,7 @@
       "close": 54.9,
       "perf_1d": -0.96,
       "perf_w": -1.58,
-      "perf_1m": -3.87,
+      "perf_1m": -3.63,
       "perf_3m": 2.54,
       "perf_ytd": null,
       "trend": "🔴 持續流出"
