@@ -174,7 +174,8 @@
       <button type="button" data-page="options" class="page-nav-btn">⚡ 異動期權 <span id="nav-opt-cnt" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono text-[10px]">0</span></button>
       <button type="button" data-page="radar" class="page-nav-btn">🔎 完整查股</button>
       <button type="button" data-page="market" class="page-nav-btn">🌍 大市與宏觀</button>
-      <button type="button" data-page="strategy" class="page-nav-btn ml-auto" style="font-size:12px">📊 成績單與方法論</button>
+      <button type="button" id="btn-open-glossary" class="page-nav-btn ml-auto" style="font-size:12px" title="用白話 10 秒睇明 CMF20、AVWAP、Vol/OI、RR 等指標">❓ 術語白話速查</button>
+      <button type="button" data-page="strategy" class="page-nav-btn" style="font-size:12px">📊 成績單與方法論</button>
     </div>
   </div>
 </nav>
@@ -198,6 +199,35 @@
       </div>
 
       <!-- 📅 本週避雷日曆極簡橫幅（重大宏觀數據 ＋ 自選股 7 日內財報預警） -->
+            <!-- 🧭 每日 3 分鐘實戰流程導航條（可收合） -->
+      <div id="dep-workflow-guide" class="rounded-xl border border-[var(--primary)]/30 bg-[var(--primary)]/[0.04] px-3.5 py-2.5 text-xs space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-extrabold text-[var(--foreground)]">🧭 新手／每日 3 分鐘實戰流程</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">唔使每日睇晒 7 頁，跟住以下 3 步就夠：</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="open-glossary-trigger text-[11px] font-bold text-[var(--primary)] hover:underline cursor-pointer">❓ 術語白話速查</button>
+            <button type="button" id="dep-guide-toggle" class="text-[11px] px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收起</button>
+          </div>
+        </div>
+        <div id="dep-guide-body" class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--card)]/90 px-2.5 py-2">
+            <div class="font-extrabold text-[var(--foreground)]">① 🎯 今日部署（本頁・2 分鐘）</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">先睇大市倉位建議 → 鎖定主線強勢板塊 → 睇「今日必看 Top 3」或「Martin 回踩買點」。</div>
+          </div>
+          <button type="button" data-jump-page="options" class="dep-guide-jump text-left rounded-lg border border-[var(--border)] bg-[var(--card)]/90 hover:border-[var(--primary)] px-2.5 py-2 cursor-pointer transition-colors">
+            <div class="font-extrabold text-[var(--foreground)]">② ⚡ 異動期權（30 秒）↗</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">睇大盤／超大盤有冇「🐋 鯨魚大單」同正股趨勢共振，或提防強勢股出現大額 Put 對沖。</div>
+          </button>
+          <button type="button" data-jump-page="watchlist" class="dep-guide-jump text-left rounded-lg border border-[var(--border)] bg-[var(--card)]/90 hover:border-[var(--primary)] px-2.5 py-2 cursor-pointer transition-colors">
+            <div class="font-extrabold text-[var(--foreground)]">③ 📌 自選與倉位（30 秒）↗</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">3 秒掃清自己持股有冇破位／派貨／5 日內財報，再用右側注碼計數機決定買幾多股。</div>
+          </button>
+        </div>
+        <div id="dep-guide-foot" class="text-[10.5px] text-[var(--muted-foreground)]">其餘分頁（<b>進階訊號池</b>、<b>完整查股</b>、<b>大市與宏觀</b>、<b>成績單</b>）屬進階深挖工具，有需要時先打開。</div>
+      </div>
+
       <div id="dep-risk-calendar" class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11.5px]"></div>
 
       <!-- STEP 1: Hero Card — Market Regime + Dual-Track Position Clarity (No Contradiction) -->
@@ -652,9 +682,10 @@
       <!-- Hot Symbols Bar -->
       <div id="opt-hot-bar" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 flex flex-wrap items-center gap-1.5 text-xs"></div>
 
-      <!-- Main Unusual Options Feed -->
+      <!-- Main Unusual Options Feed (Desktop Table + Mobile Cards) -->
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
-        <div class="overflow-x-auto">
+        <div id="opt-cards-mobile" class="md:hidden divide-y divide-[var(--border)]/60"></div>
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="border-b border-[var(--border)] bg-[var(--background)]/70 text-[10.5px] text-[var(--muted-foreground)] font-bold">
@@ -690,7 +721,11 @@
               <h2 class="text-base font-bold tracking-tight text-[var(--foreground)]">📌 我的自選／持倉 · 3 秒收市健檢</h2>
               <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">一眼掃清：有冇破防線、有冇高位派貨、有冇 5 日內財報地雷、邊隻就快突破（只儲存在本機瀏覽器）。</p>
             </div>
-            <span id="wl-sync-badge" class="text-[10.5px] font-mono px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">本機同步</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" id="wl-export-code" class="px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[10.5px] font-bold cursor-pointer" title="複製同步碼到手機／另一部電腦貼上即可還原自選股與倉位設定">📤 複製同步碼</button>
+              <button type="button" id="wl-import-code" class="px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[10.5px] font-bold cursor-pointer" title="貼上由另一裝置複製的 METS1: 同步碼">📥 匯入同步碼</button>
+              <span id="wl-sync-badge" class="text-[10.5px] font-mono px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">本機同步</span>
+            </div>
           </div>
 
           <!-- 4-Tile 3-Second Health Strip -->
@@ -9908,6 +9943,24 @@
         const rrSplit = (s.lane_rr_pre != null || s.lane_rr_post != null)
           ? ` <span class="text-[var(--muted-foreground)]" title="突破前：現價→觸發位 vs 止損；突破後：觸發位→下一阻力/量度升幅 vs 回落止損">RR 突破前 ${s.lane_rr_pre ?? "–"}R ／ 突破後 ${s.lane_rr_post ?? "–"}R${s.lane_tgt_post ? "→" + s.lane_tgt_post : ""}</span>` : "";
         const flowTagFull = flowTag + bdaTag + rrSplit;
+        // Plain-language 1-liner for investors
+        const plainNote = (() => {
+          if (s.breakdown_alert) return `💡 <b>白話解讀：</b>放量跌穿前一日確認支撐 ${fmtNum(s.breakdown_alert.zone_lo)}（量比 ×${s.breakdown_alert.vol_ratio}），屬真正破位，持貨宜減倉避險、勿急接刀。`;
+          if (isWarn) return `💡 <b>白話解讀：</b>高位見派貨或轉弱訊號，短線風險高過回報，宜收緊止損或先觀望。`;
+          if (s.martin) {
+            return s.martin.state === "triggered"
+              ? `💡 <b>白話解讀：</b>週線多頭＋回踩 ${s.martin.stars} 重共振支持（${(s.martin.hits || []).join("/")}）兼短線已轉強，可按買區分批部署，跌穿 ${fmtNum(s.martin.stop)} 止損。`
+              : `💡 <b>白話解讀：</b>週線多頭＋正回踩 ${s.martin.stars} 重共振支持，<b>暫時唔好提早接刀</b>，等升穿觸發價 ${fmtNum(s.martin.trigger)} 先行動。`;
+          }
+          const parts = [];
+          if (s.vol_surge) parts.push(`成交額暴增 +${Math.round(s.dv_chg_pct || 0)}% 有大資金掃貨`);
+          else if (s.cmf20 != null && s.cmf20 >= 10) parts.push(`主力資金明顯流入（CMF+${Math.round(s.cmf20)}）`);
+          else if (s.cmf20 != null && s.cmf20 >= 0) parts.push(`資金維持淨流入`);
+          if (s.lane_rr_post != null) parts.push(`突破後盈虧比約 ${s.lane_rr_post}R`);
+          else if (s.sup_dist != null && s.sup_dist <= 4) parts.push(`現價貼近支持位（+${Number(s.sup_dist).toFixed(1)}%），止損空間細`);
+          else if (s.sr_res1 && s.close && s.sr_res1 > s.close) parts.push(`距上方阻力 ${fmtNum(s.sr_res1)} 僅 +${(((s.sr_res1 - s.close) / s.close) * 100).toFixed(1)}%`);
+          return parts.length ? `💡 <b>白話解讀：</b>${parts.join("，")}；跌穿 ${fmtNum(stpPx)} 止損離場。` : "";
+        })();
         const mpo = s.martin;
         const martinHtml = mpo ? `<div class="rounded-lg border border-emerald-500/35 bg-emerald-500/[0.05] px-2 py-1.5 space-y-1 text-[10.5px]">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -9953,6 +10006,7 @@
             ${svgHtml}
             ${martinHtml}
             ${brkHtml}
+            ${plainNote ? `<div class="rounded-md bg-[var(--card)]/80 border border-[var(--border)]/70 px-2 py-1 text-[10.5px] leading-snug text-[var(--muted-foreground)]">${plainNote}</div>` : ""}
             <div class="grid grid-cols-3 gap-1.5 font-mono text-[10.5px] bg-[var(--card)] rounded-lg border border-[var(--border)] p-2">
               <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">技術止損</div><div class="font-bold text-rose-600 dark:text-rose-400">${fmtNum(stpPx)}${stpPct != null ? ` (-${Number(stpPct).toFixed(1)}%)` : ""}</div></div>
               <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">距支持 / 2R頂</div><div class="font-bold text-[var(--foreground)]">${s.sup_dist != null ? `+${Number(s.sup_dist).toFixed(1)}%` : "--"} / ${s.max_2r ? fmtNum(s.max_2r) : "--"}</div></div>
@@ -11023,6 +11077,7 @@
       if (obEl) { obEl.classList.toggle("bg-emerald-600", OPT_UI.oiConfOnly); obEl.classList.toggle("text-white", OPT_UI.oiConfOnly); obEl.classList.toggle("dark:text-white", OPT_UI.oiConfOnly); }
 
       const tbody = document.getElementById("opt-tbody");
+      const mobBox = document.getElementById("opt-cards-mobile");
       const empty = document.getElementById("opt-empty");
       const kpiBox = document.getElementById("opt-kpi-strip");
       const hotBox = document.getElementById("opt-hot-bar");
@@ -11030,7 +11085,7 @@
       if (!tbody) return;
 
       if (!UNUSUAL_OPTIONS) {
-        tbody.innerHTML = "";
+        tbody.innerHTML = ""; if (mobBox) mobBox.innerHTML = "";
         if (empty) { empty.classList.remove("hidden"); empty.textContent = "載入異動期權數據中..."; }
         return;
       }
@@ -11115,13 +11170,20 @@
       }
 
       if (!filtered.length) {
-        tbody.innerHTML = "";
+        tbody.innerHTML = ""; if (mobBox) mobBox.innerHTML = "";
         if (empty) { empty.classList.remove("hidden"); empty.textContent = "暫無符合篩選條件的異動期權通知。"; }
         return;
       }
       if (empty) empty.classList.add("hidden");
 
       const fmtPrem = (k, ccy) => { if (k == null) return "—"; const pfx = ccy === "HKD" ? "HK$" : "$"; return k >= 1000 ? `${pfx}${(k / 1000).toFixed(2)}M` : `${pfx}${Math.round(k)}K`; };
+      const optPlain = a => {
+        const who = a.is_whale ? "機構鯨魚大額" : "大資金";
+        const act = a.side === "CALL" ? "押注看漲" : "大額看跌／對沖";
+        const oi = a.oi_status === "confirmed" ? "（過夜未平倉確認淨增，唔係即市短炒）" : "（當日放量搶先異動，待隔日 OI 確認）";
+        const tail = a.res_kind === "bull_res" ? "，與正股多頭趨勢共振。" : a.res_kind === "bear_res" ? "，正股同時走弱，宜避險。" : a.res_kind === "hedge" ? "，強勢股現大額 Put，追高宜收緊止損。" : "。";
+        return `💡 ${who}${act} ${a.strike}${a.side[0]}（${a.dte}日到期）${oi}${tail}`;
+      };
       tbody.innerHTML = filtered.map(a => {
         const isCall = a.side === "CALL";
         const sideCls = isCall ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35" : "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35";
@@ -11169,6 +11231,7 @@
               ${a.res_lbl ? `<span class="px-1.5 py-0.5 rounded border text-[10.5px] font-bold ${resCls}">${escHtml(a.res_lbl)}</span>` : ""}
               ${(a.tags || []).map(t => `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[10px] font-semibold text-[var(--foreground)]">${escHtml(t)}</span>`).join("")}
             </div>
+            <div class="text-[10px] text-[var(--muted-foreground)] mt-1 leading-snug max-w-[280px]">${escHtml(optPlain(a))}</div>
           </td>
           <td class="py-2.5 px-2.5 text-right whitespace-nowrap">
             <button type="button" data-sym="${escHtml(a.symbol)}" class="opt-jump px-2 py-1 rounded-md border border-[var(--border)] hover:border-[var(--primary)] text-[11px] font-bold text-[var(--primary)] cursor-pointer">📈 看K線</button>
@@ -11176,7 +11239,48 @@
         </tr>`;
       }).join("");
 
-      tbody.querySelectorAll(".opt-jump").forEach(el => el.addEventListener("click", () => {
+      if (mobBox) {
+        mobBox.innerHTML = filtered.map(a => {
+          const isCall = a.side === "CALL";
+          const sideCls = isCall ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35" : "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35";
+          const resCls = a.res_kind === "bull_res" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40"
+            : a.res_kind === "bear_res" ? "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40"
+            : a.res_kind === "hedge" ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40"
+            : "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40";
+          const otmTxt = a.otm_pct >= 0 ? `價外+${a.otm_pct}%` : `價內${a.otm_pct}%`;
+          return `<div class="p-3 space-y-2 ${a.is_whale ? "bg-amber-500/[0.06] border-l-2 border-l-amber-500" : ""}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-mono font-extrabold text-sm text-[var(--foreground)]">${a.mkt === "HK" ? "🇭🇰" : "🇺🇸"} ${escHtml(a.symbol)}</span>
+                  <span class="px-1.5 py-0.5 rounded border font-mono font-extrabold text-[10.5px] ${sideCls}">${isCall ? "🟢 CALL" : "🔴 PUT"} ${a.strike}</span>
+                  <span class="text-[10.5px] font-mono text-[var(--muted-foreground)]">${escHtml(a.expiry)} (${a.dte}d)</span>
+                </div>
+                <div class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5">${escHtml(a.name)} · ${a.cap_tier} $${Math.round(a.mcap_b)}B · 現價 ${a.spot} (${otmTxt})</div>
+              </div>
+              <div class="text-right font-mono shrink-0">
+                <div class="font-extrabold text-sm ${a.is_whale ? "text-amber-600 dark:text-amber-400" : "text-[var(--foreground)]"}">${fmtPrem(a.prem_k, a.prem_ccy)}</div>
+                <div class="text-[10px] text-[var(--muted-foreground)]">${a.iv != null ? `IV ${a.iv}%` : ""}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 rounded-lg bg-[var(--background)]/70 border border-[var(--border)]/70 p-2 font-mono text-[10.5px]">
+              <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">成交量</div><div class="font-bold">${a.vol.toLocaleString()}</div></div>
+              <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">未平倉 OI</div><div class="font-bold">${a.oi.toLocaleString()}${a.oi_chg != null ? ` <span class="${a.oi_chg >= 0 ? "text-emerald-600" : "text-rose-600"}">(${a.oi_chg >= 0 ? "+" : ""}${a.oi_chg})</span>` : ""}</div></div>
+              <div><div class="font-sans text-[9.5px] text-[var(--muted-foreground)]">Vol / OI</div><div class="font-extrabold ${a.vol_oi >= 3 ? "text-amber-600 dark:text-amber-400" : ""}">${a.vol_oi}×</div></div>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${a.res_lbl ? `<span class="px-1.5 py-0.5 rounded border text-[10.5px] font-bold ${resCls}">${escHtml(a.res_lbl)}</span>` : ""}
+              ${(a.tags || []).map(t => `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[10px] font-semibold">${escHtml(t)}</span>`).join("")}
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[10.5px] text-[var(--muted-foreground)]">
+              <span class="leading-snug">${escHtml(optPlain(a))}</span>
+              <button type="button" data-sym="${escHtml(a.symbol)}" class="opt-jump shrink-0 px-2 py-1 rounded-md border border-[var(--border)] text-[var(--primary)] font-bold cursor-pointer">📈 K線</button>
+            </div>
+          </div>`;
+        }).join("");
+      }
+      // Also append plain tooltip to desktop tags cell via title
+      document.querySelectorAll("#view-options .opt-jump").forEach(el => el.addEventListener("click", () => {
         const sym = el.dataset.sym;
         if (sym && typeof selectStock === "function") {
           setActivePage("radar");
@@ -11184,6 +11288,79 @@
         }
       }));
     }
+
+    // ==================== 🧭 流程引導 + ❓ 術語白話速查 + 📤 自選跨機同步碼 ====================
+    (function wireUxHelpers() {
+      // 1. Glossary Modal
+      const modal = document.getElementById("mets-glossary-modal");
+      const openG = () => modal?.classList.remove("hidden");
+      const closeG = () => modal?.classList.add("hidden");
+      document.getElementById("btn-open-glossary")?.addEventListener("click", openG);
+      document.querySelectorAll(".open-glossary-trigger").forEach(b => b.addEventListener("click", openG));
+      document.getElementById("btn-close-glossary")?.addEventListener("click", closeG);
+      modal?.addEventListener("click", (e) => { if (e.target === modal) closeG(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeG(); });
+
+      // 2. Collapsible 3-min Workflow Guide
+      const gBody = document.getElementById("dep-guide-body");
+      const gFoot = document.getElementById("dep-guide-foot");
+      const gBtn = document.getElementById("dep-guide-toggle");
+      const applyGuide = (hide) => {
+        gBody?.classList.toggle("hidden", hide);
+        gFoot?.classList.toggle("hidden", hide);
+        if (gBtn) gBtn.textContent = hide ? "展開流程" : "收起";
+      };
+      try { applyGuide(localStorage.getItem("mets_guide_hide_v1") === "1"); } catch (_) {}
+      gBtn?.addEventListener("click", () => {
+        const nextHide = !gBody?.classList.contains("hidden");
+        applyGuide(nextHide);
+        try { localStorage.setItem("mets_guide_hide_v1", nextHide ? "1" : "0"); } catch (_) {}
+      });
+      document.querySelectorAll(".dep-guide-jump").forEach(b => b.addEventListener("click", () => {
+        const pg = b.dataset.jumpPage;
+        if (pg && typeof setActivePage === "function") setActivePage(pg);
+      }));
+
+      // 3. Watchlist + Position Calc 1-Click Sync Code (METS1:...)
+      const badge = document.getElementById("wl-sync-badge");
+      const flashBadge = (txt) => {
+        if (!badge) return;
+        const old = badge.textContent;
+        badge.textContent = txt;
+        setTimeout(() => { badge.textContent = old; }, 2800);
+      };
+      document.getElementById("wl-export-code")?.addEventListener("click", async () => {
+        try {
+          const wl = JSON.parse(localStorage.getItem("mets_my_list_v1") || "[]");
+          const pc = JSON.parse(localStorage.getItem("mets_pos_calc_prefs_v1") || "{}");
+          const code = "METS1:" + btoa(unescape(encodeURIComponent(JSON.stringify({ wl, pc }))));
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(code);
+            flashBadge(`✅ 已複製（${wl.length}股）`);
+          } else {
+            window.prompt("複製以下同步碼，到手機或另一部電腦按「匯入同步碼」貼上：", code);
+          }
+        } catch (e) {
+          flashBadge("匯出失敗");
+        }
+      });
+      document.getElementById("wl-import-code")?.addEventListener("click", () => {
+        const raw = window.prompt("請貼上由另一裝置複製的同步碼（以 METS1: 開頭）：");
+        if (!raw || !raw.trim()) return;
+        try {
+          const b64 = raw.trim().replace(/^METS1:/, "");
+          const obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+          if (Array.isArray(obj.wl)) localStorage.setItem("mets_my_list_v1", JSON.stringify(obj.wl));
+          if (obj.pc && typeof obj.pc === "object") localStorage.setItem("mets_pos_calc_prefs_v1", JSON.stringify(obj.pc));
+          if (typeof updateNavWlCount === "function") updateNavWlCount();
+          if (typeof renderWatchlistPage === "function") renderWatchlistPage();
+          if (typeof renderPosCalc === "function") renderPosCalc();
+          flashBadge(`✅ 已還原（${(obj.wl || []).length}股）`);
+        } catch (_) {
+          window.alert("同步碼格式不正確，請確認已完整複製 METS1:... 字串。");
+        }
+      });
+    })();
 
     // Boot — Fast Mobile First-Paint (Phase 1: deploy_lite.json < 250KB -> Instant Landing; Phase 2: full summary.json background hydration)
     (async function boot() {
@@ -11343,5 +11520,44 @@
       }
     })();
   </script>
+
+<!-- ❓ 術語白話速查彈窗 -->
+<div id="mets-glossary-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl p-4 sm:p-5 space-y-3 text-xs">
+    <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+      <div>
+        <h3 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">❓ 術語白話速查（10 秒睇明核心指標）</h3>
+        <p class="text-[11px] text-[var(--muted-foreground)]">用最直接嘅投資者語言解釋頁面常見訊號，唔使估意思。</p>
+      </div>
+      <button type="button" id="btn-close-glossary" class="px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-bold cursor-pointer">✕ 關閉</button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 space-y-1">
+        <div class="font-extrabold text-emerald-700 dark:text-emerald-300">📈 CMF20（20日主力資金流）</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">量度近 20 日「收市靠近高位＋放量」嘅主動買盤力度。<b>大過 0</b> 代表資金淨流入；<b>高過 +10</b> 代表主力明顯掃貨；負數代表資金流出。</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 space-y-1">
+        <div class="font-extrabold text-amber-700 dark:text-amber-300">🔥 資金異動 ／ 💎 量先價行</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed"><b>🔥 資金異動</b>：近 10 日成交額暴增 ≥ +50% 且上漲日佔 ≥ 60%，大資金明顯入場。<br><b>💎 量先價行</b>：價仲未大升但成交已偷步放大，常見於突破前夕。</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 space-y-1">
+        <div class="font-extrabold text-sky-700 dark:text-sky-300">🎯 Martin 回踩 &amp; AVWAP</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed">先確認<b>週線多頭</b>，再等股價回踩 9/21EMA、前頂、未補裂口或 <b>AVWAP</b>（由裂口／波段低／放量突破日計起嘅機構平均成本線）。<b>⏳等觸發</b>＝未轉強唔好接刀；<b>✅已觸發</b>＝短線重新向上。</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 space-y-1">
+        <div class="font-extrabold text-[var(--foreground)]">⚖️ RR 突破前 ／ 突破後 &amp; 2R 頂</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed"><b>突破前 RR</b>：現價到突破觸發位嘅空間 vs 止損（通常較細）。<b>突破後 RR</b>：升穿觸發位後，去到下一重阻力／量度目標嘅真正盈虧比。<br><b>2R 頂</b>：想博到 2 倍風險回報，現價唔好高過呢個買入上限。</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 space-y-1">
+        <div class="font-extrabold text-purple-700 dark:text-purple-300">⚡ 期權 Vol/OI &amp; OI 淨增</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed"><b>Vol/OI ≥ 1.5×</b>：今日一張合約成交量係原有未平倉量嘅 1.5 倍以上，代表有新大資金突然落注。<br><b>💎 過夜真建倉確認（OI 大增）</b>：隔日結算後未平倉量真實大增 ≥ +30%（唔係即市短炒平倉）。</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 space-y-1">
+        <div class="font-extrabold text-rose-700 dark:text-rose-300">🔻 Breakdown 破位 &amp; 🐋 鯨魚大單</div>
+        <div class="text-[var(--muted-foreground)] leading-relaxed"><b>🔻 破位警報</b>：收市放量跌穿<b>前一個交易日</b>已確認嘅支撐區，屬真正失守，持貨宜避險。<br><b>🐋 鯨魚大單</b>：單合約期權金美股 ≥ $5M USD ／ 港股 ≥ HK$2M，屬機構重倉級異動。</div>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
