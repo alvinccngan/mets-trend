@@ -8971,6 +8971,14 @@
     function renderRiskCalendar() {
       const box = document.getElementById("dep-risk-calendar");
       if (!box) return;
+      // Data-health / holiday signal lock banner
+      let hb = document.getElementById("dep-data-health");
+      if (!hb) { hb = document.createElement("div"); hb.id = "dep-data-health"; box.parentNode.insertBefore(hb, box); }
+      const dh = DEPLOY_LITE?.meta?.data_health;
+      if (dh?.signal_lock) {
+        hb.className = "rounded-xl border border-rose-500/50 bg-rose-500/10 px-3.5 py-2 text-[11.5px] font-bold text-rose-700 dark:text-rose-300";
+        hb.textContent = "🔒 訊號鎖定（假日／數據未更新）：" + (dh.lock_reasons || []).join("；") + " — 新買入訊號暫停更新，以上一個有效交易日為準。";
+      } else { hb.className = "hidden"; hb.textContent = ""; }
       const evs = (DEPLOY_LITE?.macro_calendar || []).slice(0, 3);
       const evHtml = evs.length
         ? evs.map(e => {
