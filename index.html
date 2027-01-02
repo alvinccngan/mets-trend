@@ -640,6 +640,8 @@
             <button type="button" data-optside="PUT" class="opt-side-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-rose-700 dark:text-rose-300">🔴 異動 Put</button>
             <button type="button" data-optside="RES" class="opt-side-btn px-2.5 py-1 rounded-md font-bold cursor-pointer text-amber-700 dark:text-amber-300">⭐ 只看趨勢共振</button>
           </div>
+          <button type="button" id="opt-whale-btn" class="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold cursor-pointer">🐋 只看鯨魚大單</button>
+          <button type="button" id="opt-oiconf-btn" class="px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold cursor-pointer">💎 只看 OI 淨增確認</button>
           <input id="opt-search" type="text" placeholder="搜尋代碼／名稱／板塊..." class="ml-auto px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs w-44 sm:w-56 focus:outline-none focus:border-[var(--primary)]"/>
         </div>
       </div>
@@ -674,7 +676,7 @@
 
       <!-- Methodology & Data Source Footer -->
       <div id="opt-source-note" class="rounded-xl border border-[var(--border)] bg-[var(--card)]/60 px-3.5 py-2.5 text-[11px] text-[var(--muted-foreground)] space-y-1">
-        <div><b>📊 異動篩選準則：</b>美股（≥$50B）要求單合約成交量 ≥ 500 張、Vol/OI ≥ 1.5×、估算權利金 ≥ $250K（超大盤 ≥ $500K）、價外 -5% 至 +35%、1–75 DTE；港股（≥$50B）取自 <b>HKEX 港交所官方每日股票期權報告</b>，要求成交量 ≥ 300 張且 Vol/OI ≥ 1.2× 或單日未平倉淨增（Change in OI）≥ 500 張（+30%）。</div>
+        <div><b>📊 異動篩選準則（雙分級＋OI 淨增把關）：</b><b>🐋 鯨魚大單</b>：美股 ≥ $5M USD ／ 港股 ≥ HK$2M；<b>⚡ 標準異動</b>：美股 ≥ $2M USD ／ 港股 ≥ HK$1M（港股以港交所官方合約股數精算期權金）。OI 門檻：港股硬要求 <b>Change in OI &gt; 0</b>（踢走平倉盤）且淨增 ≥ +30% 兼 ≥ 500 張（或 Vol/OI ≥ 1.5×）；美股每日儲存前日 OI 快照，區分 <b>💎 過夜真建倉確認</b>（OI 淨增 ≥ +30% &amp; ≥ 500 張）與 <b>⚡ 當日搶先 Vol&gt;OI</b>（Vol/OI ≥ 1.5×）。</div>
         <div><b>⚠️ 提示：</b>盤後數據反映當日建倉與對沖活動，期權異動未必等同單邊方向（可能為機構對沖或價差組合），建議結合「⭐ 趨勢共振看多」或「🚨 破位共振看空」與正股 K 線一起解讀。</div>
       </div>
     </section>
@@ -10981,7 +10983,7 @@
 
     // ==================== ⚡ 異動期權通知 (US & HK Large/Mega-Cap) ====================
     let UNUSUAL_OPTIONS = null;
-    const OPT_UI = { mkt: "all", tier: "all", side: "all", q: "", wired: false };
+    const OPT_UI = { mkt: "all", tier: "all", side: "all", whaleOnly: false, oiConfOnly: false, q: "", wired: false };
 
     function updateNavOptCount() {
       const badge = document.getElementById("nav-opt-cnt");
@@ -10997,6 +10999,10 @@
       document.querySelectorAll(".opt-mkt-btn").forEach(b => b.addEventListener("click", () => { OPT_UI.mkt = b.dataset.optmkt; renderOptionsPage(); }));
       document.querySelectorAll(".opt-tier-btn").forEach(b => b.addEventListener("click", () => { OPT_UI.tier = b.dataset.opttier; renderOptionsPage(); }));
       document.querySelectorAll(".opt-side-btn").forEach(b => b.addEventListener("click", () => { OPT_UI.side = b.dataset.optside; renderOptionsPage(); }));
+      const wb = document.getElementById("opt-whale-btn");
+      if (wb) wb.addEventListener("click", () => { OPT_UI.whaleOnly = !OPT_UI.whaleOnly; renderOptionsPage(); });
+      const ob = document.getElementById("opt-oiconf-btn");
+      if (ob) ob.addEventListener("click", () => { OPT_UI.oiConfOnly = !OPT_UI.oiConfOnly; renderOptionsPage(); });
       const inp = document.getElementById("opt-search");
       if (inp) inp.addEventListener("input", () => { OPT_UI.q = inp.value.trim().toUpperCase(); renderOptionsPage(); });
     }
@@ -11011,6 +11017,10 @@
       setGrp(".opt-mkt-btn", "optmkt", OPT_UI.mkt);
       setGrp(".opt-tier-btn", "opttier", OPT_UI.tier);
       setGrp(".opt-side-btn", "optside", OPT_UI.side);
+      const wbEl = document.getElementById("opt-whale-btn");
+      if (wbEl) { wbEl.classList.toggle("bg-amber-500", OPT_UI.whaleOnly); wbEl.classList.toggle("text-white", OPT_UI.whaleOnly); wbEl.classList.toggle("dark:text-white", OPT_UI.whaleOnly); }
+      const obEl = document.getElementById("opt-oiconf-btn");
+      if (obEl) { obEl.classList.toggle("bg-emerald-600", OPT_UI.oiConfOnly); obEl.classList.toggle("text-white", OPT_UI.oiConfOnly); obEl.classList.toggle("dark:text-white", OPT_UI.oiConfOnly); }
 
       const tbody = document.getElementById("opt-tbody");
       const empty = document.getElementById("opt-empty");
@@ -11037,16 +11047,20 @@
         if (OPT_UI.side === "CALL" && a.side !== "CALL") return false;
         if (OPT_UI.side === "PUT" && a.side !== "PUT") return false;
         if (OPT_UI.side === "RES" && a.res_kind !== "bull_res" && a.res_kind !== "bear_res") return false;
+        if (OPT_UI.whaleOnly && !a.is_whale) return false;
+        if (OPT_UI.oiConfOnly && a.oi_status !== "confirmed") return false;
         if (OPT_UI.q) {
           const hay = `${a.symbol} ${a.name} ${a.sector} ${a.sub_ind} ${a.hkats || ""}`.toUpperCase();
           if (!hay.includes(OPT_UI.q)) return false;
         }
         return true;
-      }).sort((a, b) => (b.u_score || 0) - (a.u_score || 0));
+      }).sort((a, b) => (Number(!!b.is_whale) - Number(!!a.is_whale)) || (Number(b.oi_status === "confirmed") - Number(a.oi_status === "confirmed")) || ((b.u_score || 0) - (a.u_score || 0)));
 
       // KPI Strip
       const nAll = filtered.length;
       const nMega = filtered.filter(a => a.cap_tier === "超大盤").length;
+      const nWhale = filtered.filter(a => a.is_whale).length;
+      const nOiConf = filtered.filter(a => a.oi_status === "confirmed").length;
       const nCalls = filtered.filter(a => a.side === "CALL").length;
       const nPuts = filtered.filter(a => a.side === "PUT").length;
       const cPct = nAll > 0 ? Math.round(nCalls / nAll * 100) : 50;
@@ -11058,7 +11072,7 @@
           <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
             <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">異動期權警報</div>
             <div class="text-xl font-mono font-extrabold text-[var(--foreground)] mt-0.5">${nAll} <span class="text-xs font-normal text-[var(--muted-foreground)]">筆</span></div>
-            <div class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5">👑 超大盤 ${nMega} · 🏆 大盤 ${nAll - nMega}</div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)] mt-0.5">🐋 鯨魚 ${nWhale} · ⚡ 標準 ${nAll - nWhale} · 💎 OI確認 ${nOiConf}</div>
           </div>
           <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
             <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">多空異動分佈（Call / Put）</div>
@@ -11107,7 +11121,7 @@
       }
       if (empty) empty.classList.add("hidden");
 
-      const fmtPrem = k => k == null ? "—" : k >= 1000 ? `$${(k / 1000).toFixed(2)}M` : `$${Math.round(k)}K`;
+      const fmtPrem = (k, ccy) => { if (k == null) return "—"; const pfx = ccy === "HKD" ? "HK$" : "$"; return k >= 1000 ? `${pfx}${(k / 1000).toFixed(2)}M` : `${pfx}${Math.round(k)}K`; };
       tbody.innerHTML = filtered.map(a => {
         const isCall = a.side === "CALL";
         const sideCls = isCall ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35" : "bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35";
@@ -11118,10 +11132,11 @@
           : "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40";
         const chgCol = a.chg >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400";
         const otmTxt = a.otm_pct >= 0 ? `價外 +${a.otm_pct}%` : `價內 ${a.otm_pct}%`;
-        const oiChgHtml = a.oi_chg != null ? `<div class="text-[10.5px] font-bold ${a.oi_chg >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600"}">OI ${a.oi_chg >= 0 ? "+" : ""}${a.oi_chg.toLocaleString()}</div>` : "";
+        const oiChgHtml = a.oi_chg != null ? `<div class="text-[10.5px] font-bold ${a.oi_chg >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600"}">OI ${a.oi_chg >= 0 ? "+" : ""}${a.oi_chg.toLocaleString()}${a.oi_chg_pct != null ? ` (${a.oi_chg_pct >= 0 ? "+" : ""}${Math.round(a.oi_chg_pct)}%)` : ""}</div>` : "";
         const pxUnit = a.mkt === "HK" ? `HK$${a.px}` : `$${a.px}`;
-        const premCol = a.prem_k != null ? `<div class="font-bold text-[var(--foreground)]">${fmtPrem(a.prem_k)}</div>` : `<div class="font-bold text-[var(--foreground)]">${pxUnit} <span class="text-[10px] font-normal text-[var(--muted-foreground)]">/股</span></div>`;
-        return `<tr class="hover:bg-[var(--background)]/50 transition-colors">
+        const premCol = `<div class="font-extrabold ${a.is_whale ? "text-amber-600 dark:text-amber-400" : "text-[var(--foreground)]"}">${fmtPrem(a.prem_k, a.prem_ccy)}</div>`;
+        const rowCls = a.is_whale ? "bg-amber-500/[0.06] hover:bg-amber-500/[0.11] border-l-2 border-l-amber-500" : "hover:bg-[var(--background)]/50";
+        return `<tr class="${rowCls} transition-colors">
           <td class="py-2.5 px-3">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-mono font-extrabold text-[var(--foreground)] cursor-pointer hover:text-[var(--primary)] opt-jump" data-sym="${escHtml(a.symbol)}">${a.mkt === "HK" ? "🇭🇰" : "🇺🇸"} ${escHtml(a.symbol)}</span>
